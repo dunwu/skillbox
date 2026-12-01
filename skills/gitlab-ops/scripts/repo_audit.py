@@ -6,7 +6,7 @@
     python repo_audit.py [--output json|text]
 
 环境变量:
-    GITLAB_URL, GITLAB_TOKEN（必需）
+    GITLAB_URL, GITLAB_TOKEN, GITLAB_PROJECT（必需）
 """
 
 import argparse
@@ -38,25 +38,24 @@ def main() -> None:
     """入口：并行获取项目元数据并输出审计报告。"""
     parser = argparse.ArgumentParser(description="Repository audit report")
     parser.add_argument("--output", choices=["json", "text"], default="text")
-    parser.add_argument("--project", required=True,
-                        help="GitLab project path (e.g. group/project)")
     args = parser.parse_args()
 
     url = require_env("GITLAB_URL")
     token = require_env("GITLAB_TOKEN")
-    client = GitLabClient(url, token, args.project)
+    project = require_env("GITLAB_PROJECT")
+    client = GitLabClient(url, token, project)
 
-    status, proj = client.get(f"/projects/{client.project_encoded}")
+    status, proj = client.get(client.project_path(""))
     if status != 200:
         logger.error("Cannot access project (HTTP %d)", status)
         sys.exit(1)
 
     data = fetch_parallel(client, {
-        "branches": "/repository/branches?per_page=100",
-        "mrs": "/merge_requests?state=opened&per_page=100",
-        "issues": "/issues?state=opened&per_page=100",
-        "pipelines": "/pipelines?per_page=5",
-        "schedules": "/pipeline_schedules",
+        "branches": client.project_path("/repository/branches?per_page=100"),
+        "mrs": client.project_path("/merge_requests?state=opened&per_page=100"),
+        "issues": client.project_path("/issues?state=opened&per_page=100"),
+        "pipelines": client.project_path("/pipelines?per_page=5"),
+        "schedules": client.project_path("/pipeline_schedules"),
     })
 
     branches = data.get("branches")

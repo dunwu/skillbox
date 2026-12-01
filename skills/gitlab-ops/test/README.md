@@ -79,10 +79,10 @@ python -m unittest test_gitlab_repo.TestRepoView -v
 python -m unittest test_gitlab_repo.TestRepoView.test_repo_view_current -v
 ```
 
-You can also run from the skill root (without `cd test`) using the package form — this is the style given in the routing table of SKILL.md:
+You can also run from the skill root (without `cd test`) using the package form — this is the style given in the Verification section of SKILL.md:
 
 ```bash
-python -m unittest test.test_scripts test.test_branch_strategy test.test_config
+python -m unittest test.test_scripts test.test_branch_strategy test.test_config test.test_conftest_helpers test.test_generic_boundary test.test_gitops test.test_install_scripts test.test_git_local
 python -m unittest test.test_gitlab_mr.TestMRList -v
 ```
 
@@ -90,9 +90,10 @@ Both entry points work; `test/__init__.py` adds this directory to `sys.path` (so
 
 ## Test File Overview
 
-### test_git_local.py — Local Git Commands (references/git-local.md)
+### test_git_local.py — Local Git Commands (references/git-local.md, references/git-local-recovery.md)
 
-Verifies every local git command documented in `references/git-local.md`.
+Verifies every local git command documented in `references/git-local.md` and the undo/recovery
+recipes in `references/git-local-recovery.md`.
 
 | Scenario | What is verified |
 |------|---------|
@@ -220,17 +221,32 @@ Verifies scenarios previously marked as "untestable", performing real operations
 
 ### test_scripts.py — Helper Scripts
 
-Verifies that the Python scripts under `scripts/` are syntactically correct and that `--help` is executable.
+Verifies that the Python scripts under `scripts/` are syntactically correct, that `--help` is executable,
+that every project-scoped REST call goes through `client.project_path()`, and that the template scripts
+hit real project-scoped URLs (with pagination) against a local stub GitLab API server.
 
 | Script | What is verified |
 |------|---------|
-| branch_cleanup.py | Syntax + `--help` + `--dry-run` |
-| ci_retry_failed.py | Syntax + `--help` |
+| branch_cleanup.py | Syntax + `--help` + `--dry-run` + stub server (pagination / compare filtering) |
+| ci_retry_failed.py | Syntax + `--help` + stub server (pipeline and job listing, dry-run retries nothing) |
 | env_check.py | Syntax + `--help` |
-| issue_triage.py | Syntax + `--help` |
-| mr_batch_merge.py | Syntax + `--help` |
-| release_notes.py | Syntax + `--help` |
-| repo_audit.py | Syntax + `--help` |
+| issue_triage.py | Syntax + `--help` + stub server (project-scoped issue listing) |
+| mr_batch_merge.py | Syntax + `--help` + stub server (project-scoped MR listing) |
+| release_notes.py | Syntax + `--help` + stub server (merged MR grouping) |
+| repo_audit.py | Syntax + `--help` + stub server (five endpoints and JSON report) |
+
+`test_no_unscoped_literal_paths` additionally parses every script with `ast` and fails when a literal or
+f-string path reaches `client.*` without `project_path()` (global `/users` endpoints are exempt;
+paths assembled through variables are covered by the stub-server tests instead).
+
+### test_gitops.py — Unified CLI (scripts/gitops.py)
+
+Purely local, zero network. Covers the two entry points added for single-entry operation:
+
+| Test class | What is verified |
+|------|---------|
+| `TestApiActions` | `:id` is replaced with the URL-encoded project path and the token never appears in output; `get --paginate` aggregates all pages; `post --input` reads the JSON body from a file; an HTTP 403 response exits 1; an unreadable `--input` file exits 2 |
+| `TestToolDelegation` | `tool <script>` forwards arguments verbatim and returns the script's exit code; a leading `--` is stripped; an unknown tool is a usage error (exit 2); an empty action or `--help` lists the available tools |
 
 ### test_config.py — Credential Read/Write (scripts/config.py)
 
@@ -244,6 +260,12 @@ the path constraints of `config/.env`, resolution order, `check` exit codes (0 r
 Purely local. Covers SSH/HTTPS remote normalization, local paths returning None,
 `none` meaning "registered as not applicable" rather than "not registered", exit code 3 when unregistered,
 default-strategy fallback, unknown strategy exiting 2 without writing to disk, write-back preserving header comments and existing entry order, and round-tripping a Chinese `reason`.
+
+### test_generic_boundary.py — Generic-Layer Boundary Gate
+
+Purely local. Scans this Skill for internal-customization keywords and fails when one appears anywhere in the
+source, so the generic layer stays publishable on its own; a second assertion guards against an empty scan
+passing silently.
 
 ### test_conftest_helpers.py — The Test Suite's Own Resolution Logic
 
@@ -312,7 +334,7 @@ PY
 
 - Every e2e test has a `tearDown` that cleans up the branches, MRs, forks, and other resources it created.
 - **A fork lands in the namespace of the identity performing the fork, not in the source project's namespace**.
-  Building the path from the source project's first segment (e.g. `ocp/git-test-fork-verify`) returns 404, so `tearDown` would be deleting a non-existent project,
+  Building the path from the source project's first segment (e.g. `mygroup/git-test-fork-verify`) returns 404, so `tearDown` would be deleting a non-existent project,
   leaking one repository on every run. `TestRepoFork` locates and deletes the fork using the `id` from the `POST /fork` response,
   with retry-waiting for the asynchronous import.
 - If an interrupted test leaves residual data, delete it manually:

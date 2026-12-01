@@ -2,7 +2,7 @@
 
 > This file is the execution template for Mode ② "Guided Coaching". Each script defines: applicable scenario, entry question, turn-by-turn steps (coach action + user input + advance condition), completion criteria, and common failure modes.
 >
-> Universal rules: present only the current step each turn; when user input doesn't meet the advance condition, stay and fill the gap, don't skip; method details follow the corresponding section of [methodology.md](methodology.md).
+> Universal rules: present only the current step each turn; when user input doesn't meet the advance condition, stay and fill the gap, don't skip; method details follow the corresponding section of [methodology.md](methodology.md). Start with the minimal route in [combination-chains.md](combination-chains.md); optional tools and branches are enabled only by an observed bottleneck, never for completeness.
 
 ## Script 1: PDCA Loop Card
 
@@ -42,109 +42,110 @@
 
 **Fits**: learning a new field, exam prep, systematic skill-building. Output is an executable weekly schedule.
 
-**Entry question**: "What are you learning? What's the goal (exam / output / capability)? How many hours per week?"
+**Entry question**: "What are you learning? What's the goal (exam / output / capability)? How many hours per week, and what feedback or self-test standard exists?"
 
 | Turn | Coach action | User input | Advance condition |
 | --- | --- | --- | --- |
 | 0 Set goal | Rewrite the fuzzy wish with SMART; add "step one this week" | Goal, deadline, weekly hours | Goal verifiable, first step clear |
-| 1 Study section | Design the single-session structure: active-recall preview → Feynman self-test per section → flashcards for facts | Study material list | Each link has a method, no overlap, no gap |
-| 2 Practice section | Mix question types (interleaving); a mock exam every 2 weeks locates the weak sub-skill (deliberate + feedback) | Question bank / practice resources | Practice rhythm and error-attribution mechanism clear |
-| 3 Schedule | Hand flashcards to spaced repetition, clear due daily; set a weekly review time | Available time slots | A weekly schedule produced |
+| 1 Study & check | Start with Active Recall on prior or just-studied material, then check corrective Feedback. Add Feynman only when explanation exposes misunderstanding; create selective flashcards only for facts requiring retention | Study unit, self-test and feedback source | Recall, correction and any optional branch have distinct jobs |
+| 2 Practice weak points | Practice the weak sub-skill exposed by feedback. Add Interleaving only after foundations stabilize; schedule mock tests at checkpoints suited to the exam or feedback cycle | Practice resources and observed weak point | Practice target, feedback and checkpoint are clear |
+| 3 Schedule | Put the minimal chain into available time; schedule Spaced Repetition only if the memory branch is used, and set a frequency/risk-based recheck | Available time slots | A weekly schedule and recheck trigger are produced |
 
-**Completion criteria**: the weekly schedule contains four elements — goal, study-section structure, practice rhythm, review schedule.
+**Completion criteria**: the weekly schedule contains goal, recall-and-feedback structure, weak-point practice and review timing. Optional tools are included only when their bottleneck exists.
 
-**Key handoff**: understanding → Feynman, memory → spaced repetition, application → interleaving and deliberate practice — no overlap, no gap; active recall serves both preview (activating old knowledge) and review (retrieval practice).
+**Key handoff**: Active Recall exposes the gap, Feedback corrects it and targeted practice changes performance. Feynman addresses explanation gaps; Spaced Repetition protects required fact retention; Interleaving supports discrimination after foundations stabilize. Component evidence does not validate the whole chain.
 
-**Common failure**: copying whole passages onto flashcards (should be atomic); interleaving before the foundation is built (block first, then interleave); input only, no output.
+**Common failure**: copying whole passages onto flashcards; interleaving before foundations stabilize; adding every learning method before the first self-test; input only, no retrieval, feedback or application.
 
 **Extension**: if the goal isn't passing an exam but curating a reusable knowledge asset (article / talk / course), add Zettelkasten and output-driven input, and switch to Script 6.
 
 ## Script 4: Decision Chain
 
-**Fits**: complex project kickoff, multi-option comparison, major decisions. Output is the chosen option + risk list + execution handoff.
+**Fits**: complex project kickoff, multi-option comparison, major decisions. Output is the chosen option + proportionate risk treatment + execution handoff.
 
-**Entry question**: "What are you deciding? What candidate options are there? What are the criteria?"
+**Entry question**: "What are you deciding? Are there genuine candidate options? What constraints and criteria matter?"
 
 | Turn | Coach action | User input | Advance condition |
 | --- | --- | --- | --- |
-| 1 Define | Answer all seven 5W2H questions, Why first (worth doing?) | Topic and seven answers | No fuzzy item; Why holds |
-| 2 Compare | Decision matrix: list options → set criteria → **weights fixed in advance** → score → sensitivity check | Options, criteria, weights | Weighted conclusion passes the sensitivity check |
-| 3 Rehearse | Pre-mortem: assume it failed, independently exhaust causes → rank → countermeasures + monitoring signals | Failure-cause list | High-probability causes have countermeasures, signals, owners |
-| 4 Handoff | Hand execution to the daily flow (quadrants → SMART → Pomodoro/time-block → AAR) | Execution arrangement | Risk list wired into the task queue, not left on paper |
+| 1 Define | Use 5W2H to clarify the assignment and constraints; Why first (worth doing?) | Topic, constraints and relevant answers | Decision scope and Why are clear |
+| 2 Compare & select | Compare genuine candidates before risk rehearsal. Use a Decision Matrix only when weighted comparison helps; fix weights before scoring and run a sensitivity check | Options, criteria, selection rationale | One option is selected with a traceable rationale; skip the matrix if only one viable option exists |
+| 3 Rehearse selected option | For a costly or uncertain selected option, run a Pre-mortem: assume it failed, list causes, rank them, assign countermeasures and signals | Selected-option failure causes | Material risks have countermeasures, signals and owners; low-risk cases may record why this turn is skipped |
+| 4 Handoff | Connect the selected option and risks to the minimal daily-execution chain; add SMART or review only for a demonstrated gap | Execution arrangement | Owners and next actions are clear; risks are wired into execution |
 
-**Completion criteria**: the chosen option has a weighted score and sensitivity-check record; every risk has a countermeasure, monitoring signal, and owner.
+**Completion criteria**: candidate comparison, if applicable, precedes selection; any Pre-mortem applies only to the selected option; material risks have owners and monitoring; execution has a next action.
 
-**Common failure**: adjusting weights afterward to flatter a preset conclusion — on discovery, declare the matrix void and redo it; swapping or merging the decision matrix with the pre-mortem (the former compares candidates, the latter only pre-rehearses an already-chosen plan).
+**Common failure**: forcing a Decision Matrix when no genuine alternatives exist; adjusting weights to flatter a preset conclusion; running a Pre-mortem before selection or treating it as an option-comparison tool; attaching the full daily flow when only a next action is needed.
 
 ## Script 5: Deep Output
 
-**Fits**: high-cognition tasks needing a whole focus block (writing proposals / code / research), symptom "busy all day, nothing produced".
+**Fits**: high-cognition tasks needing a protected focus block (writing proposals / code / research), symptom "busy all day, nothing produced".
 
-**Entry question**: "What do you need to produce? What time of day is your energy peak? What currently interrupts you?"
+**Entry question**: "What do you need to produce? When could you tentatively protect one block? What currently interrupts you?"
 
 | Turn | Coach action | User input | Advance condition |
 | --- | --- | --- | --- |
-| 0 Locate energy | Guide logging a one-week energy curve (score every 2h), find the personal peak | Energy curve | Peak window identified |
-| 1 Set deep blocks | Time blocking: place 1–3 ninety-minute deep blocks first, keep a 20%–30% buffer | This week's calendar | Each deep block has a clear task and duration |
-| 2 Build the ritual | Deep work: fix the place, clear each interruption source, define the entry ritual | Ritual and interruption-clearance plan | Every interruption source has a handling |
-| 3 Execute & shut down | Single-task in-block; log a breakpoint instead of switching when stuck; end with a 3-minute shutdown ritual | Execution record and breakpoints | Shutdown ritual yields breakpoint + next step |
-| 4 Close | KISS review: continue / stop / start, landing on next-week verifiable actions | Three KISS lines | Each line has a verifiable action |
+| 0 Choose a tentative peak | Use an existing energy record if available; otherwise choose a tentative window and run one trial. Add longer energy logging only if the trial shows timing is the bottleneck | Tentative window or energy record | One trial window and deliverable are clear |
+| 1 Protect one block | Time-block one focus session first. Duration and buffer are adjustable defaults, not quotas; add more blocks only after the first works | Trial calendar entry | The block has one deliverable, duration and boundary |
+| 2 Clear interruptions | Clear the observed interruption sources; add an entry or shutdown ritual only if it addresses a demonstrated resumability problem | Interruption-clearance plan | Each observed interruption has a proportionate handling |
+| 3 Execute & record | Single-task in-block; record deliverable units, interruptions and a breakpoint/next step | Execution record | Output and interruption data are captured |
+| 4 Close | KISS review: **Keep / Improve / Stop / Start**, landing on verifiable next actions | Four KISS lines | Each applicable line has a verifiable action or an explicit "none" |
 
-**Completion criteria**: at least one deep block run through + a breakpoint record + three KISS lines with actions.
+**Completion criteria**: at least one deep block has run, output and interruptions are recorded, and KISS produces the next adjustment. A week-long energy curve is not a prerequisite.
 
-**Common failure**: overpacking crashes the schedule (keep a buffer); scrolling the phone right after an interruption (the shutdown ritual backstops this); simplifying energy management to "sleep early, rise early" while ignoring individual peak differences.
+**Common failure**: demanding a measurement project before the first trial; overpacking the schedule; keeping rituals that do not improve resumability; simplifying energy management to "sleep early, rise early" while ignoring observed individual differences.
 
 ## Script 6: Knowledge Curation
 
 **Fits**: turning what you've read into a reusable knowledge asset and output (article / talk / course), symptom "read a lot but can't write anything".
 
-**Entry question**: "What topic do you want to curate? What's the deliverable (article/talk/course)? By when?"
+**Entry question**: "What topic do you want to curate? What's the deliverable and audience? Do you also need long-term retention of specific facts?"
 
 | Turn | Coach action | User input | Advance condition |
 | --- | --- | --- | --- |
 | 0 Fix topic & deliverable | Output-driven input: fix the deliverable first, then work backward to the gaps | Topic + deliverable + deadline | Deliverable has a real audience and acceptance standard |
-| 1 Input | Syntopical reading / SQ3R: fix the question, filter books, build a position table | Book list and question list | A position-comparison table, not a pile of book notes |
-| 2 Curate | Zettelkasten: one atomic note per section (own words + source) | Atomic notes | Notes are atomic and stand alone |
-| 3 Retrieve | Active-recall self-test + fact-type content into spaced repetition | Self-test gaps and cards | Gaps re-studied |
-| 4 Output | Assemble expression notes → publish/share → collect feedback → feed back into notes | Finished piece + feedback | Feedback returned to the notes |
+| 1 Input | Choose Syntopical Reading for cross-source comparison or SQ3R for structured material; do not force both | Material and question list | Input answers the deliverable's questions rather than accumulating notes |
+| 2 Curate | Zettelkasten: write reusable atomic notes in one's own words with sources | Atomic notes | Notes are atomic, sourced and reusable in output |
+| 3 Optional memory branch | Only when long-term retention is independently required, use Active Recall to expose gaps and Spaced Repetition for facts that must remain available | Retention requirement, self-test gaps and selective cards | Required gaps are corrected; otherwise record "not needed" and proceed |
+| 4 Output | Assemble the deliverable → publish/share → collect feedback → feed relevant changes back into notes | Finished piece + feedback | Feedback has produced an output or note revision |
 
-**Completion criteria**: one deliverable produced, and feedback has flowed back into the notes.
+**Completion criteria**: one deliverable is produced and feedback flows back into the work. Active Recall and Spaced Repetition are not completion requirements unless the user has a separate long-term memory goal.
 
-**Common failure**: collect but never process (the second brain becomes a landfill — force output as the backstop); cards become excerpts (force your own words); three months with no expression note = the system is idling.
+**Common failure**: collecting without processing; turning cards into excerpts; forcing a memory workflow onto a pure output task; using collection volume instead of completed output and reuse as the success metric.
 
 ## Script 7: Habit Building
 
 **Fits**: wanting to persist long-term but always quitting halfway (exercise / writing / study / review), symptom "know what to do but can't stick to it".
 
-**Entry question**: "What habit do you want to build? Why isn't it sticking now — hard to start, hard to continue, or the reward is too far away?"
+**Entry question**: "What habit do you want to build? Why isn't it sticking now — unclear cue, difficult start, weak reward, or a skill plateau?"
+
+**Source model vs. coach route**: the four laws in *Atomic Habits* are **make it obvious, make it attractive, make it easy, make it satisfying**. The turns below are the coach's implementation route, not alternative names for those four laws. Identity, the two-minute starting action, deliberate practice and SOPs are separate implementation choices.
 
 | Turn | Coach action | User input | Advance condition |
 | --- | --- | --- | --- |
-| 0 Fix identity | Atomic habits: fix "who I want to be", not "what I want to achieve" | Identity statement | Identity is specific and falsifiable |
-| 1 Minimal action | Two-minute rule: design a starting version too small to fail | Minimal action | Action is too small to fail |
-| 2 Bind & cue | Attach after an existing habit; design the environment so the cue is obvious | Attachment point + environment change | Cue visible in the environment |
-| 3 Immediate reward | Tick off, track the streak; miss one don't make up, two weeks off restart | Reward mechanism | Has immediate satisfaction |
-| 4 Breakthrough | Deliberate practice on the weakest sub-skill + a feedback source | Practice task + feedback source | Has a stable feedback source |
-| 5 Solidify | Write stable, effective practices into a personal SOP; set a quarterly review node | SOP + review node | Has a quarterly review time |
+| 0 Fix direction | Clarify the desired behavior and, when useful, the identity it supports | Behavior and optional identity statement | The target behavior is observable |
+| 1 Optional minimal action | Use a two-minute starting version when initiation is the bottleneck; otherwise record "not applicable" and continue | Minimal action or "not applicable" | Any needed first action is small and concrete, or the branch is explicitly skipped |
+| 2 Cue & attraction | Attach to an existing cue, adjust the environment, and reduce friction; add an attraction strategy only if needed | Cue + environment change | The cue and environment support the behavior |
+| 3 Immediate feedback/reward | Use a lightweight check-off or other immediate feedback; avoid streak worship and compensatory overwork | Feedback/reward mechanism | Completion gets immediate, sustainable feedback |
+| 4 Optional skill breakthrough | Only for a capability plateau, add Deliberate Practice on the weakest sub-skill plus a feedback source | Practice task + feedback source | A stable feedback source exists; otherwise record "not a skill plateau" |
+| 5 Optional solidify | Write a Personal SOP only after a practice is stable and effective; choose review timing from behavior frequency and risk | Stable practice + review trigger | Any SOP reflects observed practice; review is event- or cycle-based, not quarterly by default |
 
-**Completion criteria**: a full loop of identity + minimal action + binding + reward, plus a quarterly review set.
+**Completion criteria**: the target behavior, cue, environment and feedback form an executable loop, with a frequency- and risk-based recheck. A minimal start is required only when initiation is the bottleneck; Deliberate Practice and SOPs are conditional branches, not mandatory completion items.
 
-**Common failure**: goal too big ("lose 20 pounds") — shrink to the two-minute version; citing "21 days to build a habit" — state the median is about 66 days and promise no specific number; treating the 1% compound-interest story as a promise breeds frustration.
+**Common failure**: calling the coach's route the source book's four laws; forcing deliberate practice onto a consistency-only problem; citing "21 days to build a habit" or promising any fixed formation time; treating the 1% compound-interest story as a guaranteed outcome.
 
 ## Script 8: Root Cause
 
-**Fits**: problems that recur, or get worse the more you fix them, symptom "treats symptoms, not the cause".
+**Fits**: recurring or costly problems that need evidence-based causal testing rather than another symptomatic fix.
 
-**Entry question**: "What problem keeps recurring? Do you have data? How did you handle it last time?"
+**Entry question**: "What problem keeps recurring? What facts and data exist? What was tried before, and what happened?"
 
 | Turn | Coach action | User input | Advance condition |
 | --- | --- | --- | --- |
-| 0 Define | 5W2H to define the problem, Why first (worth solving?) | Seven answers | Problem quantifiable |
-| 1 Decompose | MECE decomposition (by time / space / process / factor) | Decomposition structure | No overlap, no gap |
-| 2 Root cause | 5 Whys down to the changeable mechanism layer; multiple causes → fishbone diagram | Root-cause chain | Root cause points to a system element, not "people careless" |
-| 3 Structure | Systems thinking: draw causal loops, mark delays, find leverage points | Causal loop diagram | Supported by data or time series, not pure storytelling |
-| 4 Countermeasure | Decision matrix to choose the option + pre-mortem to pre-install risks | Option + risk list | Risks have countermeasures, signals, owners |
+| 0 Define with facts | Define the observed problem and scope; use 5W2H only where it fills a real gap. If no baseline exists, record `TBD + 采集方法` rather than inventing a number | Facts, observations and collection gaps | The problem statement separates facts from guesses and has a measurement path |
+| 1 Generate hypotheses | Generate testable causal hypotheses. Use MECE for coverage or a fishbone diagram for multiple cause families only when that structure helps | Hypotheses and supporting/contradicting evidence | At least one falsifiable hypothesis and a way to test it exist |
+| 2 Test causes | Choose the cheapest discriminating observation or experiment. Use 5 Whys for a simple causal chain or Systems Thinking for loops/delays only when relevant | Test result and updated hypothesis | The leading explanation is supported by evidence and points to a changeable mechanism, not "people careless" |
+| 3 Trial a countermeasure | Test one countermeasure at small scale. Compare genuine alternatives when needed; run a Pre-mortem only after selecting a risky or costly countermeasure | Small-scale trial, result and monitoring | The countermeasure has an outcome metric, observation window and stop rule |
 
-**Completion criteria**: the root cause lands on a changeable system element, and the countermeasure has been compared and risk pre-installed.
+**Completion criteria**: the causal claim has evidence, a countermeasure has been tested at small scale or has an explicit trial plan, and monitoring includes recurrence plus clear-negative-effect stopping.
 
-**Common failure**: chasing a single line while ignoring multiple causes (switch to a fishbone); a system diagram with no data (backfill a time series); reaching "people are bad / careless" (keep drilling into process or incentive).
+**Common failure**: forcing MECE, 5 Whys, fishbone, Systems Thinking, Decision Matrix and Pre-mortem into every case; telling a causal story without discriminating evidence; reaching "people are bad / careless"; scaling an untested countermeasure.

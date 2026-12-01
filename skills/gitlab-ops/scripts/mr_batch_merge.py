@@ -8,6 +8,7 @@
 环境变量:
     GITLAB_URL      GitLab 实例地址（必需）
     GITLAB_TOKEN    个人访问令牌（必需）
+    GITLAB_PROJECT  项目路径，如 group/project（必需）
 """
 
 import argparse
@@ -30,7 +31,7 @@ def merge_mr(client: GitLabClient, iid: int, squash: bool, remove_source: bool) 
     if remove_source:
         data["should_remove_source_branch"] = True
     status, _ = client.put(
-        f"/projects/{client.project_encoded}/merge_requests/{iid}/merge",
+        client.project_path(f"/merge_requests/{iid}/merge"),
         data,
     )
     return status == 200
@@ -44,15 +45,14 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="List MRs without merging")
     parser.add_argument("--squash", action="store_true", help="Use squash merge")
     parser.add_argument("--remove-source", action="store_true", help="Delete source branch after merge")
-    parser.add_argument("--project", required=True,
-                        help="GitLab project path (e.g. group/project)")
     args = parser.parse_args()
 
     url = require_env("GITLAB_URL")
     token = require_env("GITLAB_TOKEN")
-    client = GitLabClient(url, token, args.project)
+    project = require_env("GITLAB_PROJECT")
+    client = GitLabClient(url, token, project)
 
-    query = "/merge_requests?state=opened"
+    query = client.project_path("/merge_requests?state=opened")
     if args.label:
         query += f"&labels={args.label}"
     if args.author:

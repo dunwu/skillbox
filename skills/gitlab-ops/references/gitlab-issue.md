@@ -138,7 +138,7 @@ When creating an Issue, GitLab offers a template dropdown in the description box
 <!-- 描述实际发生的情况 -->
 
 ## 环境信息
-- 版本：[e.g. v1.2.0]
+- 版本：[e.g. v1.2.0.0]
 - 浏览器/系统：[e.g. Chrome 120 / Windows 11]
 
 ## 日志/截图

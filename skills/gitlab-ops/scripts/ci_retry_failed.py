@@ -6,7 +6,7 @@
     python ci_retry_failed.py [--ref BRANCH] [--max-pipelines N] [--dry-run]
 
 环境变量:
-    GITLAB_URL, GITLAB_TOKEN（必需）
+    GITLAB_URL, GITLAB_TOKEN, GITLAB_PROJECT（必需）
 """
 
 import argparse
@@ -29,16 +29,18 @@ def main() -> None:
                         help="Max pipelines to scan (default: 5)")
     parser.add_argument("--dry-run", action="store_true",
                         help="List failed jobs without retrying")
-    parser.add_argument("--project", required=True,
-                        help="GitLab project path (e.g. group/project)")
     args = parser.parse_args()
 
     url = require_env("GITLAB_URL")
     token = require_env("GITLAB_TOKEN")
-    client = GitLabClient(url, token, args.project)
+    project = require_env("GITLAB_PROJECT")
+    client = GitLabClient(url, token, project)
 
     status, pipelines = client.get(
-        f"/pipelines?ref={args.ref}&status=failed&per_page={args.max_pipelines}"
+        client.project_path(
+            f"/pipelines?ref={args.ref}&status=failed"
+            f"&per_page={args.max_pipelines}"
+        )
     )
     if status != 200 or not isinstance(pipelines, list) or not pipelines:
         logger.info("No failed pipelines found for ref '%s'.", args.ref)
@@ -50,7 +52,9 @@ def main() -> None:
         pid = pipeline["id"]
         logger.info("\nPipeline #%d (%s, %s)", pid, pipeline["ref"], pipeline["created_at"])
 
-        status2, jobs = client.get(f"/pipelines/{pid}/jobs?scope=failed")
+        status2, jobs = client.get(
+            client.project_path(f"/pipelines/{pid}/jobs?scope=failed")
+        )
         if status2 != 200 or not isinstance(jobs, list):
             logger.info("  Could not list jobs: HTTP %d", status2)
             continue
@@ -58,20 +62,26 @@ def main() -> None:
         for job in jobs:
             logger.info("  Job #%d: %s (%s)", job["id"], job["name"], job["stage"])
 
+        if not jobs:
+            logger.info("  No failed jobs to retry.")
+            continue
+
         if args.dry_run:
             continue
 
-        result = subprocess.run(
-            ["glab", "ci", "retry", str(pid), "-R", args.project],
-            capture_output=True, text=True, timeout=60,
-        )
-        if result.returncode == 0:
-            retried += 1
-            logger.info("  Retried pipeline #%d", pid)
-        else:
-            logger.info("  Failed to retry #%d: %s", pid, result.stderr.strip())
+        for job in jobs:
+            result = subprocess.run(
+                ["glab", "ci", "retry", str(job["id"]), "-R", project],
+                capture_output=True, text=True, timeout=60,
+            )
+            if result.returncode == 0:
+                retried += 1
+                logger.info("  Retried job #%d (%s)", job["id"], job["name"])
+            else:
+                logger.info("  Failed to retry job #%d: %s",
+                            job["id"], result.stderr.strip())
 
-    logger.info("\nDone: %d pipeline(s) retried", retried)
+    logger.info("\nDone: %d job(s) retried", retried)
 
 
 if __name__ == "__main__":

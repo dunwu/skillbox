@@ -1,21 +1,34 @@
 # Efficiency Methodology
 
-> Catalog: 16 Execution + 19 Learning + 16 Thinking = 51 methods; 3 quick-reference tables; 7 combination chains; 6 case studies.
-
-> A methodology solves "how to reliably take better action when time is limited and information is incomplete." It reduces execution uncertainty, but it does not replace judgment, nor does it promise results.
+> Catalog: 16 Execution + 19 Learning + 16 Thinking = 51 methods; 3 quick-reference tables; 7 combination hypotheses and 6 illustrative cases are maintained in [combination-chains.md](combination-chains.md).
 >
-> This document organizes methods along three dimensions — **execution, learning, thinking** — and includes only three kinds of content: cognitive techniques with empirical support, management processes with practical consensus, and popular but weakly-evidenced thinking frameworks. Each method is tagged with an evidence grade; cases are illustrative only and do not constitute data evidence.
+> A methodology solves "how to reliably take better action when time is limited and information is incomplete." It reduces execution uncertainty, but it does not replace judgment or promise results. This is a practice catalog, not a unified scientific theory.
 >
-> **How to use**: first locate which link you're stuck on (Direction / Execution / Improvement / Learning / Communication), then look up by the map. Each category has a quick-reference table — Execution has "Planning Method Quick Reference", Learning has "Learning Division Quick Reference", Thinking has "Thinking Division Quick Reference". Every method states its **Boundary**, and **the boundary matters more than the method itself**.
+> **How to use**: locate a primary diagnostic domain, read the selected method's full section, then verify a minimal action. Every recommendation includes a **Boundary**. Source mappings are maintained in [provenance.md](provenance.md); runtime answers never read the upstream source document.
 
-**Evidence grading**
+## Contents and 51-Method Index
 
-| Grade | Meaning                                                        | Usage                                   |
-| ----- | -------------------------------------------------------------- | --------------------------------------- |
-| S     | Supported by meta-analyses or multiple controlled experiments | Adopt directly, mind the applicability boundary |
-| A     | Solid experiments or systematic reviews; effect depends on execution quality and domain | Adapt to context and verify periodically |
-| B     | Theoretical basis and broad practical consensus                | Adapt to context and verify periodically |
-| C     | Popular and logically coherent, but lacking direct evidence    | Use as a heuristic, never the sole basis |
+- [Build Judgment First](#build-judgment-first-four-filters)
+- [Execution](#execution): Eisenhower Matrix; Pomodoro; Time Blocking; Deep Work; Energy Management; GTD; Top-Three; Lyubishchev Time Tracking; Atomic Habits; Personal SOP; PDCA; SMART; Pareto; Pre-mortem; Decision Matrix; AAR.
+- [Learning](#learning): Feynman; Spaced Repetition; Active Recall; Deliberate Practice; Interleaving; Feedback; SQ3R; Syntopical Reading; Zettelkasten; Output-Driven Input; Cornell Notes; Dual Coding; Method of Loci; Learning Pyramid; Simon Method; Knowledge Tree; Action Learning; Second Brain/PARA; Flow.
+- [Thinking](#thinking): Structured Thinking; Pyramid Principle; MECE; SCQA; 5W2H; STAR; Mind Mapping; SWOT; 5 Whys; Systems Thinking; First Principles; Sky–Rain–Umbrella; Golden Circle; Six Thinking Hats; Analysis Framework Library; Antifragility/Barbell.
+- [Combination hypotheses](combination-chains.md): seven minimal chains, optional branches, maturity, cost, metrics and exit rules.
+
+## Evidence and Number Model
+
+| Grade | Meaning | Usage |
+| --- | --- | --- |
+| S | Meta-analyses or multiple controlled experiments support the stated scope | Prioritize, apply within scope and verify |
+| A | Solid experiments or systematic reviews; effects depend on execution and domain | Adapt to context and verify periodically |
+| B | Theoretical basis and practical consensus | Adapt to context and verify periodically |
+| C | Popular and coherent, but lacking direct evidence | Auxiliary heuristic only; never the sole basis |
+
+Each method also carries two non-grade fields:
+
+- **Origin**: `source-document` for 21 inherited methods, or `skill-extension` for 30 additions.
+- **Evidence scope**: `direct-method` (the method itself), `core-mechanism` (its central mechanism), `indirect-mechanism` (related mechanisms), `practice-consensus` (professional practice), or `heuristic` (an unverified aid). Multiple values describe different components; none extends evidence beyond its stated scope.
+
+Numbers are labeled as **research figures**, **adjustable practice defaults**, or **illustrative cases**. A strong component does not validate a whole method package or combination chain.
 
 ## Build Judgment First: Four Filters
 
@@ -35,7 +48,7 @@ The more methods there are, the more you need a sieve. Before trusting any "vira
 3. **"10,000-hour rule"**: Ericsson's original text was about "deliberate practice"; Macnamara et al. (2014) meta-analysis shows practice explains only 4%–26% of performance variance.
 4. **Ebbinghaus's precise review intervals** (5 min / 30 min / 12 h …): the forgetting curve itself is solid, but the "eight-cycle schedule" circulating online is a later fabrication, not from Ebbinghaus's original paper.
 
-One deeper reminder: **"high likes / high saves" is a virality metric, not an evidence metric.** A post saved 100,000 times only proves it hit a nerve and reads well, not that it works. Treat viral posts as leads, not conclusions; treat a method as a hypothesis, and validate it with a month of your own data.
+One deeper reminder: **"high likes / high saves" is a virality metric, not an evidence metric.** A post saved 100,000 times only proves it hit a nerve and reads well, not that it works. Treat viral posts as leads, not conclusions; validate a method with local data and a recheck window based on behavior frequency and risk.
 
 ## Execution
 
@@ -58,6 +71,8 @@ Choose a planning method by task structure, not by "which is best." The followin
 | Top-Three | Daily cap | Overlong list, decision paralysis | Unsuitable for crisis-response roles |
 | Lyubishchev | Actual time spent | Wants to calibrate time estimation | Low compliance for full recording |
 
+**Background comparison items, not primary recommendations**: Time-based, Checklist, Three-segment, OKR, Categorization and Gantt chart have no full method sections. Use them for comparison only; do not route them through a nonexistent full-section read.
+
 **Four generations of time management: know which layer you're on**
 
 These methods are not parallel options — they sit in different generations, solving different layers. Skipping levels is the root cause of most time-management failures.
@@ -73,6 +88,9 @@ These methods are not parallel options — they sit in different generations, so
 
 ### Time Management — Eisenhower Matrix (Four Quadrants) · B
 
+**Origin**: `source-document`.
+**Evidence scope**: `practice-consensus`. The matrix supports explicit trade-offs; its specific four-cell form is not proven superior to all prioritization methods.
+
 **Logic**: replace "first come, first served" with "important × urgent", shifting energy from reactive firefighting to proactive fire prevention — urgent and important are often inversely related; first things first.
 
 **Elements**: Q1 important & urgent (crisis zone, e.g. outages, deadlines) — handle now; Q2 important & not urgent (effectiveness zone, e.g. planning, learning, exercise) — the core investment of high performers; Q3 urgent & not important (distraction zone, e.g. irrelevant meetings, interruptive calls) — delegate or set boundaries; Q4 not urgent & not important (waste zone, e.g. mindless scrolling, trivia) — do less or drop.
@@ -87,13 +105,16 @@ These methods are not parallel options — they sit in different generations, so
 
 ### Pomodoro Technique · C
 
+**Origin**: `source-document`.
+**Evidence scope**: `heuristic` + `indirect-mechanism`. Breaks and task chunking have indirect support; the fixed 25/5 cycle and complete package lack direct optimality evidence.
+
 **Logic**: manage energy, not time — use short bursts of high-frequency focus plus regular rest to break a big task into manageable chunks, using urgency to boost focus and rest to avoid fatigue.
 
-**Cycle**: one Pomodoro = 25 minutes of focus + 5 minutes of rest; every 4 Pomodoros take a 15–30 minute long break.
+**Cycle (adjustable practice default)**: one Pomodoro = 25 minutes of focus + 5 minutes of rest; every 4 Pomodoros take a 15–30 minute long break. None of these durations is an empirical optimum.
 
 **Application**: pick a single task → set the timer → block distractions (phone silent, close unrelated tabs) → stop at the bell; on break stand up, drink water, look far away, don't scroll → record completed rounds.
 
-**Example**: writing a quarterly report — without chunking, an afternoon of WeChat + news yields a few hundred words; switching to "just focus 25 minutes on the project background" gets the outline and first draft mostly done in 4 rounds.
+**Example (illustrative case, not measured results)**: writing a quarterly report — without chunking, an afternoon of WeChat + news yields a few hundred words; switching to "just focus 25 minutes on the project background" gets the outline and first draft mostly done in 4 rounds.
 
 **Boundary**: 25/5 has no empirically optimal value; adjust to 50/10 or 90 minutes by task. For deep reasoning tasks that need continuous thought, forced interruption may do more harm than good.
 
@@ -101,9 +122,12 @@ These methods are not parallel options — they sit in different generations, so
 
 ### Time Blocking · B
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus` + `indirect-mechanism`. Calendar protection is a practice tool; it does not guarantee output quality.
+
 **Logic**: a to-do list answers only "what", not "when", so it keeps getting crowded out by urgent items. Time blocking translates tasks into calendar appointments, giving the plan a physical constraint.
 
-**Application**: sketch next week on Sunday evening → plan each day each morning → place 1–3 ninety-minute deep blocks first (hardest tasks) → slot meetings, email, and errands into the remaining gaps → leave 20%–30% blank to absorb surprises → reconcile deviations nightly.
+**Application**: sketch the next week → place a small number of deep blocks first → slot meetings, email and errands into remaining gaps → leave blank space for surprises → reconcile deviations. One to three blocks, ninety-minute durations and a 20%–30% buffer are **adjustable practice defaults**, not research thresholds.
 
 **Example**: same workload of "write proposal + answer email + weekly meeting", a list-based approach answers email first; time blocking instead: 9:00–10:30 write proposal (do-not-disturb), 10:30–11:00 batch messages, 14:00 meeting, 16:00 handle leftovers.
 
@@ -113,17 +137,23 @@ These methods are not parallel options — they sit in different generations, so
 
 ### Deep Work · B
 
-**Logic**: high-value output = time × focus intensity. Fragmented work not only produces less, it degrades the ability to think deeply. Newport cites data that over 60% of knowledge workers replace deep work with shallow work.
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus` + `indirect-mechanism`. Interruption research supports related mechanisms, not the effectiveness of the entire Deep Work package.
+
+**Logic**: high-value output depends on both time and focus intensity. Fragmented work can reduce opportunities for sustained reasoning; this is a working hypothesis to verify against output, not a universal productivity equation.
 
 **Four rules**: ① Work deeply — choose a depth philosophy (monastic / bimodal / rhythmic / journalistic), fix time and place, form a ritual; ② Embrace boredom — don't reach for your phone at every gap; ③ Quit social media — choose by "how much does this tool serve my core goal"; ④ Drain the shallows — plan every minute, quantify each activity's depth, set a shallow-work budget, fix a quitting time.
 
-**Key concept: attention residue**. After an interruption, attention doesn't switch instantly — part of it stays on the previous task. Gloria Mark's research shows it takes about 23 minutes on average to return to the original task. **This is the mechanism behind "reply to one message, half an hour gone."**
+**Key concept: attention residue**. After an interruption, part of attention may remain on the previous task. Gloria Mark's interrupted-work research concerns the average time to return to the original task; it does not directly measure how long attention residue lasts. Without a precise original citation, do not turn the often-quoted 23 minutes into a residue-duration claim.
 
 **Boundary**: deep work suits cognitively intensive tasks — writing, coding, design, research — not collaboration-heavy roles that need high responsiveness. Forcing "4 hours of deep work daily" without reshaping the collaboration environment only produces guilt.
 
 **Further reading**: [Zhihu: 3 hours beating a full day's work — Deep Work](https://zhuanlan.zhihu.com/p/62324764)
 
 ### Energy Management · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `indirect-mechanism` + `practice-consensus`. Recovery research supports parts of the rationale; the four-dimension model lacks strict controlled validation.
 
 **Logic**: time is a fixed constant, energy is a fluctuating variable. High performance comes from a consume–recover rhythm, not from extending work hours. Loehr and Schwartz, modeling athletes, propose four energy dimensions:
 
@@ -134,15 +164,20 @@ These methods are not parallel options — they sit in different generations, so
 | Mental | Focus and creativity | Switch task type, leave blank space |
 | Spiritual | Values and sense of purpose | Clarify the "why" |
 
-**Application**: log a one-week energy curve (rate 1–5 every 2 hours) → find your peak window → put the hardest cognitive tasks in the peak window → schedule mechanical work or recovery in the troughs → use a fixed ritual (same time, same place, same action) to lower the startup cost.
+**Application**: start with a tentative peak window, protect one hard cognitive block, and record its output and interruptions. If the peak is unclear or trials are unstable, use the **adjustable logging default** of a one-week energy curve (rate 1–5 every 2 hours), adapting its duration and sampling frequency to the question and logging cost. Then put the hardest cognitive tasks in the observed peak window, schedule mechanical work or recovery in the troughs, and use a fixed ritual (same time, same place, same action) to lower the startup cost. The logging schedule is optional, not a prerequisite for deep output.
 
 **Boundary**: "scrolling = rest" is the biggest misconception — short video gives temporary numbness, not recovery, and raises the anxiety baseline over time. **Recovery quality depends on whether you've detached from work stimuli, not whether you're lying down.**
+
+**Safety boundary**: This method is not a substitute for medical or psychological care. When insomnia persists for weeks, appetite or eating becomes disordered, or anxiety or low mood is marked, recommend professional medical or psychological care first; do not run energy logging as an intervention.
 
 **Evidence**: Loehr & Schwartz's *The Power of Full Engagement* is based on athlete training and organizational interventions; the "recovery rhythm" is consistent with sleep-deprivation research, but the four-quadrant model itself lacks strict controlled experiments.
 
 **Further reading**: [Zhihu: a full reading of The Power of Full Engagement](https://zhuanlan.zhihu.com/p/26573072)
 
 ### GTD (Getting Things Done) · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus` + `indirect-mechanism`. Externalization has related cognitive support; the five-step system is a practice framework.
 
 **Logic**: the main source of anxiety isn't having too much to do, it's unfinished items continuously occupying working memory (Zeigarnik effect). Externalizing everything into a trusted system lets the brain return to "mind like water" and handle only the present.
 
@@ -156,6 +191,9 @@ These methods are not parallel options — they sit in different generations, so
 
 ### Top-Three Tasks / Eat the Frog · C
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `heuristic`. Three tasks and frog-first ordering are configurable aids, not evidence-based optima.
+
 **Logic**: an overlong list triggers decision paralysis, and people tend to do the easy ones first. Forcing a choice of only three (at least one being the "ugliest frog") puts limited self-control on the highest-value items.
 
 **Application**: the night before, write tomorrow's three most important tasks → do the first one in the morning before touching messages → open the inbox only after finishing → carry unfinished items over, never stack them on top.
@@ -166,6 +204,9 @@ These methods are not parallel options — they sit in different generations, so
 
 ### Lyubishchev Time Tracking · C
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `heuristic` + `practice-consensus`. Detailed tracking may calibrate estimates, but compliance and granularity require local verification.
+
 **Logic**: humans are highly unreliable at perceiving time — "thought I was busy all day" and "actually produced two effective hours" can both be true. Log time expenditures item by item to calibrate estimates with data.
 
 **Application**: record "time block + task" at 15–30 minute granularity → summarize and categorize weekly → compare estimate vs. actual → correct the next estimate.
@@ -175,6 +216,9 @@ These methods are not parallel options — they sit in different generations, so
 **Source**: Granin, *This Strange Life of Mine*.
 
 ### Atomic Habits / Tiny Habits · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `core-mechanism` + `practice-consensus`. Habit-formation research supports parts of the rationale; the branded four-rule package is not directly validated as a whole.
 
 **Logic**: a habit is the loop "cue → craving → response → reward". The highest-leverage way to change a habit is not willpower but identity and environment design.
 
@@ -190,6 +234,9 @@ These methods are not parallel options — they sit in different generations, so
 
 ### Personal SOP · B
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus`. Standardization suits stable repeated work; no universal SOP format is claimed.
+
 **Logic**: the cost of repetitive work isn't execution, it's re-deciding every time. An SOP pins down "how to judge, in what order, to what standard", freeing cognitive resources for things that actually need judgment.
 
 **Application**: identify high-frequency repetitive tasks (weekly reports, incident triage, interviews, publishing) → write the steps, decision branches, checklist, and common pitfalls → run it once while logging friction points → iterate to v2 → re-check quarterly whether it still applies.
@@ -200,11 +247,14 @@ These methods are not parallel options — they sit in different generations, so
 
 ### PDCA · B
 
+**Origin**: `source-document`.
+**Evidence scope**: `practice-consensus`. The improvement loop has broad practice support; the four-step packaging is not an independent experimental result.
+
 **Logic**: turn a one-off task into an accumulating improvement loop — reject linear thinking, use the "Plan-Do-Check-Act" spiral to solidify experience into standards and carry problems into the next round.
 
 **Cycle**: Plan (analyze the current state, find the main cause, set measures) → Do (execute the plan, supervise to keep the action undistorted) → Check (compare results against goals with data) → Act (solidify what worked into standards, summarize lessons from failures, carry leftovers into the next cycle).
 
-**Example**: incident governance — P: set "cut the failure rate 50%" plus a review mechanism and automated inspection; D: roll out code review, monitoring, and connection-pool fixes; C: failure rate drops 30% but logic-error alarms rise; A: solidify connection-pool parameters as an ops standard, and route logic-error governance into the next cycle targeting unit-test coverage.
+**Example (illustrative case; figures are not measured results)**: incident governance — P: set "cut the failure rate 50%" plus a review mechanism and automated inspection; D: roll out code review, monitoring, and connection-pool fixes; C: failure rate drops 30% but logic-error alarms rise; A: solidify connection-pool parameters as an ops standard, and route logic-error governance into the next cycle targeting unit-test coverage.
 
 **Boundary**: the most common failure is skipping the data-driven Check, collapsing the loop into "Plan-Do-Plan again"; Act's output must be a standard or a next-round list, otherwise the loop isn't closed.
 
@@ -212,13 +262,16 @@ These methods are not parallel options — they sit in different generations, so
 
 ### SMART Criteria · B
 
+**Origin**: `source-document`.
+**Evidence scope**: `core-mechanism` + `practice-consensus`. Goal-setting research supports specific, challenging, feedback-rich goals, not every element of the acronym as a package.
+
 **Logic**: translate a fuzzy wish into a verifiable action contract — an imprecisely-defined goal is just an emotional slogan; five-dimension enforcement makes it executable, trackable, and judgeable.
 
 **Elements**: Specific (what exactly to do), Measurable (to what extent counts as done), Attainable (challenging but achievable with effort), Relevant (tied to a bigger strategy or long-term goal), Time-bound (a clear deadline or milestone).
 
 **Application**: draft the goal → interrogate each dimension (which concrete thing? what number proves it? reachable? tied to the core goal? latest completion date?) → add "what's step one this week" → fold into weekly/monthly review, correct on drift.
 
-**Example**: "study tech better this year" rewrites to "by Dec 31, read the Spring core container source and publish 6 analysis posts, serving the framework-principles capability needed for promotion, ~5 hours a week; step one this week: set up the source-debug environment and walk through the BeanDefinition loading flow."
+**Example (illustrative case)**: "study tech better this year" rewrites to "by Dec 31, read the Spring core container source and publish 6 analysis posts, serving the framework-principles capability needed for promotion, ~5 hours a week; step one this week: set up the source-debug environment and walk through the BeanDefinition loading flow."
 
 **Boundary**: "measurable" and "time-bound" are not necessary conditions for effectiveness; overly narrow quantified goals induce short-sightedness and data gaming.
 
@@ -228,11 +281,14 @@ These methods are not parallel options — they sit in different generations, so
 
 ### Pareto Principle (80/20) · B
 
+**Origin**: `source-document`.
+**Evidence scope**: `practice-consensus` + `heuristic`. Unequal distributions are useful observations; 80/20 is not a universal ratio.
+
 **Logic**: output and input are non-linearly distributed — about 80% of results come from about 20% of causes; the key to efficiency isn't finishing everything, it's identifying the vital few and piling resources onto them.
 
 **Application**: list everything → quantify and rank each item's contribution → lock the top 20% → tilt golden hours, best people, and budget toward them first → delegate, batch, downgrade, or drop the long tail (the trivial many).
 
-**Example**: B2B SaaS customer success — averaging effort across 120 customers runs you ragged; pulling the billing shows 22 customers contribute 78% of renewals; tilt senior managers and one-on-one service entirely toward those 22, move the long tail to self-serve docs and batch ops; head renewals rise from 70% to 92%, upsells double.
+**Example (illustrative case; figures are not measured results)**: B2B SaaS customer success — averaging effort across 120 customers runs you ragged; pulling the billing shows 22 customers contribute 78% of renewals; tilt senior managers and one-on-one service entirely toward those 22, move the long tail to self-serve docs and batch ops; head renewals rise from 70% to 92%, upsells double.
 
 **Boundary**: 80/20 is descriptive experience, not a universal law, and not an exact 8:2; the real distribution may be a power law or long tail — measure the ratio, don't apply it blindly.
 
@@ -240,17 +296,23 @@ These methods are not parallel options — they sit in different generations, so
 
 ### Pre-mortem · A
 
+**Origin**: `source-document`.
+**Evidence scope**: `core-mechanism` + `practice-consensus`. Prospective hindsight has experimental support; the meeting format still requires contextual verification.
+
 **Logic**: at the start of a plan, assume the goal has already failed and work backward to the causes, bypassing optimism bias and group silence.
 
 **Application**: gather stakeholders → set a point in time where "the project has failed" → each person independently writes failure causes (no criticism, exhaust first, rank later) → merge, dedupe, rank → pre-install countermeasures and monitoring signals for high-probability causes.
 
 **Boundary**: the output is a risk list that must be wired into decisions and owners, otherwise it's just a paper drill; it pre-rehearses only an already-chosen plan — comparing candidate plans belongs to the decision matrix.
 
-**Evidence**: introduced by Klein in *Harvard Business Review*; the "prospective hindsight" experiment shows assuming an event has occurred lets people identify ~30% more causes (Mitchell et al., 1989).
+**Evidence (research figure)**: introduced by Klein in *Harvard Business Review*; the "prospective hindsight" experiment shows assuming an event has occurred lets people identify ~30% more causes (Mitchell et al., 1989). This does not mean project failures fall by 30%.
 
 **Further reading**: [Pre-mortem — Wikipedia](https://en.wikipedia.org/wiki/Pre-mortem)
 
 ### Decision Matrix · B
+
+**Origin**: `source-document`.
+**Evidence scope**: `practice-consensus`. Explicit criteria aid comparison, but weights and scores remain judgment-dependent.
 
 **Logic**: make multi-criteria judgment explicit, reducing the influence of intuition, rhetoric, and rank.
 
@@ -261,6 +323,9 @@ These methods are not parallel options — they sit in different generations, so
 **Further reading**: [Decision matrix — Wikipedia](https://en.wikipedia.org/wiki/Decision_matrix)
 
 ### After-Action Review (AAR) · B
+
+**Origin**: `source-document`.
+**Evidence scope**: `practice-consensus`. Fact alignment and actionable changes are practice disciplines; no optimal four-question format is claimed.
 
 **Logic**: replace blame arguments with fact alignment, turning experience into reusable rules.
 
@@ -305,6 +370,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Feynman Technique · B
 
+**Origin**: `source-document`.
+**Evidence scope**: `indirect-mechanism` + `practice-consensus`. Generation, explanation and retrieval support related mechanisms; the popular four steps are a later summary.
+
 **Logic**: use output to force input — "knowing" and "understanding" are different; the high-intensity output of "teaching" forces the brain to simplify and reorganize knowledge, quickly exposing blind spots and converting short-term memory into deeply retrievable long-term memory.
 
 **Application**: pick a topic (Concept) → explain it in plain words to someone who knows nothing (Teach; if you stall or must borrow jargon, you don't really get it) → return to the source for the stuck points (Review) → strip jargon and simplify with analogies (Simplify, e.g. voltage as water pressure, compound interest as a snowball) → actually teach someone or record yourself; mastery means the other person can understand and restate it.
@@ -317,13 +385,16 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Spaced Repetition · S
 
+**Origin**: `source-document`.
+**Evidence scope**: `direct-method`. Spacing has direct experimental and meta-analytic support for retention, not for all understanding or transfer.
+
 **Logic**: fight the forgetting curve — review at the "about to forget" tipping point to solidify short-term memory into long-term memory at minimal cost.
 
-**Elements**: review intervals lengthen gradually (e.g. 1 day, 3 days, 1 week, 1 month) rather than all at once; each review reinforces the memory trace — timing matters more than total duration.
+**Elements**: review intervals lengthen gradually rather than occurring all at once. One day, three days, one week and one month are **adjustable practice defaults**; prefer tool scheduling or performance-based adjustment.
 
 **Application**: make atomic flashcards (front = question/cue, back = answer) → schedule with Anki, Quizlet, etc., self-test new cards immediately → auto-schedule the next review by familiarity (again/hard/good/easy), the harder the more frequent → clear all due reviews daily.
 
-**Example**: preparing for a CPA exam on journal entries and tax rules — make cards from day one, review during commutes and lunch, each item reappears on days 1/3/7/15 until mastered, leaving only a light review before the exam.
+**Example (illustrative case; intervals are practice defaults)**: preparing for a CPA exam on journal entries and tax rules — make cards from day one, review during commutes and lunch, each item reappears on days 1/3/7/15 until mastered, leaving only a light review before the exam.
 
 **Boundary**: good for facts, terms, and language; not for understanding and transfer; don't copy whole passages onto cards.
 
@@ -332,6 +403,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 **Further reading**: [Spaced repetition — Wikipedia](https://en.wikipedia.org/wiki/Spaced_repetition)
 
 ### Active Recall · S
+
+**Origin**: `source-document`.
+**Evidence scope**: `direct-method`. Retrieval practice has direct experimental support for retention and requires corrective feedback.
 
 **Logic**: the essence of learning isn't input, it's retrieval — forcing the brain to actively search memory strengthens neural connections, improving retention strength and retrieval speed, far outperforming passive rereading.
 
@@ -347,6 +421,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Deliberate Practice · A
 
+**Origin**: `source-document`.
+**Evidence scope**: `direct-method`. Targeted practice and feedback have direct research support, with substantial domain differences.
+
 **Logic**: practice weak sub-skills at high intensity with immediate feedback, instead of repeating what you already can do.
 
 **Application**: decompose the capability → locate the weakest link → design a targeted task (clear goal, outside the comfort zone, with a reference benchmark) → get immediate feedback → correct and repeat.
@@ -355,11 +432,14 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 **Boundary**: not the "10,000-hour rule"; duration is not a sufficient condition; without feedback, practice solidifies errors.
 
-**Evidence**: Ericsson et al. (1993); Macnamara et al. (2014) meta-analysis: practice explains only 4%–26% of performance variance, with large domain differences.
+**Evidence (research figures)**: Ericsson et al. (1993); Macnamara et al. (2014) meta-analysis: practice explains only 4%–26% of performance variance, with large domain differences. This is explained variance, not an individual improvement percentage.
 
 **Further reading**: [Deliberate practice — Wikipedia](https://en.wikipedia.org/wiki/Deliberate_practice)
 
 ### Interleaved Practice · A
+
+**Origin**: `source-document`.
+**Evidence scope**: `direct-method`. Interleaving has direct support for discrimination and transfer in bounded domains.
 
 **Logic**: mix different problem types and topics, forcing the brain to re-judge the strategy each time, improving discrimination and transfer.
 
@@ -373,6 +453,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Feedback · A
 
+**Origin**: `source-document`.
+**Evidence scope**: `core-mechanism` + `practice-consensus`. Task/process feedback is researched; the three-question implementation is a practice translation.
+
 **Logic**: feedback is one of the largest variables affecting learning; its value depends on pointing at the task and process, not at the person.
 
 **Application**: align on the standard first → give specific, timely, actionable information (three questions: what's the goal → where are we now → what's next) → land on the next action → follow up on the result.
@@ -384,6 +467,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 **Further reading**: [Hattie & Timperley (2007), The Power of Feedback](https://doi.org/10.3102/003465430298487)
 
 ### SQ3R Reading Method · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `indirect-mechanism` + `practice-consensus`. Retrieval and generation support components, not superiority of the entire five-step package.
 
 **Logic**: reading's inefficiency comes from passive word-scanning. SQ3R turns reading into retrieval practice via "question first, find answers, recite after reading".
 
@@ -399,6 +485,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Syntopical Reading · B
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus`. Cross-source comparison is a reading practice, not a validated universal sequence.
+
 **Logic**: a single book gives one author's perspective; syntopical reading gives a full landscape of one problem. It's the highest of the four reading levels in *How to Read a Book*.
 
 **Application**: fix the question first (not the book list) → find 5–10 relevant books → use inspectional reading to filter relevant chapters → build a neutral glossary (different authors name the same concept differently) → list the issues around the question → make a comparison table of each author's position on each issue → form your own judgment.
@@ -409,18 +498,21 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Zettelkasten (Slip-box) Method · B
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `indirect-mechanism` + `practice-consensus`. Generation and elaboration support related mechanisms; the complete system lacks controlled validation.
+
 **Logic**: the value of notes isn't storage, it's connection and reproduction. Luhmann wrote dozens of books from ~90,000 cards, not by memory but by letting notes cite each other and naturally grow themes.
 
 | Type | Purpose | Lifespan |
 | --- | --- | --- |
-| Fleeting note | Capture an idea, no formatting | Process within 24–48h |
+| Fleeting note | Capture an idea, no formatting | 24–48h is an adjustable practice default |
 | Literature note | A response to a book/article, keep the source | Long-term |
 | Permanent (atomic) note | One idea per card, in your own words, stands alone | Long-term asset |
 | Expression note | Several atomic notes assembled into an article/report/talk | One-off output |
 
 **Core principle**: **composition beats aggregation** — atomized knowledge recombines freely across contexts. Add bidirectional links so "what you write today" meets "what you wrote three years ago".
 
-**Boundary**: the Zettelkasten is easiest to turn into "an exquisite collection folder". **If three months pass with no expression note, the system is idling.** It benefits writers and researchers most; for people who only need retrieval, it's over-engineering.
+**Boundary**: the Zettelkasten is easiest to turn into "an exquisite collection folder". **A long period with no expression note suggests idling; three months is only an adjustable practice default.** It benefits writers and researchers most; for people who only need retrieval, it's over-engineering.
 
 **Evidence**: Luhmann's slip-box practice; the mechanism is consistent with generation effect, elaboration, and spaced retrieval, but lacks controlled experiments; graded B rather than A.
 
@@ -428,15 +520,21 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Output-Driven Input · B
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `indirect-mechanism` + `practice-consensus`. Generation and feedback support components; fixed output cycles remain practice defaults.
+
 **Logic**: fix the deliverable first (article, talk, project, course), then work backward to what you need to learn. It solves three problems at once: filtering input (don't learn the irrelevant), forcing processing (generation effect), and forming feedback (real readers/users).
 
-**Application**: fix a deliverable due in 2–4 weeks → work backward to the knowledge gaps → learn only the gaps → write/build as you learn → publish and get feedback → turn feedback into the next round of input.
+**Application**: fix a deliverable and deadline → work backward to the knowledge gaps → learn only the gaps → write/build as you learn → publish and get feedback → turn feedback into the next round of input. A 2–4 week cycle is an **adjustable practice default**.
 
 **Boundary**: easy to slide into "updating for the sake of updating", producing lots of low-quality content. **The deliverable must have real users and a real standard**, otherwise it's self-congratulation. Its division of labor with Feynman: Feynman is "explain it clearly", output-driven input is "make it real".
 
 **Further reading**: [Zhihu: don't just read and learn, output heavily](https://zhuanlan.zhihu.com/p/1890135062843982858)
 
 ### Cornell Notes · C
+
+**Origin**: `source-document`.
+**Evidence scope**: `indirect-mechanism` + `heuristic`. Retrieval practice supports the active ingredient; the page layout lacks direct evidence.
 
 **Logic**: upgrade note-taking from a copyist to a processing plant — a fixed page layout forces the three-stage deep processing of "record → distill → recite" in the moment, making notes a directly reviewable, self-testable knowledge asset.
 
@@ -452,6 +550,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Dual Coding · B
 
+**Origin**: `source-document`.
+**Evidence scope**: `core-mechanism` + `indirect-mechanism`. Verbal/visual representation has theoretical support; specific drawing routines require contextual verification.
+
 **Logic**: store the same information in two codes — verbal and visual — gaining an extra retrieval path; when the verbal cue breaks, the image cue can fill in; the two paths back each other up and reinforce each other.
 
 **Elements**: based on Dual Coding Theory: the verbal system (words, numbers) and the imagery system (images, space); represent the same knowledge in "text + diagram" and store/retrieve them together.
@@ -465,6 +566,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 **Further reading**: [Dual-coding theory — Wikipedia](https://en.wikipedia.org/wiki/Dual-coding_theory)
 
 ### Method of Loci (Memory Palace) · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `direct-method`. Ordered-list retention has direct research support, with narrow applicability and setup cost.
 
 **Logic**: spatial memory is one of the strongest human memory systems. Anchor the information to be remembered onto a familiar route, replacing "reciting" with "walking through", essentially adding a spatial retrieval cue — the same family as dual coding.
 
@@ -480,6 +584,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Learning Pyramid · C
 
+**Origin**: `source-document`.
+**Evidence scope**: `heuristic` + `indirect-mechanism`. Active output has related support; pyramid levels and retention percentages are not empirical findings.
+
 **Logic**: participation determines retention — a pyramid from passive reception to active output; the more "exhausting" the learning, the stronger the retention; "teaching" is the highest-leverage "learning".
 
 **Elements**: passive learning (lecture, reading, audio-visual, demonstration) retains little; active learning (group discussion, hands-on practice, teaching others / immediate application) retains much.
@@ -494,15 +601,21 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Simon Method · C
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `heuristic`. Focused effort is a plausible aid; six-month mastery is unsupported.
+
 **Logic**: the learning view of Herbert Simon (Nobel in economics, Turing Award) is summarized as: concentrate attention on one narrow domain and keep attacking it for a limited time, rather than spreading thin. Often packaged as "master a subject in 6 months".
 
-**Application**: pick a narrow-enough domain → break it into verifiable knowledge blocks → set a 3–6 month concentrated cycle → fixed high-density daily investment → verify with output (notes, projects, explanations).
+**Application**: pick a narrow-enough domain → break it into verifiable knowledge blocks → set a concentrated cycle → invest consistently → verify with output (notes, projects, explanations). A 3–6 month cycle is an **adjustable practice default**, not a mastery promise.
 
 **Boundary**: "master any subject in 6 months" is a propagation exaggeration, **with no controlled experiment supporting that number**. The credible part: focus + intensity + long duration beats scattered investment. It's fundamentally an "attention budget" problem, not magic.
 
 **Further reading**: [Simon Method (popular book)](https://book.douban.com/subject/36810902/)
 
 ### Knowledge Tree / Networked Learning · C
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `indirect-mechanism` + `heuristic`. Elaboration supports relating ideas, but a prescribed tree/network system is not directly validated.
 
 **Logic**: knowledge points memorized in isolation can't be retrieved. Hang each new piece of knowledge onto an existing structure; thinking repeatedly about the relationships between pieces during "classification" and "systematization" builds a retrievable network.
 
@@ -514,6 +627,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Action Learning · B
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus`. Real-problem group learning is a professional practice dependent on facilitation quality.
+
 **Logic**: Revans proposed **L = P + Q** — learning (L) equals existing knowledge (P) plus the ability to ask deep questions (Q). Management ability isn't taught in classrooms; it grows from solving real problems in team collaboration.
 
 **Application**: form a 4–8 person group → each person brings a real, unsolved problem → present → questions only, no advice → reflect on assumptions → form an action → bring back the result next time.
@@ -524,6 +640,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 
 ### Second Brain / PARA · C
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `heuristic` + `practice-consensus`. PARA is an organizing convention, not a demonstrated learning intervention.
+
 **Logic**: the failure of information management isn't collection, it's not organizing by "actionability". PARA replaces infinite nested folders with four top-level containers: Projects (a goal and a deadline), Areas (standards to maintain long-term), Resources (topics for possible future use), Archives (inactive items from the above).
 
 **Application**: judge each new item by "which project/area does it serve?" → file into the matching container → archive when a project ends → sweep the resource area monthly.
@@ -533,6 +652,9 @@ Each method owns one link; locate the problem first, then pick — they're not i
 **Further reading**: [Tiago Forte, *Building a Second Brain*](https://www.buildingasecondbrain.com/)
 
 ### Flow · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `core-mechanism` + `indirect-mechanism`. Flow conditions have research support; guaranteed productivity gains and entry rituals do not follow directly.
 
 **Logic**: Csikszentmihalyi's three flow conditions — clear goals, immediate feedback, and a match between challenge and skill. In flow, attention is highly concentrated, time perception warps, and efficiency rises markedly.
 
@@ -563,7 +685,12 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 | Can't see internal/external landscape | SWOT + PEST / 3C / Five Forces |
 | Fear of black swans, want antifragility | Barbell strategy (C-grade, heuristic only) |
 
+**Background comparison items**: PEST, 3C and Five Forces are summarized under Analysis Framework Library rather than having standalone full sections. Do not present them as primary recommendations with independent method evidence.
+
 ### Structured Thinking · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus` + `indirect-mechanism`. Chunking supports a related mechanism; likes and consulting anecdotes are not effectiveness evidence.
 
 **Logic**: when facing a complex problem, find a structure before filling in content. The brain can't process scattered information but is excellent at structured information. If a ready framework exists, apply it top-down; if not, induce one bottom-up.
 
@@ -573,11 +700,14 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 
 **Boundary**: structuring presupposes enough material. **Forcing a structure with insufficient material yields a beautiful empty shell.** It excels at "making the complex clear", not "creating from nothing" — the latter needs divergence and association.
 
-**Evidence**: a 50k-like Zhihu answer and consulting practice consensus; cognitive-load research supports "chunking lowers burden".
+**Evidence scope note**: consulting practice supplies conventions, while cognitive-load research supports only the related chunking mechanism. Popularity metrics are not method-effectiveness evidence.
 
-**Further reading**: [Zhihu 50k likes: how the truly capable think](https://news.mbalib.com/story/245492)
+**Further reading**: [MBAlib: how the truly capable think](https://news.mbalib.com/story/245492)
 
 ### Pyramid Principle · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus` + `indirect-mechanism`. Structured expression has related cognitive support; the exact framework remains a practice tool.
 
 **Logic**: unify "thinking" and "expressing" into the same tree — think bottom-up, express top-down. The brain can't process scattered information but handles structured information well.
 
@@ -591,6 +721,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 
 ### MECE · B
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus`. MECE is an analysis-quality checklist, not a guarantee of completeness or correctness.
+
 **Logic**: Mutually Exclusive, Collectively Exhaustive. It ensures analysis "thinks neither too much nor too little" — the precondition for each level of the pyramid to stand.
 
 **Application**: fix the decomposition purpose first (by time? by customer? by process?) → pick one dimension → check overlap (can one item fall into two groups?) → check gaps (anything that fits nowhere?) → name it (the name must summarize everything in the group).
@@ -600,6 +733,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 **Further reading**: [MECE principle — Wikipedia](https://en.wikipedia.org/wiki/MECE_principle)
 
 ### SCQA · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus`. SCQA is an opening convention, not an independently validated universal narrative structure.
 
 **Logic**: rebuild the audience's question with "situation–complication–question–answer" so your conclusion lands exactly on their question.
 
@@ -618,6 +754,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 
 ### 5W2H · B
 
+**Origin**: `source-document`.
+**Evidence scope**: `practice-consensus`. Seven questions support de-fuzzification; they are not a validated decision algorithm.
+
 **Logic**: use seven fixed dimensions to force de-fuzzification, dissecting the topic without dead angles, turning a vague idea into an executable, quantifiable, accountable plan.
 
 **Elements**: also called the seven-question analysis — What (purpose, content, or the task itself), Why (cause, motivation, necessity — whether it's worth doing), Who (owner, participants, users, or affected parties), When (start/end, key nodes, best timing), Where (location, stage, or entry point), How (method, steps, flow), How Much (cost/time input and expected output quantity/quality/standard).
@@ -632,17 +771,23 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 
 ### STAR · B
 
+**Origin**: `source-document`.
+**Evidence scope**: `practice-consensus`. Structured behavioral narrative is a practice template; self-reported results require corroboration.
+
 **Logic**: based on "past behavior is the best predictor of future performance", use structured narrative to turn fuzzy personal capability into objectively assessable behavioral evidence.
 
-**Application**: Situation — 1–2 sentences of background, only what's needed; Task — the core problem or goal, defining the scope of responsibility; Action — "judgment → action → collaboration", about 60%–70% of the length, first-person "I" to highlight personal contribution; Result — end with concrete data echoing the goal, using percentages, amounts, and time to persuade.
+**Application**: Situation — 1–2 sentences of background, only what's needed; Task — the core problem or goal, defining the scope of responsibility; Action — "judgment → action → collaboration", first-person "I" to highlight personal contribution; Result — end with concrete data echoing the goal. The 60%–70% Action length is an **adjustable practice default**, not a quality threshold.
 
-**Example**: an interview answer on "handling sudden risk" — S: three days before the promo, the core server overloaded and went down; T: recover within 24 hours and set a compensation plan; A: located the traffic-spike root cause, decided on scaling and query optimization, led the design of the "100-off-30" coupon; R: recovered in 12 hours, same-day GMV exceeded expectations by 15%, 40% redemption rate, complaints down to 2%.
+**Example (illustrative case; figures are not measured results)**: an interview answer on "handling sudden risk" — S: three days before the promo, the core server overloaded and went down; T: recover within 24 hours and set a compensation plan; A: located the traffic-spike root cause, decided on scaling and query optimization, led the design of the "100-off-30" coupon; R: recovered in 12 hours, same-day GMV exceeded expectations by 15%, 40% redemption rate, complaints down to 2%.
 
 **Boundary**: STAR is an expression template, not a structured interview; self-reports inflate easily and need probing details and counterfactuals to verify.
 
 **Further reading**: [What is the STAR method?](https://zhuanlan.zhihu.com/p/485385589), [STAR in data-PM interviews](https://www.woshipm.com/pmd/5517853.html), [Situation, task, action, result — Wikipedia](https://en.wikipedia.org/wiki/Situation,_task,_action,_result)
 
 ### Mind Mapping · C
+
+**Origin**: `source-document`.
+**Evidence scope**: `heuristic` + `indirect-mechanism`. Visualization and generation offer related support, not proof of universal memory or creativity gains.
 
 **Logic**: simulate the brain's radial thinking — turn linear, abstract information into a nonlinear, visual structure, using keywords, colors, images, and branches to clarify thinking, build systems, and spark association.
 
@@ -656,11 +801,14 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 
 ### SWOT Analysis · B
 
+**Origin**: `source-document`.
+**Evidence scope**: `practice-consensus`. SWOT organizes discussion; it does not independently generate a correct strategy.
+
 **Logic**: put internal and external reality on the same table — a calm four-cell inventory of "internal (strengths/weaknesses) × external (opportunities/threats)", turning a static list into a dynamic "attack / defend / transform" strategy.
 
 **Elements**: S strengths (internal: good at, leading, unique resources/capabilities), W weaknesses (internal: lacking, lagging, constraints), O opportunities (external: favorable, leverageable trends), T threats (external: risks and rival moves that may harm you); TOWS cross: SO attack, WO improve, ST defend, WT avoid.
 
-**Application**: build a 2×2 grid → list internal S/W objectively with facts and data, scan external O/T across industry, policy, competition, technology → keep only the 3–5 most critical items per cell, delete vague, undifferentiated statements → cross-generate strategy (SO use strengths to ride the trend, WO fix weaknesses to grab opportunities, ST use strengths to hedge risks, WT avoid where weakness meets risk) → translate into a plan with owners and a timeline.
+**Application**: build a 2×2 grid → list internal S/W objectively with facts and data, scan external O/T across industry, policy, competition, technology → keep only the critical few, delete vague statements → cross-generate strategy (SO use strengths to ride the trend, WO fix weaknesses to grab opportunities, ST use strengths to hedge risks, WT avoid where weakness meets risk) → translate into a plan with owners and a timeline. Three to five items per cell is an **adjustable practice default**.
 
 **Example**: a senior architect torn about jumping to Web3 — S: distributed architecture + AI delivery experience; W: no smart-contract practice; O: the Web3+AI early window; T: regulation and cash-flow risk; cross: SO pursue a tech-lead-level offer with equity on "architecture + AI", WO learn Solidity on the side, WT negotiate guaranteed cash and clear vesting/exit terms.
 
@@ -669,6 +817,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 **Further reading**: [SWOT analysis — Wikipedia](https://en.wikipedia.org/wiki/SWOT_analysis)
 
 ### 5 Whys · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus`. Iterative questioning is a root-cause practice; five iterations are neither necessary nor sufficient.
 
 **Logic**: ask "why" repeatedly to descend from the surface symptom to a changeable mechanism layer. A root-cause analysis tool from the Toyota Production System.
 
@@ -680,6 +831,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 
 ### Systems Thinking · B
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus` + `indirect-mechanism`. Feedback and delay concepts are useful lenses; diagrams require data validation.
+
 **Logic**: many problems "get worse the more you fix them" because we see only events, not structure. Systems thinking looks at three things: reinforcing loops (the more … the more …), balancing loops (self-correction), and delays (today's cause, tomorrow's effect).
 
 **Application**: draw a causal loop diagram → find reinforcing and balancing loops → mark delay links → find leverage points (change structure, not events) → run small experiments and observe long-term feedback.
@@ -689,6 +843,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 **Source**: Peter Senge, *The Fifth Discipline*.
 
 ### First Principles · B
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus` + `heuristic`. Rebuilding from basic facts is a reasoning aid, not a universally superior decision process.
 
 **Logic**: instead of reasoning by analogy ("everyone does it this way"), break down to irreducible basic facts and rebuild upward from them. Musk's phrasing: "peel away the surface layer by layer to see the essence, then walk back up from the essence."
 
@@ -700,6 +857,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 
 ### Sky–Rain–Umbrella · C
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `heuristic`. Fact/interpretation/action separation is a communication aid without direct method-package evidence.
+
 **Logic**: McKinsey's minimalist decision structure — Sky (facts) → Rain (interpretation) → Umbrella (action). Seeing dark clouds is a fact; judging it will rain is an interpretation; carrying an umbrella is an action.
 
 **Application**: when reporting, give facts first (data) → then interpretation (what this means) → then an action proposal (so do what).
@@ -710,6 +870,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 
 ### Golden Circle (Why-How-What) · C
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `heuristic`. Why-first narrative is suitable for some mobilization contexts, not a universal communication law.
+
 **Logic**: Simon Sinek proposes that inspirational communication starts with "why", not "what". It appeals to identity rather than information.
 
 **Boundary**: suits brand narrative, mobilization, and vision communication; not technical proposal reviews or data reports — those need conclusion and evidence first. **"Always lead with Why" is a misuse.**
@@ -718,6 +881,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 
 ### Six Thinking Hats · C
 
+**Origin**: `skill-extension`.
+**Evidence scope**: `heuristic` + `practice-consensus`. Parallel thinking is a facilitation convention with context-dependent value.
+
 **Logic**: meeting conflict often comes from "using different modes of thinking at the same time". Six hats split thinking into six parallel modes, everyone wearing one at a time: White (facts), Red (emotion), Black (risk), Yellow (value), Green (creativity), Blue (process).
 
 **Boundary**: suits meetings needing multiple perspectives with unequal participant status — protects minority views; not for urgent decisions, nor for small teams already well-aligned (feels bureaucratic).
@@ -725,6 +891,9 @@ Thinking methods solve "how to think clearly and express clearly". Locate the st
 **Further reading**: [Six Thinking Hats — Wikipedia](https://en.wikipedia.org/wiki/Six_Thinking_Hats)
 
 ### Analysis Framework Library · B/C
+
+**Origin**: `skill-extension`.
+**Evidence scope**: `practice-consensus` + `heuristic`. Each framework is a bounded comparison aid; the library is one catalog entry, not eight validated methods.
 
 The value of a framework is "saving the work of building a structure from scratch", but **using the wrong framework is more dangerous than using none**.
 
@@ -741,7 +910,10 @@ The value of a framework is "saving the work of building a structure from scratc
 
 ### Antifragility / Barbell Strategy · C
 
-**Logic**: Taleb argues that rather than predicting black swans, construct a structure that benefits from volatility. The barbell strategy: 85%–90% extremely conservative + 10%–15% extremely aggressive, abandoning the middle.
+**Origin**: `skill-extension`.
+**Evidence scope**: `heuristic`. Capped-downside exploration is a philosophy; percentages and domain transfers are not empirical prescriptions.
+
+**Logic**: Taleb argues that rather than predicting black swans, construct a structure that benefits from volatility. The barbell strategy combines a conservative base with a small high-upside allocation; 85%–90% and 10%–15% are **illustrative heuristic proportions**, not evidence-based allocations.
 
 **Application**: career: "stable main job + high-upside side project"; learning: "solid foundation + a little high-risk exploration"; investing: "cash/bonds + a small position in high volatility".
 
@@ -751,88 +923,7 @@ The value of a framework is "saving the work of building a structure from scratc
 
 ## Combining Methods
 
-A single method solves only one link's problem. The basis of combination is **division of labor by process** — direction, execution, and improvement are each handled by a different method — not "which method is better". The plans below come from cross-analysis of high-like practices on Zhihu, CSDN, and PingCode; **the first three chains have cross-validation from multiple independent sources, the last four are combinations derived from mechanism-based division of labor** — those marked "medium" still lack external cross-validation, so observe for a month before deciding to keep them.
-
-### Combination Principles
-
-1. **Divide by link**: one primary method per link; when two methods solve the same problem, drop one.
-2. **Minimal sufficiency**: keep a combination to 3–5 links; add a link only when the current combination exposes that bottleneck.
-3. **Evidence grading**: give judgment and verification links to S/A/B methods; C-grade only plays an execution-assist role.
-4. **Data validation**: a combination is a hypothesis; verify with completion rate, review data, etc.; if ineffective after a month, adjust the combination rather than stacking methods.
-
-### Chain Quick Reference
-
-| Scenario | Combination chain | Cross-validation |
-| --- | --- | --- |
-| Daily execution | Quadrants → SMART → Pomodoro/time-block → AAR | High (5+ independent sources) |
-| Learning a new field | SMART → Feynman + active recall → spaced repetition → interleaving → deliberate practice + feedback | High (3+ sources, mostly S/A components) |
-| Complex project | 5W2H → pre-mortem → decision matrix → AAR + PDCA | Medium-high (2–3 sources) |
-| Deep output | Energy curve → time blocking → deep work → shutdown ritual → KISS → PDCA | Medium (mechanism clear, no controlled experiment) |
-| Knowledge curation | Syntopical reading / SQ3R → atomic notes → active recall → spaced repetition → output → feedback | High (mostly S/A/B components) |
-| Problem solving | 5W2H → MECE → 5 Whys → decision matrix → pre-mortem → AAR | High (each has evidence or practice consensus) |
-| Long-term capability | Identity → atomic habits → deliberate practice → feedback → SOP → quarterly review | Medium (mostly B/C components) |
-
-### Case 1: Daily Execution Flow
-
-For a developer. Morning 10 minutes: list all tasks → classify with quadrants → fill the judgment criteria for cross-day tasks with SMART → assign 2–3 focus blocks to core tasks (25 or 50 minutes, adjusted by task) → log interruptions into a temporary list, handle after the block → 5-minute AAR in the evening → Sunday PDCA solidifies what worked and adjusts what didn't.
-
-**Key handoff**: quadrants decide "which to pick", Pomodoro only serves already-picked tasks; scheduling Pomodoros for all tasks is formalism.
-
-### Case 2: Learning a New Field
-
-For a technical certification. Week 0 sets the goal with SMART (e.g. "pass in 3 months, 6 hours a week") → every study session starts with active recall: close the material and reproduce the last framework → Feynman self-test section by section during close reading, return to the source when stuck → make Anki cards the same day for fact-type knowledge, handed to spaced repetition → mix question types when practicing (interleaving) → a mock exam every 2 weeks (deliberate practice + feedback), wrong answers locating the weakest sub-skill for the next round.
-
-**Key handoff**: active recall serves both preview (activating old knowledge) and review (retrieval practice); understanding → Feynman, memory → spaced repetition, application → interleaving and deliberate practice — no overlap, no gap.
-
-### Case 3: Complex Project
-
-For a system refactor. Kickoff: 5W2H turns the fuzzy order into a seven-question list (Why decides whether it's worth doing) → compare options with a decision matrix (weights fixed in advance to avoid post-hoc flattery) → pre-mortem pre-installs a risk list and monitoring signals, wired into the task queue rather than left on paper → execute per Case 1 → closeout AAR aligns expectations with reality → conclusions feed PDCA to solidify into standards and roll into the next cycle.
-
-**Key handoff**: the decision matrix compares candidate options; the pre-mortem only pre-rehearses an already-chosen plan — the two are not interchangeable or mergeable.
-
-### Case 4: Deep Output Flow
-
-For writing a technical proposal. The night before, use Top-Three to lock "tomorrow only advances the proposal draft" → in the morning, place the hardest section into 9:00–10:30 by the energy curve → phone silent, messages folded, one document open → single-task inside the block, log a breakpoint instead of switching when stuck → end the block with a 3-minute shutdown ritual (record the breakpoint and next step) → evening KISS with one line of "continue / stop / start" → Sunday PDCA checks whether deep blocks got eroded by meetings this week.
-
-**Key handoff**: **energy management decides "when", time blocking decides "what", deep work decides "how".** The order can't be reversed — scheduling time first and then finding yourself without energy is the most common failure.
-
-### Case 5: Knowledge Curation Flow
-
-For systematically learning a new technical domain. First define the goal as a question ("be able to independently design and explain this architecture's trade-offs") → syntopical read 2–3 classics + SQ3R the official docs → write one atomic note per section (own words + source) → self-test with active recall the same day, return for gaps → make cards for fact-type content into spaced repetition → produce one analysis article or internal share every two weeks → feed readers'/colleagues' follow-up questions back into the notes.
-
-**Key handoff**: **SQ3R gets it "read in", Zettelkasten gets it "stored", active recall gets it "retrieved", output gets it "used".** Missing any link leaves knowledge stuck at "seems like I learned it".
-
-### Case 6: Long-Term Capability Building (Quarterly)
-
-For "improving architecture ability". First fix the identity ("I'm an architect who makes trade-offs under constraints") → design a two-minute minimal action (read a passage of source code daily and write one comment) → attach it to an existing habit (after lunch) → use deliberate practice on the weakest sub-skill (e.g. capacity estimation) → get feedback from a senior colleague every two weeks → write stable, effective practices into a personal SOP → quarterly review: which actions stay, which go.
-
-**Key handoff**: **habits drive "consistency", deliberate practice drives "breakthrough".** Habits without deliberate practice plateau; deliberate practice without habits is three days on, two days off.
-
-### Common Combination Mistakes
-
-| Mistake | Manifestation | Fix |
-| --- | --- | --- |
-| Tool replaces method | Lots of time on configuring tools | Run the method first, then solidify into a tool |
-| Mechanical application | Pomodoro breaks a deep task's flow | Adjust duration by task nature |
-| Collecting replaces practice | Hundreds of saved methodologies, none run through | Run one at a time, 4 weeks each |
-| System over-design | Two weeks building Notion, abandoned in week 3 | Run it on paper and the simplest tool first |
-| Method stacking | Pomodoro + GTD + OKR + cards all at once | Keep 3–5 links; beyond that it collapses |
-| Ignoring boundaries | Using GTD for a three-person team | First ask "who was this method designed for" |
-| Learn but never drop | Keep "I already started" even when ineffective | Adjust after a month of ineffectiveness, don't add sunk cost |
-
-### Three Selection Questions
-
-1. **Which link am I stuck on?** Direction (don't know what to do), Execution (can't finish), Improvement (did it but didn't grow), Learning (learned but can't remember), Communication (can't explain) — locate first, then pick.
-2. **How much maintenance can I afford?** GTD, Zettelkasten, and Second Brain are heavy systems; if weekly maintenance exceeds 1 hour, you'll likely quit.
-3. **How do I know it works?** Fix an observable metric in advance (completion rate, review accuracy, delivery cycle) and check after a month. **A method without a validation plan is just faith.**
-
-### Three Reminders About "Viral Content"
-
-1. **Survivorship bias**: you see "people who succeeded with this method", not "people who failed with the same method".
-2. **Misattribution**: a successful person's method may just be a bystander factor; the real variables are resources, timing, and execution.
-3. **Narrative preference**: platforms reward "simple, certain, emotional" narratives, while real methods are "conditional, costly, and full of back-and-forth".
-
-Treat viral posts as leads, not conclusions; treat a method as a hypothesis, and validate it with a month of your own data.
+The authoritative [combination-chains.md](combination-chains.md) contains seven combination hypothesis cards, the Chain Quick Reference, six illustrative cases and the real-world validation protocol. Use 2–5 main stages, add optional branches only for observed bottlenecks, and keep component evidence separate from whole-chain maturity. The six cases belong to their respective cards and are not effect evidence.
 
 ### Further Reading
 

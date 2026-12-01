@@ -1,0 +1,10 @@
+{
+  "status": "not-run",
+  "run_id": null,
+  "model": null,
+  "skill_commit": null,
+  "executed_at": null,
+  "executor": null,
+  "cases_file": "evaluation/cases.json",
+  "transcripts": []
+}

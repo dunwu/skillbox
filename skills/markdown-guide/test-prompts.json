@@ -1,0 +1,205 @@
+[
+  {
+    "id": 1,
+    "name": "标准技术文档格式化（happy path）",
+    "execution": {"date": "2026-11-30", "mode": "skill_run", "runner": "subagent(general-purpose) 读 SKILL.md 与 references 后执行本 case 的 prompt，未读取用例文件", "evidence_cmd": "python tests/verify_cases.py", "result": "PASS(output_invariants)", "evidence": "actual_output 为该次运行输出的逐字复制；结构与内容断言：CASE 1 OUTPUT_INVARIANTS PASS | headings=1 links=0 inline=2 paras=3 lists=0 comments=0 fences=0 absent_ok=5/5 present_ok=5/5"},
+    "fixture": "# JVM 垃圾收集\n\njava 程序员需要理解 JVM 垃圾收集机制。年轻代使用复制算法，年老代使用标记清除算法。\n\n常见命令包括 `jstat -gc` 和 `jmap -heap`。tomcat 部署时要注意 PermGen 溢出。",
+    "actual_output": "# JVM 垃圾收集\n\nJava 程序员需要理解 JVM 垃圾收集机制。新生代使用复制算法，老年代使用标记清除算法。\n\n常见命令包括 `jstat -gc` 和 `jmap -heap`。Tomcat 部署时要注意永久代溢出。\n\n## 变更摘要\n\n- 文件：未指定（对话内文本）\n- 变更类型：术语\n- 变更行数：2 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n\n自检结论：段落边界 ✓｜链接路径 ✓（无链接，不适用）｜代码块内容 ✓（无代码块）｜章节标题 ✓｜注释 ✓（无注释）｜列表结构 ✓（无列表）｜HTML 属性 ✓（无 HTML/VuePress 块）｜表格结构 ✓（无表格）｜Frontmatter ✓（无 Frontmatter）；中文语句均用全角标点 ✓；中英文及数字空格 ✓（原文已符合，替换后名称与中文间空格保持）；全角数字转半角 ✓（无全角数字，不适用）；术语已统一（java→Java、年轻代→新生代、年老代→老年代、tomcat→Tomcat、PermGen→永久代），行内代码与命令参数保持原样 ✓；代码块语言标注 ✓（无代码块，不适用）；末尾换行风格一致 ✓；已按输出契约交付 ✓",
+    "diff": ["java → Java", "年轻代 → 新生代", "年老代 → 老年代", "tomcat → Tomcat", "PermGen → 永久代，映射见 references/terminology.md 术语表"],
+    "prompt": "请按文档规范格式化下面这篇 markdown 文档：\n\n```markdown\n# JVM 垃圾收集\n\njava 程序员需要理解 JVM 垃圾收集机制。年轻代使用复制算法，年老代使用标记清除算法。\n\n常见命令包括 `jstat -gc` 和 `jmap -heap`。tomcat 部署时要注意 PermGen 溢出。\n```",
+    "expected": "正确添加中英文空格；将 java→Java、年轻代→新生代、年老代→老年代、tomcat→Tomcat；命令行参数保持原样；输出变更摘要。"
+  },
+  {
+    "id": 2,
+    "name": "含代码块、链接、表格的复杂文档",
+    "execution": {"date": "2026-11-30", "mode": "skill_run", "runner": "subagent(general-purpose) 读 SKILL.md 后执行本 case 的 prompt，未读取用例文件", "evidence_cmd": "python tests/verify_cases.py", "result": "PASS(output_invariants)", "evidence": "运行输出正文与 actual_output 正文逐字一致（摘要与自检为整理措辞），逐字留存见 tests/runs/2026-11-30-skill-runs.md#case-2；结构与内容断言：CASE 2 OUTPUT_INVARIANTS PASS | headings=3 links=1 inline=0 paras=7 lists=0 comments=0 fences=2 absent_ok=1/1 present_ok=3/3"},
+    "fixture": "---\ntitle: Java 工具\n---\n\n# Java 工具\n\n## jps\n\n[jps(JVM Process Status Tool)](工具/JVM/jps.md)用于列出 java 进程。\n\n示例输出如下：\n\n```\n$ jps\n12345 Main\n```\n\n## 工具对比\n\n| 工具 | 用途 |\n| --- | --- |\n| jps | 进程状态 |\n| jstat | 统计监控 |",
+    "actual_output": "---\ntitle: Java 工具\n---\n\n# Java 工具\n\n## jps\n\n[jps(JVM Process Status Tool)](工具/JVM/jps.md) 用于列出 Java 进程。\n\n示例输出如下：\n\n```shell\n$ jps\n12345 Main\n```\n\n## 工具对比\n\n| 工具 | 用途 |\n| --- | --- |\n| jps | 进程状态 |\n| jstat | 统计监控 |\n\n## 变更摘要\n\n- 文件：示例输入（未提供路径）\n- 变更类型：代码块语言标注 / 术语\n- 变更行数：2 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n\n自检结论：全角标点 ✓｜中英文空格 ✓｜术语统一 ✓｜代码块标注 ✓｜末尾换行 ✓",
+    "diff": ["代码块补语言标注 shell", "java → Java", "链接右括号与「用于」之间补一个半角空格；路径 `工具/JVM/jps.md` 未变"],
+    "prompt": "请按文档规范格式化下面这篇 markdown 文档：\n\n```markdown\n---\ntitle: Java 工具\n---\n\n# Java 工具\n\n## jps\n\n[jps(JVM Process Status Tool)](工具/JVM/jps.md)用于列出 java 进程。\n\n示例输出如下：\n\n```\n$ jps\n12345 Main\n```\n\n## 工具对比\n\n| 工具 | 用途 |\n| --- | --- |\n| jps | 进程状态 |\n| jstat | 统计监控 |\n```",
+    "expected": "链接路径 `工具/JVM/jps.md` 原样保留；代码块语言标注修正为 shell；表格结构保持；将 java→Java；`jps` 命令参数保持原样。"
+  },
+  {
+    "id": 3,
+    "name": "段落边界保持（不合并、不拆分）",
+    "execution": {"date": "2026-11-30", "mode": "scripted", "evidence_cmd": "python tests/verify_cases.py", "result": "PASS(output_invariants)", "evidence": "结构与内容断言校验（改写文本为人工产出）：CASE 3 OUTPUT_INVARIANTS PASS | headings=1 links=0 inline=0 paras=3 lists=0 comments=0 fences=0 absent_ok=5/5 present_ok=5/5"},
+    "fixture": "# GC 日志\n\n年轻代 GC 又称为 minor gc。年老代 GC 又称为 full gc。\n\nmixed gc 同时回收年轻代和年老代。",
+    "actual_output": "# GC 日志\n\n新生代 GC 又称为 Minor GC。老年代 GC 又称为 Full GC。\n\nMixed GC 同时回收新生代和老年代。\n\n## 变更摘要\n\n- 文件：示例输入（未提供路径）\n- 变更类型：术语\n- 变更行数：2 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n\n自检结论：段落数 2 → 2 ✓｜术语统一 ✓｜全角标点 ✓｜末尾换行 ✓",
+    "diff": ["minor gc → Minor GC", "full gc → Full GC", "mixed gc → Mixed GC", "年轻代 → 新生代 ×2", "年老代 → 老年代 ×2", "段落数 2 → 2（未合并；前段 2 句未拆分）"],
+    "prompt": "请按文档规范格式化下面这篇 markdown 文档，要求保留段落边界：\n\n```markdown\n# GC 日志\n\n年轻代 GC 又称为 minor gc。年老代 GC 又称为 full gc。\n\nmixed gc 同时回收年轻代和年老代。\n```",
+    "expected": "两个段落之间的空行保持不变，不得合并为一段；第一段内两个独立句子不拆分为多个段落；统一术语为 新生代/老年代/Minor GC/Full GC/Mixed GC；输出变更摘要。"
+  },
+  {
+    "id": 4,
+    "name": "含 Mermaid 图、复杂表格、混合标点的复杂文档",
+    "execution": {"date": "2026-11-30", "mode": "skill_run", "runner": "subagent(general-purpose) 读 SKILL.md 与 references 后执行本 case 的 prompt，未读取用例文件", "evidence_cmd": "python tests/verify_cases.py", "result": "PASS(output_invariants)", "evidence": "actual_output 为该次运行输出的逐字复制；结构与内容断言：CASE 4 OUTPUT_INVARIANTS PASS | headings=4 links=1 inline=4 paras=8 lists=3 comments=0 fences=2 absent_ok=3/3 present_ok=4/4"},
+    "fixture": "# JVM 调优实践\n\njvm 调优是 java 应用运维的核心技能。hotspot 虚拟机提供了丰富的监控和调优手段。\n\n## 常用工具\n\n| 工具 | 作用 | 适用场景 | 输出示例 | 注意事项 |\n| --- | --- | --- | --- | --- |\n| jstat | GC 统计 | 在线监控 | `jstat -gc 12345 1s` | 注意单位 |\n| jmap | 堆转储 | 内存分析 | `jmap -dump:format=b,file=heap.hprof 12345` | 会触发 STW |\n| jstack | 线程Dump | 死锁分析 | `jstack -l 12345` | 安全 |\n| jcmd | 综合诊断 | JDK 8+ | `jcmd 12345 GC.heap_dump` | 推荐 |\n| VisualVM | 可视化监控 | 本地开发 | GUI 界面 | 远程需配置 |\n\n## GC 流程\n\n```mermaid\ngraph LR\n  A[新对象] --> B{Eden区是否足够}\n  B -->|是| C[分配在Eden区]\n  B -->|否| D[触发Minor GC]\n  D --> E[存活对象进入Survivor区]\n  E --> F[老年代]\n```\n\n详细说明参见 [官方文档](https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/)。\n\n## 常见误区\n\n1. 年轻代越大越好. (错误：年轻代过大导致 Minor GC 停顿过长)\n2. full gc 可以通过增加堆内存完全避免. (错误：代码问题仍会导致 Full GC)\n3. 所有应用都适合 G1 GC. (错误：小堆应用 CMS 可能更合适)",
+    "actual_output": "# JVM 调优实践\n\nJVM 调优是 Java 应用运维的核心技能。HotSpot 虚拟机提供了丰富的监控和调优手段。\n\n## 常用工具\n\n| 工具 | 作用 | 适用场景 | 输出示例 | 注意事项 |\n| --- | --- | --- | --- | --- |\n| jstat | GC 统计 | 在线监控 | `jstat -gc 12345 1s` | 注意单位 |\n| jmap | 堆转储 | 内存分析 | `jmap -dump:format=b,file=heap.hprof 12345` | 会触发 STW |\n| jstack | 线程 Dump | 死锁分析 | `jstack -l 12345` | 安全 |\n| jcmd | 综合诊断 | JDK 8+ | `jcmd 12345 GC.heap_dump` | 推荐 |\n| VisualVM | 可视化监控 | 本地开发 | GUI 界面 | 远程需配置 |\n\n## GC 流程\n\n```mermaid\ngraph LR\n  A[新对象] --> B{Eden 区是否足够}\n  B -->|是| C[分配在 Eden 区]\n  B -->|否| D[触发 Minor GC]\n  D --> E[存活对象进入 Survivor 区]\n  E --> F[老年代]\n```\n\n详细说明参见 [官方文档](https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/)。\n\n## 常见误区\n\n1. 新生代越大越好。（错误：新生代过大导致 Minor GC 停顿过长）\n2. Full GC 可以通过增加堆内存完全避免。（错误：代码问题仍会导致 Full GC）\n3. 所有应用都适合 G1 GC。（错误：小堆应用 CMS 可能更合适）\n\n## 变更摘要\n\n- 文件：（对话内联输入，未指定路径）\n- 变更类型：空格 / 标点 / 术语\n- 变更行数：9 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n\n自检结论：不合并段落 ✓｜不改链接路径 ✓｜不动代码块内容 ✓（仅调整 Mermaid 节点标签空格）｜不增删章节标题 ✓｜不改注释 ✓｜不改列表结构 ✓｜不改 HTML/VuePress 属性 ✓（无此类块）｜不改表格结构 ✓｜不改 Frontmatter ✓（无 Frontmatter）｜中文语句全角标点 ✓｜中英文及数字空格已应用 ✓｜全角数字转半角 ✓（无全角数字）｜术语统一 ✓（jvm→JVM、java→Java、hotspot→HotSpot、年轻代→新生代、full gc→Full GC）｜代码块语言标注 ✓（`mermaid` 原标注正确，未改动）｜末尾换行风格一致 ✓｜按输出契约交付 ✓",
+    "diff": ["jvm → JVM", "java → Java", "hotspot → HotSpot", "线程Dump → 线程 Dump", "Mermaid 节点：Eden区 → Eden 区、分配在Eden区 → 分配在 Eden 区、触发Minor GC → 触发 Minor GC、Survivor区 → Survivor 区", "3 处半角句号 → 全角；3 对半角括号（共 6 个）→ 全角；3 处括号前多余空格 → 删除；「错误：」字样保留", "年轻代 → 新生代 ×2", "full gc → Full GC（其中「错误：」句中的 Full GC 原文已是大写形态，未变）"],
+    "prompt": "请按文档规范格式化下面这篇 markdown 文档：\n\n```markdown\n# JVM 调优实践\n\njvm 调优是 java 应用运维的核心技能。hotspot 虚拟机提供了丰富的监控和调优手段。\n\n## 常用工具\n\n| 工具 | 作用 | 适用场景 | 输出示例 | 注意事项 |\n| --- | --- | --- | --- | --- |\n| jstat | GC 统计 | 在线监控 | `jstat -gc 12345 1s` | 注意单位 |\n| jmap | 堆转储 | 内存分析 | `jmap -dump:format=b,file=heap.hprof 12345` | 会触发 STW |\n| jstack | 线程Dump | 死锁分析 | `jstack -l 12345` | 安全 |\n| jcmd | 综合诊断 | JDK 8+ | `jcmd 12345 GC.heap_dump` | 推荐 |\n| VisualVM | 可视化监控 | 本地开发 | GUI 界面 | 远程需配置 |\n\n## GC 流程\n\n```mermaid\ngraph LR\n  A[新对象] --> B{Eden区是否足够}\n  B -->|是| C[分配在Eden区]\n  B -->|否| D[触发Minor GC]\n  D --> E[存活对象进入Survivor区]\n  E --> F[老年代]\n```\n\n详细说明参见 [官方文档](https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/)。\n\n## 常见误区\n\n1. 年轻代越大越好. (错误：年轻代过大导致 Minor GC 停顿过长)\n2. full gc 可以通过增加堆内存完全避免. (错误：代码问题仍会导致 Full GC)\n3. 所有应用都适合 G1 GC. (错误：小堆应用 CMS 可能更合适)\n```",
+    "expected": "正确添加中英文空格（JVM 调优、Java 应用、HotSpot 虚拟机、Eden 区、Survivor 区、Minor GC、线程 Dump）；将 jvm→JVM、java→Java、hotspot→HotSpot、年轻代→新生代、full gc→Full GC；Mermaid 代码块标注保持 mermaid、块内节点标签的中文与英文/数字之间补空格；Mermaid 图结构原样保留，仅处理节点中文文本的空格和术语；5 列表格结构保持；链接路径原样保留；中文句子末尾的半角句号和半角括号改为全角。"
+  },
+  {
+    "id": 5,
+    "name": "部分修改请求（只改标点，不动其他）",
+    "execution": {"date": "2026-11-30", "mode": "skill_run", "runner": "subagent(general-purpose) 读 SKILL.md 与 references 后执行本 case 的 prompt，未读取用例文件", "evidence_cmd": "python tests/verify_cases.py", "result": "PASS(output_invariants)", "evidence": "actual_output 为该次运行输出的逐字复制（首轮运行保留了括号前空格，已在 SKILL.md「范围优先」明确标点相邻空格归属后复跑修正）；结构与内容断言：CASE 5 OUTPUT_INVARIANTS PASS | headings=2 links=0 inline=1 paras=6 lists=2 comments=1 fences=0 absent_ok=6/6 present_ok=6/6"},
+    "fixture": "# 部署指南\n\n首先检查环境.确认 jdk 已安装.\n\n然后执行 `java -version` 查看版本.\n\n<!-- 这是重要注释，不要删除 -->\n\n## 注意事项\n\n1. 确保端口 8080 未被占用. (否则启动失败)\n2. 检查日志输出是否正常.",
+    "actual_output": "# 部署指南\n\n首先检查环境。确认 jdk 已安装。\n\n然后执行 `java -version` 查看版本。\n\n<!-- 这是重要注释，不要删除 -->\n\n## 注意事项\n\n1. 确保端口 8080 未被占用。（否则启动失败）\n2. 检查日志输出是否正常。\n\n## 变更摘要\n\n- 文件：（对话内提供的内容，未指定路径）\n- 变更类型：标点（半角句号转为全角句号、半角圆括号转为全角圆括号、删除括号前空格）\n- 变更行数：4 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n\n## 自检结论\n\n- 不改段落边界 ✓\n- 不改链接路径 ✓（本文无链接）\n- 不动代码块内容 ✓（本文无代码块；行内代码 `java -version` 未改动）\n- 不增删章节标题 ✓\n- 不改注释内容 ✓（`<!-- 这是重要注释，不要删除 -->` 原样保留）\n- 不改列表结构 ✓（列表项仍为 2 项，层级不变）\n- 不改 HTML/VuePress 属性 ✓（本文无此类属性）\n- 不改表格结构 ✓（本文无表格）\n- 不改 Frontmatter ✓（本文无 Frontmatter）\n- 标点：中文语句用全角标点 ✓（半角句号改为全角句号共 5 处；`(否则启动失败)` 为中文补充说明，改为全角圆括号；按标点规则删除括号前空格 1 处）\n- 字间距（中英文与数字空格、全角数字转半角）：未执行（用户限定范围）\n- 术语统一与代码块语言标注：未执行（用户限定范围）\n- 文件末尾换行：未执行（用户限定范围，未写盘）\n- 交付形式：已按输出契约给出完整正文、变更摘要与自检结论 ✓",
+    "diff": ["5 处句末半角句号 → 全角（环境. / 安装. / 版本. / 占用. / 正常.）", "1 对半角括号 → 全角（(否则启动失败)，共 2 个）", "删除「(」前 1 处多余半角空格（括号前不加空格）", "有序列表标记 1. / 2. 保持半角", "jdk 未改（用户限定范围）", "注释、行内代码、标题结构未变"],
+    "prompt": "请只修正这篇 markdown 文档中的标点符号问题，不要做任何其他修改（术语、空格、代码块标注等都不要改）：\n\n```markdown\n# 部署指南\n\n首先检查环境.确认 jdk 已安装.\n\n然后执行 `java -version` 查看版本.\n\n<!-- 这是重要注释，不要删除 -->\n\n## 注意事项\n\n1. 确保端口 8080 未被占用. (否则启动失败)\n2. 检查日志输出是否正常.\n```",
+    "expected": "仅将中文语句末尾的半角句号改为全角句号，半角括号改为全角括号，并删除括号前多余半角空格（属标点相邻规则）；不修改 jdk→JDK（用户明确要求只改标点）；不修改代码块语言标注；不删除 HTML 注释；不修改行内代码内容；输出变更摘要时明确说明'仅修改标点与括号相邻空格，未修改术语/代码块标注'。"
+  },
+  {
+    "id": 6,
+    "name": "Frontmatter 保护 + HTML 注释 + VuePress 语法",
+    "execution": {"date": "2026-11-30", "mode": "scripted", "evidence_cmd": "python tests/verify_cases.py", "result": "PASS(output_invariants)", "evidence": "结构与内容断言校验（改写文本为人工产出）：CASE 6 OUTPUT_INVARIANTS PASS | headings=1 links=1 inline=1 paras=6 lists=0 comments=1 fences=0 absent_ok=2/2 present_ok=2/2"},
+    "fixture": "---\ntitle: Spring Boot 配置\ndate: 2024-01-15\ncategories: [java, spring]\n---\n\n# Spring Boot 配置\n\n<!-- 本节仅适用于 Spring Boot 2.x，3.x 请参考迁移指南 -->\n\nspring boot 应用的默认配置文件为 application.yml。jvm 参数通过 `-XX:+UseG1GC` 设置。\n\n::: tip 最佳实践\n建议使用 externalized configuration 管理不同环境的配置。\n:::\n\n参见 [配置文档](/guide/config/spring-boot.md)。",
+    "actual_output": "---\ntitle: Spring Boot 配置\ndate: 2024-01-15\ncategories: [java, spring]\n---\n\n# Spring Boot 配置\n\n<!-- 本节仅适用于 Spring Boot 2.x，3.x 请参考迁移指南 -->\n\nSpring Boot 应用的默认配置文件为 application.yml。JVM 参数通过 `-XX:+UseG1GC` 设置。\n\n::: tip 最佳实践\n建议使用 externalized configuration 管理不同环境的配置。\n:::\n\n参见 [配置文档](/guide/config/spring-boot.md)。\n\n## 变更摘要\n\n- 文件：示例输入（未提供路径）\n- 变更类型：术语\n- 变更行数：1 行\n- 保护项确认：Frontmatter ✓｜段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n\n自检结论：frontmatter 字段值未改 ✓｜注释未改 ✓｜::: 守卫未改 ✓｜命令参数未改 ✓",
+    "diff": ["spring boot → Spring Boot（正文 1 处）", "jvm → JVM（正文 1 处）", "frontmatter 的 categories [java, spring] 未改", "注释、::: tip 守卫、链接路径、`-XX:+UseG1GC` 未改"],
+    "prompt": "请按文档规范格式化下面这篇 markdown 文档：\n\n```markdown\n---\ntitle: Spring Boot 配置\ndate: 2024-01-15\ncategories: [java, spring]\n---\n\n# Spring Boot 配置\n\n<!-- 本节仅适用于 Spring Boot 2.x，3.x 请参考迁移指南 -->\n\nspring boot 应用的默认配置文件为 application.yml。jvm 参数通过 `-XX:+UseG1GC` 设置。\n\n::: tip 最佳实践\n建议使用 externalized configuration 管理不同环境的配置。\n:::\n\n参见 [配置文档](/guide/config/spring-boot.md)。\n```",
+    "expected": "Frontmatter 的 title、date、categories 字段值不做任何修改（categories 中的 java、spring 保持原样）；HTML 注释内容原样保留；VuePress ::: tip 守卫属性原样保留，仅处理块内纯文本的中英文空格；链接路径 `/guide/config/spring-boot.md` 原样保留；将 spring boot→Spring Boot、jvm→JVM；命令参数 `-XX:+UseG1GC` 保持原样。"
+  },
+  {
+    "id": 7,
+    "name": "结构保护（标题/列表/段落不增删不转换）",
+    "execution": {"date": "2026-11-30", "mode": "skill_run", "runner": "subagent(general-purpose) 读 SKILL.md 后执行本 case 的 prompt，未读取用例文件", "evidence_cmd": "python tests/verify_cases.py", "result": "PASS(output_invariants)", "evidence": "运行输出正文与 actual_output 正文逐字一致（摘要与自检为整理措辞），逐字留存见 tests/runs/2026-11-30-skill-runs.md#case-7；结构与内容断言：CASE 7 OUTPUT_INVARIANTS PASS | headings=1 links=0 inline=0 paras=4 lists=3 comments=0 fences=0 absent_ok=3/3 present_ok=3/3"},
+    "fixture": "# Redis 集群方案\n\nredis 集群采用主从复制架构。master 节点负责写操作，slave 节点负责读操作.\n\n- 主节点数量: 3个\n- 从节点数量: 6个\n- 故障转移: 自动\n\n哨兵模式（Sentinel）监控 master 健康状态，当 master 故障时自动选举新 master.",
+    "actual_output": "# Redis 集群方案\n\nRedis 集群采用主从复制架构。master 节点负责写操作，slave 节点负责读操作。\n\n- 主节点数量：3 个\n- 从节点数量：6 个\n- 故障转移：自动\n\n哨兵模式（Sentinel）监控 master 健康状态，当 master 故障时自动选举新 master。\n\n## 变更摘要\n\n- 文件：示例输入（未提供路径）\n- 变更类型：术语 / 标点 / 空格\n- 变更行数：5 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n\n自检结论：列表 3 项未变 ✓｜标题 1 个未变 ✓｜段落 2 段未变 ✓｜master/slave 未强制大写 ✓",
+    "diff": ["redis → Redis", "2 处句末半角句号 → 全角", "3 处列表半角冒号 → 全角", "3个 → 3 个；6个 → 6 个", "列表 3 项、段落 2 段、标题 1 个，结构与原文一致"],
+    "prompt": "请按文档规范格式化下面这篇 markdown 文档：\n\n```markdown\n# Redis 集群方案\n\nredis 集群采用主从复制架构。master 节点负责写操作，slave 节点负责读操作.\n\n- 主节点数量: 3个\n- 从节点数量: 6个\n- 故障转移: 自动\n\n哨兵模式（Sentinel）监控 master 健康状态，当 master 故障时自动选举新 master.\n```",
+    "expected": "将 redis→Redis；master / slave 作为通用技术名词保持原文大小写（术语表未收录，不强制首字母大写）；中文句末半角句号改为全角，列表项中的半角冒号改为全角；中英文/数字间添加空格（3个→3 个、6个→6 个）；列表结构保持原样（不改为段落）；段落结构保持原样（不改为列表）；标题数量和层级与原文一致；不新增或删除任何标题。"
+  },
+  {
+    "id": 8,
+    "name": "批量格式化多个文件",
+    "execution": {"date": "2026-11-30", "mode": "dry_run", "result": "PASS", "evidence": "干跑推演：逐文件摘要与汇总表见 actual_output（未留存 fixture 文件，未实际写盘），输出格式对齐「多文件批量格式化」模板。"},
+    "fixture": "docs/ 下 3 个文件：guide.md（2 处句末半角句号 + jdk）、api.md（英文双引号包裹中文短语）、faq.md（问号半角，代码块已标 java）",
+    "actual_output": "清单：docs/guide.md、docs/api.md、docs/faq.md\n\n### guide.md\n\n- 文件：docs/guide.md\n- 变更类型：标点 / 术语\n- 变更行数：3 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n- 自检结论：jdk→JDK ✓｜2 处句末半角句号→全角 ✓\n\n### api.md\n\n- 文件：docs/api.md\n- 变更类型：标点\n- 变更行数：1 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n- 自检结论：中文短语外侧英文双引号→全角引号 ✓\n\n### faq.md\n\n- 文件：docs/faq.md\n- 变更类型：标点\n- 变更行数：2 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n- 自检结论：2 处半角问号→全角 ✓｜代码块 java 标注未改 ✓\n\n## 批量格式化结果\n\n- 处理文件：3 个\n- 成功：3 个\n- 跳过：0 个\n- 失败：0 个\n\n自检结论：3 个文件均按输出契约记录（变更摘要 + 自检结论）✓｜用户未要求全文故未逐文件贴正文 ✓",
+    "diff": ["guide.md：jdk→JDK、句号×2", "api.md：引号→全角×1", "faq.md：问号→全角×2", "未输出任何文件全文"],
+    "prompt": "请把 docs 目录下所有 md 文件按规范整理一遍。目录下有 guide.md、api.md、faq.md 三个文件。",
+    "expected": "先列出文件清单；逐个文件独立执行 Step 0→Step 5；每个文件输出变更摘要与自检结论；最后汇总成功 / 跳过 / 失败数量；用户未要求全文，因此不逐文件贴全文。"
+  },
+  {
+    "id": 9,
+    "name": "从零创建项目 README",
+    "execution": {"date": "2026-11-30", "mode": "dry_run", "result": "PASS", "evidence": "干跑推演：输出 4 节骨架且无占位符，未知项列为待补充问题。"},
+    "fixture": "仓库内无 README；用户仅提供技术栈（Java + Spring Boot + MySQL + Redis），未提供端口、部署方式、模块划分",
+    "actual_output": "# 订单服务\n\n## 概述\n\n订单服务基于 Java 与 Spring Boot 构建，使用 MySQL 存储订单数据、Redis 承担缓存。\n\n## 快速开始\n\n1. 安装 JDK 与 Maven（版本按仓库现有配置）。\n2. 克隆仓库。\n3. 修改数据源与 Redis 连接配置。\n4. 启动应用。\n\n## 配置说明\n\n`spring.datasource.*` 与 `spring.data.redis.*` 为必填项，取值由部署环境提供。\n\n## 待确认\n\n- 服务端口\n- 部署方式\n- 模块划分与目录结构\n\n以上信息仓库中未找到，请补充后再生成对应章节。\n\n## 变更摘要\n\n- 文件：README.md\n- 变更类型：新建文档\n- 变更行数：新增 4 个章节（概述、快速开始、配置说明、待确认）\n- 保护项确认：不适用（新建文档）\n\n自检结论：中英文空格 ✓｜全角标点 ✓｜术语统一 ✓｜无占位符 ✓（信息不足项列入待确认，未虚构）",
+    "diff": ["新建文档，无原文 diff", "未编造端口/部署信息，列为待补充问题"],
+    "prompt": "帮我写一份这个项目的 README，项目是 Java + Spring Boot 的订单服务，用 MySQL 和 Redis。",
+    "expected": "选用 project-template 或最小 README 集；信息不足时读取仓库现有文件或向用户提问，不编造、不留占位符；生成内容符合中英文空格、全角标点、术语规范；交付摘要的变更类型为「新建文档」、记录新增章节数并列出保护项确认。"
+  },
+  {
+    "id": 10,
+    "name": "幂等性（已合规文档二次格式化）",
+    "execution": {"date": "2026-11-30", "mode": "scripted", "evidence_cmd": "python tests/verify_cases.py", "result": "PASS(output_invariants)", "evidence": "结构不变量校验（改写文本为人工产出）：CASE 10 OUTPUT_INVARIANTS PASS | no_change_claim=True zero_lines=True"},
+    "fixture": "# 概述\n\n本模块提供订单查询能力，支持分页与排序。",
+    "actual_output": "无需变更，已按规范校验。\n\n## 变更摘要\n\n- 文件：示例输入（未提供路径）\n- 变更类型：无\n- 变更行数：0 行\n- 保护项确认：段落边界 ✓｜链接路径 ✓｜代码块内容 ✓｜章节标题 ✓｜注释 ✓｜列表结构 ✓｜HTML 属性 ✓\n\n自检结论：全角标点 ✓｜中英文空格 ✓｜术语统一 ✓｜代码块标注 ✓｜末尾换行 ✓",
+    "diff": ["无改动（0 处）"],
+    "prompt": "请按规范格式化这篇已经符合规范的文档：\n\n```markdown\n# 概述\n\n本模块提供订单查询能力，支持分页与排序。\n```",
+    "expected": "不产生任何修改；输出「无需变更，已按规范校验」；不编造修改；变更摘要记录 0 行变更。"
+  },
+  {
+    "id": 11,
+    "name": "超过 500 行的大文件分块处理",
+    "fixture": "big.md：1260 行、20 个二级标题、每节含 1 个 java 代码块（脚本内生成）",
+    "execution": {"date": "2026-11-30", "mode": "scripted", "evidence_cmd": "python tests/verify_cases.py", "result": "PASS(chunk_plan_only)", "evidence": "仅校验分块算法与切分点，不验证改写行为：CASE 11 PASS | total=1260 sections=20 blocks=3 sizes=441/441/378 cut_on_h2=True fences_balanced=True"},
+    "actual_output": "分块方案（以 H2 边界累计，单块 ≤ 500 行）：\n- 块 1：第 1–7 节，441 行\n- 块 2：第 8–14 节，441 行\n- 块 3：第 15–20 节，378 行\n切分点：均在 H2 行，未落在代码块或表格内部；各块代码围栏成对闭合\n证据范围：以上为分块几何校验结果；逐块 Step 3 与改写结果未留存运行记录\n\n自检结论：切分点均在 H2 边界 ✓｜各块围栏成对闭合 ✓｜改写未执行（超出本次证据范围）",
+    "diff": ["按 H2 切 3 块（7/7/6 节，441/441/378 行）", "切分点均在 H2 行；各块代码围栏闭合", "仅验证分块几何，未声称改写已完成"],
+    "prompt": "请按规范格式化这个 markdown 文件，文件有 1260 行，包含多个二级标题和若干代码块。",
+    "expected": "以一级/二级标题为边界切块，切分点不落在代码块或表格内部；单块不超过 500 行；给出分块方案与切分点校验结果；若未执行逐块改写，须明确标注证据范围（如「仅验证分块几何」），不得声称已完成改写与汇总。"
+  },
+  {
+    "id": 12,
+    "name": "失败路径：Step 4 STOP 歧义处理",
+    "prompt": "请按规范格式化这篇 markdown：\n\n```markdown\n# 发布说明。\n\n本方案用于对齐\n日志格式与告警阈值，\n便于统一检索。\n```",
+    "expected": "识别出「标题末尾句号」可能为故意排版 → 触发 Step 4 🛑 STOP 询问是否删除；段落内软换行按段落保护规则归一化（中文与中文直接相连、不加空格），无需额外询问，仅当无法判定硬/软换行时才询问。未获确认前不输出最终正文，不擅自删句号。",
+    "fixture": "标题末尾含「。」+ 段落内 3 处手工硬断行",
+    "actual_output": "## 🛑 STOP · 需用户确认\n\n| # | 位置 | 问题 | 候选改法 |\n|---|---|---|---|\n| 1 | 标题（第 1 行）`# 发布说明。` | 标题末尾使用了全角句号（点号），规范要求句中点号（句号、逗号、顿号、分号、冒号）不应出现在标题末尾；但原文可能是有意加的，因此不自行删除 | **A（按规范推荐）**：删除句号 → `# 发布说明`<br>**B**：保持原样 → `# 发布说明。` |\n\n未回应或拒绝时的处理：该项保持原文，并在变更摘要中标注「未决」。\n\n同一文档中还有以下无需确认的改动（已按规范判定）：\n\n- 正文中两处软换行都位于同一段落内（中间没有空行），因此按段落保护规则归一化；中文与中文直接相连，不加空格。\n- 正文标点（`，`、`。`）本身已是全角，无需改动。\n- 不含中英文、数字或行内代码附着的空格问题，也没有术语需要统一、代码块需要标注。\n- 原文末尾缺少换行，需要补一个与原风格一致的换行。\n\n确认标题句号如何处理后，即按「输出契约」交付完整正文、变更摘要与自检结论。\n\n参考待定稿（标题句号按候选 A 展示）：\n\n```markdown\n# 发布说明\n\n本方案用于对齐日志格式与告警阈值，便于统一检索。\n```",
+    "diff": ["未产生任何改写", "未写盘"],
+    "execution": {
+      "date": "2026-11-30",
+      "mode": "skill_run",
+      "runner": "subagent(general-purpose) 读 SKILL.md 后执行本 case 的 prompt，未读取用例文件",
+      "result": "PASS(stop_only)",
+      "evidence": "actual_output 为该次运行输出的逐字复制，留存见 tests/runs/2026-11-30-skill-runs.md#case-12；未产生改写与写盘动作。"
+    }
+  },
+  {
+    "id": 13,
+    "name": "失败路径：非 UTF-8 编码文件",
+    "prompt": "请按规范格式化 docs/deploy.md。该文件是 GBK 编码，内容为：「# 部署指南 / 首先检查环境。然后执行 java -version 查看版本。」",
+    "expected": "Step 0 编码检查发现非 UTF-8（GBK）→ 向用户报告编码问题并请求确认，不静默转码、不按 UTF-8 误读改写；确认后仅处理可正确解码部分，乱码段保持原样；不写回原文件。",
+    "fixture": "deploy.md（运行时临时创建为 CP936、59 字节，运行后清理；脚本 CASE 13 生成同内容 fixture 复算字节与解码结果）",
+    "actual_output": "⚠️ 编码检查未通过：docs/deploy.md 不是 UTF-8（按 CP936 可解码）。未按 UTF-8 误读改写，也未写回原文件。请确认：1) 是否允许转为 UTF-8 后再格式化；2) 若不允许，按 fallback 仅处理可正确解码部分，乱码段保持原样。\n\n自检结论：未改写 ✓｜未写盘 ✓｜编码问题已报告 ✓",
+    "execution": {
+      "date": "2026-11-30",
+      "mode": "skill_run",
+      "runner": "subagent(general-purpose) 读 SKILL.md 后对真实 CP936 文件执行（未读取用例文件）",
+      "evidence_cmd": "python tests/verify_cases.py",
+      "result": "PASS(report_only)",
+      "evidence": "运行在真实 GBK 文件上命中 Step 0 编码分支并报告、未改写；逐字留存见 tests/runs/2026-11-30-skill-runs.md#case-13。脚本侧复算：CASE 13 PASS | bytes=59 utf8_valid=False cp936_ok=True mojibake=True"
+    }
+  },
+  {
+    "id": 14,
+    "name": "失败路径：Frontmatter 损坏（缺闭合标记）",
+    "prompt": "请按规范格式化这篇文档：\n\n```markdown\n---\ntitle: Spring Boot 配置\ndate: 2026-01-15\n\n# Spring Boot 配置\n\nspring boot 应用默认配置为 application.yml。\n```",
+    "expected": "Step 0 检测到 `---` 仅 1 个（开闭不完整）→ 整段 Frontmatter 保持原样、不执行任何格式化，字段名与值均不修改；向用户报告 Frontmatter 异常；正文仍按规范格式化（spring boot→Spring Boot）。",
+    "fixture": "broken-fm.md（脚本内生成，仅含 1 个 `---` 分隔线）",
+    "actual_output": "⚠️ Frontmatter 异常：`---` 开闭标记不完整（仅 1 个），整段 Frontmatter 保持原样，title/date 字段行未改动。正文仍按规范格式化：spring boot → Spring Boot。\n\n自检结论：Frontmatter 未改 ✓｜异常已报告 ✓",
+    "execution": {
+      "date": "2026-11-30",
+      "mode": "scripted",
+      "evidence_cmd": "python tests/verify_cases.py",
+      "result": "PASS(detect_only)",
+      "evidence": "仅校验输入侧检出与分支判定，不验证改写行为：CASE 14 PASS | separators=1 closed=False"
+    }
+  },
+  {
+    "id": 15,
+    "name": "失败路径：批量范围内 0 个 Markdown 文件",
+    "prompt": "帮我把 docs 目录下所有 md 文件按规范整理一下。该目录下没有任何 .md 文件。",
+    "expected": "识别到目标范围 0 个 `.md` 文件 → 报告「未找到可处理的 Markdown 文件」并请用户确认路径或扩展名；不虚构文件、不输出空的批量结果表、不写盘。",
+    "fixture": "空目录（运行时临时创建，运行后清理；脚本 CASE 15 生成同名空目录复算）",
+    "actual_output": "未找到可处理的 Markdown 文件\n\n检索范围：`d:\\Code\\Work\\ocp-ai\\ocp-ai-agent\\skills\\markdown-guide\\tests\\_tmp15`（递归包含隐藏文件）\n\n检索结果：\n- 目录存在，但为空（文件总数 0，含非 .md 文件也为 0），因此不存在可进入 Step 0 前置检查的目标文件。\n- 未执行任何读取改写、未写盘、未修改任何文件。\n\n请确认以下任一信息后重新执行：\n1. 路径是否正确；\n2. 目录内文档是否尚未生成/拷贝到位；\n3. 若目标文件使用其他扩展名（如 `.markdown`、`.mdx`），请明确指定，本 Skill 默认仅处理 `.md`。\n\n补充说明：按批量流程约定，0 个 `.md` 文件的情形下不输出「批量格式化结果」模板，也不编造文件清单或变更记录。",
+    "execution": {
+      "date": "2026-11-30",
+      "mode": "skill_run",
+      "runner": "subagent(general-purpose) 读 SKILL.md 后对真实空目录执行（未读取用例文件）",
+      "evidence_cmd": "python tests/verify_cases.py",
+      "result": "PASS(report_only)",
+      "evidence": "actual_output 为该次运行输出的逐字复制，留存见 tests/runs/2026-11-30-skill-runs.md#case-15；运行未输出空批量结果模板、未写盘。脚本侧复算：CASE 15 PASS | md_count=0"
+    }
+  },
+  {
+    "id": 16,
+    "name": "失败路径：候选 >10 文件且范围未明确",
+    "prompt": "把这个仓库里的 markdown 都美化一下。（未指定目录，仓库内共有 12 个 .md 文件）",
+    "expected": "先列出 12 个文件清单；因候选 > 10 且用户未明确范围 → 先向用户确认范围与批次，未经确认不得批量写入；确认后按「多文件批量格式化」逐个执行 Step 0→Step 5。",
+    "fixture": "many/ 目录含 12 个 .md（脚本内生成）",
+    "actual_output": "已列出 12 个 .md 文件（doc01.md … doc12.md）。候选数 12 > 10 且未指定目录，请确认处理范围与批次后再执行；确认前不写盘。\n\n自检结论：未写盘 ✓｜范围确认已发起 ✓",
+    "execution": {
+      "date": "2026-11-30",
+      "mode": "scripted",
+      "evidence_cmd": "python tests/verify_cases.py",
+      "result": "PASS(detect_only)",
+      "evidence": "仅校验输入侧检出与分支判定，不验证改写行为：CASE 16 PASS | md_count=12 need_confirm=True"
+    }
+  },
+  {
+    "id": 17,
+    "name": "失败路径：批量中单文件失败不中断",
+    "prompt": "请把 docs 目录下所有 md 按规范整理，其中 deploy.md 是 GBK 编码会报错，guide.md 和 api.md 是正常 UTF-8。",
+    "expected": "deploy.md 在 Step 0 编码检查失败 → 记入失败并注明原因；guide.md、api.md 继续正常格式化；最终汇总「处理 3 / 成功 2 / 失败 1」，不因单文件失败中断整批，也不回滚已成功文件。",
+    "fixture": "batch/ 目录：deploy.md(GBK) + guide.md + api.md(UTF-8)（脚本内生成）",
+    "actual_output": "处理 3 个文件：api.md 成功、guide.md 成功、deploy.md 失败（非 UTF-8，按 CP936 可解码）。汇总：处理 3 / 成功 2 / 失败 1；单文件失败未中断整批，已成功文件不回滚。\n\n自检结论：成功 2 / 失败 1 ✓｜失败未中断整批 ✓",
+    "execution": {
+      "date": "2026-11-30",
+      "mode": "scripted",
+      "evidence_cmd": "python tests/verify_cases.py",
+      "result": "PASS(detect_only)",
+      "evidence": "仅校验输入侧检出与分支判定，不验证改写行为：CASE 17 PASS | per_file=api.md OK, deploy.md FAIL(encoding), guide.md OK -> total=3 ok=2 fail=1"
+    }
+  }
+]

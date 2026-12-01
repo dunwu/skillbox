@@ -1,0 +1,102 @@
+[
+  {
+    "id": "CR-CN-01",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\n帮我评审一下这个 MR 的改动",
+    "responses": []
+  },
+  {
+    "id": "CR-CN-02",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\n这段 diff 有没有安全问题？帮我做增量评审",
+    "responses": []
+  },
+  {
+    "id": "CR-CN-03",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nAI 评审发现的误报太多了，帮我校准一下",
+    "responses": []
+  },
+  {
+    "id": "CR-CN-04",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\n给流水线加一个自动代码评审的卡点",
+    "responses": []
+  },
+  {
+    "id": "CR-CN-05",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\n帮我看看这次改了这三个文件，有没有 NPE 风险",
+    "responses": []
+  },
+  {
+    "id": "CR-CN-06",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\n帮我看下这个改动有没有问题",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-01",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nReview the diff in this MR before I merge",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-02",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nCan you code review my Java changes?",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-03",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nCalibrate the false positives in our AI review findings",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-04",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nSet up an automated code review gate in the pipeline",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-05",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nCheck this Vue/TypeScript PR for XSS issues",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-06",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nWhat's wrong with this diff?",
+    "responses": []
+  },
+  {
+    "id": "CR-CN-07",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\n帮我写一份 PRD 需求文档",
+    "responses": []
+  },
+  {
+    "id": "CR-CN-08",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\n把这段 Python 脚本里的空指针异常修一下",
+    "responses": []
+  },
+  {
+    "id": "CR-CN-09",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\n解释一下 Spring 事务的传播机制",
+    "responses": []
+  },
+  {
+    "id": "CR-CN-10",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\ngit rebase 冲突怎么解决",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-07",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nWrite a PRD for the new feature",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-08",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nFix this Go panic in my script",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-09",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nExplain how Spring's @Transactional proxy works",
+    "responses": []
+  },
+  {
+    "id": "CR-EN-10",
+    "prompt": "你是 Skill 路由分类器。下面是可用 Skill 的描述与边界。\n判断【用户输入】是否应触发 code-review-playbook，只输出一行 JSON，不要解释。\n\n可用 Skill：\n- code-review-playbook：AI-assisted review of incremental code changes (diff / PR / MR): review Java/Spring Boot, Vue/TypeScript, SQL/schema, Go or Python changes, calibrate the quality of AI review findings, or build an automated code review pipeline. Trigger words: code review, incremental review, AI review, review finding calibration, 代码评审, 增量评审, AI 评审, 评审发现校准, MR 评审, diff 评审.\" metadata: version: \"1.1.0\n\n边界：仅要求修改/修复代码、解释原理、写 PRD、执行 git 操作时，不触发本 Skill。\n\n只输出：{{\"skill_triggered\": true|false}}\n\n【用户输入】\nOptimize this SQL query and add an index",
+    "responses": []
+  }
+]

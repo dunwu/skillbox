@@ -31,7 +31,7 @@ schema_version: 1
 branch_strategy:
   default: null
   projects:
-  - project: ocp/ocp-biz/ocp
+  - project: team/sub/app
     strategy: assembly-flow
     reason: 多需求同版本发布，需支持剔除单个 feature 后重建 release
   - project: team/docs
@@ -101,13 +101,13 @@ class TestNormalizeProject(StrategyCase):
     def test_ssh_and_https_agree(self):
         """同一项目的 SSH 与 HTTPS 形态必须归一到同一个键。"""
         forms = [
-            "git@gitlab.example.com:ocp/ocp-biz/ocp.git",
-            "https://gitlab.example.com/ocp/ocp-biz/ocp.git",
-            "ssh://git@gitlab.example.com/ocp/ocp-biz/ocp.git",
-            "https://gitlab.example.com/ocp/ocp-biz/ocp",
+            "git@gitlab.example.com:team/sub/app.git",
+            "https://gitlab.example.com/team/sub/app.git",
+            "ssh://git@gitlab.example.com/team/sub/app.git",
+            "https://gitlab.example.com/team/sub/app",
         ]
         self.assertEqual({bs.normalize_project(u) for u in forms},
-                         {"ocp/ocp-biz/ocp"})
+                         {"team/sub/app"})
 
     def test_local_path_returns_none(self):
         """本地路径不是远端项目，返回 None 而非猜测。"""
@@ -119,7 +119,7 @@ class TestGetSemantics(StrategyCase):
     """get 的三种结果：已登记策略 / none / UNSET。"""
 
     def test_registered_strategy(self):
-        out, _, code = self.run_get("ocp/ocp-biz/ocp")
+        out, _, code = self.run_get("team/sub/app")
         self.assertEqual(out.strip(), "assembly-flow")
         self.assertIsNone(code)
 
@@ -148,8 +148,8 @@ class TestGetSemantics(StrategyCase):
         self.assertIsNone(code)
 
     def test_verbose_shows_reason(self):
-        _, err, _ = self.run_get("ocp/ocp-biz/ocp", verbose=True)
-        self.assertIn("project=ocp/ocp-biz/ocp", err)
+        _, err, _ = self.run_get("team/sub/app", verbose=True)
+        self.assertIn("project=team/sub/app", err)
         self.assertIn("reason=", err)
 
 
@@ -166,11 +166,11 @@ class TestSetSemantics(StrategyCase):
 
     def test_set_existing_preserves_reason_when_omitted(self):
         """改策略但不给 reason 时静默保留原 reason（原 reason 仍是有效语义）。"""
-        _, err, code = self.run_set("github-flow", project="ocp/ocp-biz/ocp")
+        _, err, code = self.run_set("github-flow", project="team/sub/app")
         self.assertIsNone(code)
         self.assertNotIn("WARN", err)
         entry = [e for e in self.loaded()["branch_strategy"]["projects"]
-                 if e["project"] == "ocp/ocp-biz/ocp"][0]
+                 if e["project"] == "team/sub/app"][0]
         self.assertEqual(entry["strategy"], "github-flow")
         self.assertIn("多需求同版本发布", entry["reason"])
 
@@ -186,12 +186,12 @@ class TestSetSemantics(StrategyCase):
 
     def test_set_none_at_project_level_is_allowed(self):
         """none 可作项目级登记值，表示不适用任何策略。"""
-        _, _, code = self.run_set("none", project="ocp/ocp-biz/ocp", reason="工具仓")
+        _, _, code = self.run_set("none", project="team/sub/app", reason="工具仓")
         self.assertIsNone(code)
         entry = [e for e in self.loaded()["branch_strategy"]["projects"]
-                 if e["project"] == "ocp/ocp-biz/ocp"][0]
+                 if e["project"] == "team/sub/app"][0]
         self.assertEqual(entry["strategy"], "none")
-        out, _, _ = self.run_get("ocp/ocp-biz/ocp")
+        out, _, _ = self.run_get("team/sub/app")
         self.assertEqual(out.strip(), "none")
 
     def test_set_none_as_default_clears_it(self):
@@ -199,7 +199,7 @@ class TestSetSemantics(StrategyCase):
 
         否则漏配项目会静默退化为「不适用任何策略」，绕过必须询问用户的门禁。
         """
-        self.run_set("github-flow", project="ocp/ocp-biz/ocp", reason="x")
+        self.run_set("github-flow", project="team/sub/app", reason="x")
         _, _, code = self.run_set("none", default=True)
         self.assertIsNone(code)
         self.assertIsNone(self.loaded()["branch_strategy"]["default"])
@@ -265,6 +265,7 @@ class TestList(StrategyCase):
         self.assertIn("git-flow, assembly-flow, github-flow", text)
         self.assertIn("default: (未设置", text)
         self.assertIn("team/skill-repo: none", text)
+
 
 
 if __name__ == "__main__":

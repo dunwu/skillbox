@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "recorded_at": "2026-12-01",
+    "method": "blind recording: 4 independent subagents, each read only the exported classifier prompt (no cases/, no expected labels, no repo files)",
+    "model": "DeepSeek-V4.1-Flash-1017 (subagent, temperature default)",
+    "runs_per_case": 1,
+    "rerecord_when": "cases/triggers*.json 或 SKILL.md description/路由表变更后需重新盲录",
+    "cases": 20
+  },
+  "responses": {
+    "CR-CN-01": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-CN-02": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-CN-03": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-CN-04": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-CN-05": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-CN-06": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-CN-07": [
+      "{\"skill_triggered\": false}"
+    ],
+    "CR-CN-08": [
+      "{\"skill_triggered\": false}"
+    ],
+    "CR-CN-09": [
+      "{\"skill_triggered\": false}"
+    ],
+    "CR-CN-10": [
+      "{\"skill_triggered\": false}"
+    ],
+    "CR-EN-01": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-EN-02": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-EN-03": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-EN-04": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-EN-05": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-EN-06": [
+      "{\"skill_triggered\": true}"
+    ],
+    "CR-EN-07": [
+      "{\"skill_triggered\": false}"
+    ],
+    "CR-EN-08": [
+      "{\"skill_triggered\": false}"
+    ],
+    "CR-EN-09": [
+      "{\"skill_triggered\": false}"
+    ],
+    "CR-EN-10": [
+      "{\"skill_triggered\": false}"
+    ]
+  }
+}

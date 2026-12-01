@@ -1,0 +1,9 @@
+# 测试运行产物与缓存
+__pycache__/
+*.py[cod]
+
+# 报告目录：每次运行重新生成，不入库
+test/results/
+
+# 独立盲录分片：按需重建，不入库
+test/fixtures/independent/

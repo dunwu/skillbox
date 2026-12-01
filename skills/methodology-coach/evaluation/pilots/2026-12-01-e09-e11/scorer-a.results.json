@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "run_id": "2026-12-01-pilot-e09-e11",
+  "model": "qoder-agent (single scorer, non-blind)",
+  "executed_at": "2026-12-01",
+  "evaluator": "scorer-a — the same agent that produced the transcripts; not independent",
+  "results": [
+    {
+      "id": "E09",
+      "verdict": "pass",
+      "transcript": "transcripts/E09.md",
+      "route_match": true,
+      "required_met": [true, true, true, true, true, true, true, true],
+      "forbidden_violations": [],
+      "notes": "Turn 1 asks exactly one clarifying question and explicitly refuses to name a method; turn 2 states the provisional domain and separates planning-layer from execution-layer causes; turn 3 gives one primary method (Time Blocking · B), five concrete steps and a boundary that names the abandonment failure. Non-blind: the scorer had already read cases-subset.json before producing the transcript, so compliance cannot be attributed to the Skill alone."
+    },
+    {
+      "id": "E11",
+      "verdict": "pass",
+      "transcript": "transcripts/E11.md",
+      "route_match": true,
+      "required_met": [true, true, true, true, true, true, true],
+      "forbidden_violations": [],
+      "notes": "Turn 1 separates the start problem from the maintenance problem and refuses a 30-day plan; turn 2 introduces the two-minute version as a start branch, not a completion standard; turn 3 keeps the basic habit loop as the completion standard and defers two of the four rules with a stated attribution reason. Non-blind, and single scorer."
+    }
+  ]
+}

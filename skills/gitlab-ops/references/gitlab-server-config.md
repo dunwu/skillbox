@@ -1,8 +1,8 @@
 # GitLab Server-Side Configuration
 
 Covers GitLab project-level server-side configuration: branch protection, Push Rules, merge
-settings, MR approval rules, and tag protection. All operations are done through the REST API;
-glab CLI has no corresponding subcommands.
+settings, MR approval rules, and tag protection. All operations go through the Skill's unified REST
+entry `gitops api`; glab CLI has no corresponding subcommands.
 
 ## Decision tree
 
@@ -13,33 +13,35 @@ Server-side configuration?
 ├── Merge behavior (squash, discussions, pipeline) → §Project merge settings
 ├── MR approval rules (approver count, approval rules) → §MR approval rules
 ├── Tag protection (prevent deletion/overwrite) → §Tag protection
-└── Full initial configuration for a new project → §OCP project configuration example
+└── Full initial configuration for a new project → §Project configuration example
 ```
 
 ## General API template
 
-glab's `-f` flag does not support bracket syntax for complex JSON fields (e.g.
-`push_access_levels[0][access_level]`). Two approaches are recommended:
+Use `gitops api` for every server-side call. It reads the token from `GITLAB_*` or `config/.env`
+internally, so **the token never appears in the command line, logs, or shell history**;
+`:id` is replaced automatically with the URL-encoded project path derived from `origin`
+(pass `--project group/project` when running outside the repository). Request bodies are JSON files
+passed with `--input`, which avoids every shell-quoting problem (`-f`, `-F`, PowerShell quote
+stripping, process substitution on Windows). In PowerShell, create the JSON file with an editor or
+`Set-Content body.json '<json>'`; `--input` accepts any file path.
 
 ```bash
-# Method 1: glab api + --input (JSON file)
-echo '{"name":"develop","allow_force_push":false,"push_access_levels":[{"access_level":40}]}' > /tmp/body.json
-glab api "projects/:id/protected_branches" -X POST --input /tmp/body.json
+# Write the body to a file, then POST through the CLI
+cat > body.json <<'EOF'
+{"name":"develop","allow_force_push":false,"push_access_level":40,"merge_access_level":30}
+EOF
+python scripts/gitops.py api post --path projects/:id/protected_branches --input body.json
 
-# Method 2: curl + PRIVATE-TOKEN (most reliable, no JSON serialization issues)
-GITLAB_TOKEN=$(glab config get token -h gitlab.vmic.xyz)
-# Note: if the token is stored in the keyring, the above command may return empty; use Method 1 instead
-curl -s -X POST "https://gitlab.vmic.xyz/api/v4/projects/:id/protected_branches" \
-  -H "PRIVATE-TOKEN: $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"develop","allow_force_push":false,"push_access_levels":[{"access_level":40}]}'
+# Read the rule back and confirm the access levels took effect
+python scripts/gitops.py api get --path projects/:id/protected_branches
 ```
 
 ### Getting the project ID
 
 ```bash
-# Get the project ID via URL-encoded path
-glab api "projects/group%2Fproject" | python3 -c "import sys,json; print(json.load(sys.stdin)['id'])"
+# Get the project ID via the URL-encoded path (only needed when a numeric ID is required)
+python scripts/gitops.py api get --path projects/group%2Fproject
 ```
 
 ### Access level reference
@@ -64,49 +66,44 @@ glab api "projects/group%2Fproject" | python3 -c "import sys,json; print(json.lo
 | Update a protection rule | PUT | `/projects/:id/protected_branches/:name` |
 | Delete a protection rule | DELETE | `/projects/:id/protected_branches/:name` |
 
+> **⚠️ Access levels use the SINGULAR form when writing.** Pass `push_access_level` and
+> `merge_access_level` as integers. The plural array shape returned by `GET`
+> (`push_access_levels: [{"access_level": 0}]`) is **silently ignored** by
+> `POST /projects/:id/protected_branches` on GitLab 15.4.6 (gitlab.vmic.xyz): the rule is still
+> created — `201` — but with the default Maintainers/Maintainers. Neither `allowed_to_push` nor
+> `push_access_levels` works, and an invalid value such as `"bogus"` is not rejected either.
+> Always write the singular fields, then `GET` the rule back and confirm the access levels took effect.
+> `PUT`/`PATCH` on `:name` returns `404` on this version, so changing an existing rule means
+> `DELETE` → `POST` (brief unprotected window; acceptable).
+
 ### Creating a protection rule
 
 ```bash
 # JSON body field reference:
-# name              — branch name (supports wildcards such as release/*)
-# allow_force_push  — whether force push is allowed (recommended: false)
-# push_access_levels  — roles allowed to push directly
-# merge_access_levels — roles allowed to merge via MR
+# name               — branch name (supports wildcards such as release/*)
+# allow_force_push   — whether force push is allowed (recommended: false)
+# push_access_level  — integer role allowed to push directly (singular; 0 = No one)
+# merge_access_level — integer role allowed to merge via MR (singular)
 
-glab api "projects/:id/protected_branches" -X POST --input <(cat <<'EOF'
+cat > rule.json <<'EOF'
 {
   "name": "master",
   "allow_force_push": false,
-  "push_access_levels": [{"access_level": 40}],
-  "merge_access_levels": [{"access_level": 30}]
+  "push_access_level": 0,
+  "merge_access_level": 30
 }
 EOF
-)
-```
+python scripts/gitops.py api post --path projects/:id/protected_branches --input rule.json
 
-### OCP branch protection configuration
-
-Per the team's git flow strategy, the protection rules for the two trunk branches:
-
-```bash
-# master: only Maintainers may push; Developer+ may merge MRs
-glab api "projects/:id/protected_branches" -X POST --input <(cat <<'EOF'
-{"name":"master","allow_force_push":false,"push_access_levels":[{"access_level":40}],"merge_access_levels":[{"access_level":30}]}
-EOF
-)
-
-# develop: same as above
-glab api "projects/:id/protected_branches" -X POST --input <(cat <<'EOF'
-{"name":"develop","allow_force_push":false,"push_access_levels":[{"access_level":40}],"merge_access_levels":[{"access_level":30}]}
-EOF
-)
+# Changing an existing rule on this version: DELETE, then POST the new body
+python scripts/gitops.py api delete --path projects/:id/protected_branches/master
+python scripts/gitops.py api post --path projects/:id/protected_branches --input rule.json
 ```
 
 ### Wildcard protection
 
-```bash
-# Protect all release branches
-{"name":"release/*","allow_force_push":false,"push_access_levels":[{"access_level":40}],"merge_access_levels":[{"access_level":30}]}
+```json
+{"name":"release/*","allow_force_push":false,"push_access_level":40,"merge_access_level":30}
 ```
 
 ## Push Rules
@@ -119,24 +116,6 @@ EOF
 |------|------|------|
 | View push rules | GET | `/projects/:id/push_rule` |
 | Create/update push rules | PUT | `/projects/:id/push_rule` |
-
-### OCP commit message regex
-
-```bash
-# Format: <type>(<scope>): <subject> or <type>: <subject>
-# type ∈ feat|fix|refactor|docs|chore|test|perf|ci|build|revert
-
-glab api "projects/:id/push_rule" -X PUT --input <(cat <<'EOF'
-{
-  "commit_message_regex": "^(feat|fix|refactor|docs|chore|test|perf|ci|build|revert)(\\(.+\\))?: .+",
-  "commit_message_negative_regex": "^(Merge|Initial commit|Revert)"
-}
-EOF
-)
-```
-
-`commit_message_negative_regex` excludes merge commits and revert commits (these are generated
-automatically by git and are not subject to the team's conventions).
 
 ### Other available Push Rules fields
 
@@ -160,6 +139,14 @@ automatically by git and are not subject to the team's conventions).
 
 Matches the team's branch conventions: `feature/<requirement-ID>--<description>`,
 `fix/<description>`, `release/<four-segment version>`, `develop`, `master`.
+
+> The `fix/.+` alternative is deliberately looser than `feature/.+--.+`: it accepts both
+> `fix/<description>` and `fix/<requirement-ID>--<description>`. Which form a repository actually uses
+> is decided by its branch strategy, not by this regex — `assembly-flow` requires the
+> `<requirement-ID>--<description>` form so every assembled branch stays traceable to a requirement
+> (see workflows.md §assembly-flow). Do not tighten the alternative to `fix/.+--.+`: that would break
+> the strategies relying on the short form, and the traceability requirement is already enforced where
+> it applies.
 
 > A `release` branch name is **always four segments of pure digits** (e.g. `release/13.7.0.2`).
 > The `-SNAPSHOT` / `-RELEASE` suffixes exist only in dependency versions inside the pom —
@@ -185,19 +172,11 @@ PUT /projects/:id
 | `merge_requests_author_approval` | bool | Whether the MR author may approve their own MR |
 | `merge_requests_disable_committers_api` | bool | Whether to disable the committers API |
 
-### OCP recommended configuration
-
 ```bash
-glab api "projects/:id" -X PUT --input <(cat <<'EOF'
-{
-  "merge_method": "merge",
-  "squash_option": "default_off",
-  "only_allow_merge_if_all_discussions_are_resolved": true,
-  "only_allow_merge_if_pipeline_succeeds": true,
-  "merge_requests_author_approval": false
-}
+cat > project.json <<'EOF'
+{"merge_method":"merge","squash_option":"default_off","only_allow_merge_if_all_discussions_are_resolved":true,"only_allow_merge_if_pipeline_succeeds":true,"merge_requests_author_approval":false}
 EOF
-)
+python scripts/gitops.py api put --path projects/:id --input project.json
 ```
 
 ## MR approval rules
@@ -217,7 +196,7 @@ EOF
 
 ```bash
 # Require at least 1 approver, with a designated approver group
-glab api "projects/:id/approval_rules" -X POST --input <(cat <<'EOF'
+cat > approval.json <<'EOF'
 {
   "name": "Architecture team approval",
   "approvals_required": 1,
@@ -226,14 +205,15 @@ glab api "projects/:id/approval_rules" -X POST --input <(cat <<'EOF'
   "group_ids": [89460]
 }
 EOF
-)
+python scripts/gitops.py api post --path projects/:id/approval_rules --input approval.json
 ```
 
 ### Project-level approval settings
 
 ```bash
 # Set the project-wide approval count (applies to all MRs)
-glab api "projects/:id/approvals" -X POST -f approvals_required=1
+echo '{"approvals_required":1}' > approvals.json
+python scripts/gitops.py api post --path projects/:id/approvals --input approvals.json
 ```
 
 ## Tag protection
@@ -252,54 +232,46 @@ Prevents important tags from being deleted or overwritten by force push.
 
 ```bash
 # Protect all semantic-version tags
-glab api "projects/:id/protected_tags" -X POST --input <(cat <<'EOF'
-{"name":"v*.*.*","create_access_levels":[{"access_level":40}]}
-EOF
-)
+echo '{"name":"v*.*.*","create_access_levels":[{"access_level":40}]}' > tag.json
+python scripts/gitops.py api post --path projects/:id/protected_tags --input tag.json
 ```
 
-## OCP project configuration example
+## Project configuration example
 
-The complete initialization script for a new project (using ocp-workflow-test as an example):
+The complete initialization script for a new project (git-flow with `develop`, an example):
 
 ```bash
-PROJECT="ocp%2Focp-workflow-test"
+# Run inside the target repository (the project path comes from origin), or add --project group/project
 
 # 1. Create the develop branch
-glab api "projects/$PROJECT/repository/branches" -X POST \
-  -f branch=develop -f ref=master
+echo '{"branch":"develop","ref":"master"}' > branch.json
+python scripts/gitops.py api post --path projects/:id/repository/branches --input branch.json
 
-# 2. Protect master
-glab api "projects/$PROJECT/protected_branches" -X POST --input <(cat <<'EOF'
-{"name":"master","allow_force_push":false,"push_access_levels":[{"access_level":40}],"merge_access_levels":[{"access_level":30}]}
-EOF
-)
+# 2. Protect master (singular access-level fields; see the warning in §Branch protection)
+echo '{"name":"master","allow_force_push":false,"push_access_level":40,"merge_access_level":30}' > master.json
+python scripts/gitops.py api post --path projects/:id/protected_branches --input master.json
 
 # 3. Protect develop
-glab api "projects/$PROJECT/protected_branches" -X POST --input <(cat <<'EOF'
-{"name":"develop","allow_force_push":false,"push_access_levels":[{"access_level":40}],"merge_access_levels":[{"access_level":30}]}
-EOF
-)
+echo '{"name":"develop","allow_force_push":false,"push_access_level":40,"merge_access_level":30}' > develop.json
+python scripts/gitops.py api post --path projects/:id/protected_branches --input develop.json
 
 # 4. Merge settings (pipeline must succeed + discussions must be resolved + no author self-approval)
-glab api "projects/$PROJECT" -X PUT --input <(cat <<'EOF'
-{"merge_method":"merge","squash_option":"default_off","only_allow_merge_if_all_discussions_are_resolved":true,"only_allow_merge_if_pipeline_succeeds":true,"merge_requests_author_approval":false}
-EOF
-)
+echo '{"merge_method":"merge","squash_option":"default_off","only_allow_merge_if_all_discussions_are_resolved":true,"only_allow_merge_if_pipeline_succeeds":true,"merge_requests_author_approval":false}' > project.json
+python scripts/gitops.py api put --path projects/:id --input project.json
 
 # 5. Push Rules (requires Premium)
-glab api "projects/$PROJECT/push_rule" -X PUT --input <(cat <<'EOF'
-{"commit_message_regex":"^(feat|fix|refactor|docs|chore|test|perf|ci|build|revert)(\\(.+\\))?: .+","commit_message_negative_regex":"^(Merge|Initial commit|Revert)","branch_name_regex":"^(feature/.+--.+|fix/.+|release/\\d+\\.\\d+\\.\\d+\\.\\d+|develop|master)$"}
-EOF
-)
+echo '{"commit_message_regex":"^(feat|fix|refactor|docs|chore|test|perf|ci|build|revert)(\\(.+\\))?: .+","commit_message_negative_regex":"^(Merge|Initial commit|Revert)","branch_name_regex":"^(feature/.+--.+|fix/.+|release/\\d+\\.\\d+\\.\\d+\\.\\d+|develop|master)$"}' > push_rule.json
+python scripts/gitops.py api put --path projects/:id/push_rule --input push_rule.json
 ```
 
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 |------|------|------|
-| PUT protected_branches returns 404 | Some GitLab versions don't support PUT updates | DELETE first, then POST to recreate |
+| PUT protected_branches returns 404 | Some GitLab versions don't support PUT updates | `api delete` the rule, then `api post` it again |
 | Push Rules API returns 404 | Requires a Premium/Ultimate license | Use a client-side hook instead (prepare-commit-msg) |
-| `--input` returns 415 Content-Type | glab doesn't set Content-Type automatically | Add `-H "Content-Type: application/json"` or switch to curl |
-| merge_access_levels has no effect | glab `-f` can't properly pass nested JSON arrays | Use `--input` with a JSON file |
-| Process substitution `<()` fails on Windows | Git Bash doesn't support /proc fd | Use a temp file: `echo '...' > /tmp/body.json && ... --input /tmp/body.json` |
+| POST protected_branches returns 201 but the rule still shows Maintainers/Maintainers | the plural array form `push_access_levels: [{"access_level": 0}]` (and `allowed_to_push`) is silently ignored on GitLab 15.4.6; even an invalid value is not rejected | send the singular `push_access_level` / `merge_access_level` integers, then `GET` the rule and confirm |
+| `merge_access_levels` has no effect | the plural array is ignored by this server version even when it arrives intact | use the singular `merge_access_level` in the `--input` body |
+| `api` exits 2 with `当前目录不是 git 仓库或无 origin remote` | not inside a repository and no explicit project given | run inside the repository (origin), or add `--project group/project` |
+| `api` exits 1 with `HTTP 401` / `HTTP 403` | token missing, expired, or insufficient scope | run `python scripts/config.py check`; re-run `setup` with a valid PAT (api scope); never put the token in the command line |
+| `api` exits 1 with `HTTP 404` on `:id` paths | the `:id` replacement produced a path the token cannot see | verify `origin` points at the intended project, or pass `--project` explicitly |

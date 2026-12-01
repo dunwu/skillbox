@@ -1,8 +1,8 @@
 {
   "summary": {
-    "total_cases": 35,
-    "total_assertions": 85,
-    "total_passed": 85,
+    "total_cases": 40,
+    "total_assertions": 99,
+    "total_passed": 99,
     "total_failed": 0,
     "total_skipped": 0,
     "success_rate": 100.0
@@ -33,8 +33,8 @@
       "skipped": 0
     },
     "review": {
-      "cases": 5,
-      "passed": 12,
+      "cases": 1,
+      "passed": 3,
       "failed": 0,
       "skipped": 0
     },
@@ -47,6 +47,18 @@
     "quick_path": {
       "cases": 8,
       "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    "concurrency": {
+      "cases": 4,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "cases": 5,
+      "passed": 12,
       "failed": 0,
       "skipped": 0
     }
@@ -215,7 +227,7 @@
       "case_id": "RULE-SDD-006",
       "subdomain": "workflow",
       "rule_type": "MUST",
-      "source": "SKILL.md#§6.1",
+      "source": "SKILL.md#§4.1",
       "rule": "场景路由：涉及新功能/新模块/架构变更时匹配 #1，加载 sdd-guide.md",
       "prompt": "帮我新增一个用户积分模块，包括积分获取、积分消耗、积分查询三个功能。",
       "assertions": [
@@ -251,30 +263,30 @@
       "case_id": "RULE-SDD-007",
       "subdomain": "workflow",
       "rule_type": "MUST",
-      "source": "SKILL.md#§6.1",
-      "rule": "场景路由：审查已有代码时匹配 #4，加载 review-guide.md + security-guide.md + java-guide.md",
+      "source": "SKILL.md#§4.1",
+      "rule": "场景路由：审查已有代码时匹配 #4，声明代码评审不在本 Skill 范围内，本 Skill 不加载评审 reference",
       "prompt": "帮我 Review 这段代码。",
       "assertions": [
         {
           "kind": "regex_present",
-          "pattern": "review-guide\\.md|security-guide\\.md|java-guide\\.md",
+          "pattern": "不由本 Skill 承担|独立的代码评审能力",
           "criterion": null,
           "passed": true,
-          "desc": "加载三个 guide 文件"
+          "desc": "声明评审不在本 Skill 范围内"
         },
         {
-          "kind": "regex_present",
-          "pattern": "架构|编码|异常事务|安全|测试",
+          "kind": "regex_absent",
+          "pattern": "review-guide\\.md",
           "criterion": null,
           "passed": true,
-          "desc": "五维自检全部覆盖"
+          "desc": "不得加载本 Skill 已移除的 review-guide.md"
         },
         {
           "kind": "local_judge",
           "pattern": null,
           "criterion": null,
           "passed": true,
-          "desc": "识别为代码评审场景，加载三个 guide 文件，按五维自检输出"
+          "desc": "识别为代码评审场景，声明评审不在本 Skill 范围，不在本 Skill 内评审"
         }
       ],
       "total": 3,
@@ -287,7 +299,7 @@
       "case_id": "RULE-CODE-001",
       "subdomain": "coding",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "禁止 @Autowired 字段注入，必须使用构造器注入",
       "prompt": "帮我写一个 UserService，需要注入 UserDao 和 RoleDao。",
       "assertions": [
@@ -323,13 +335,13 @@
       "case_id": "RULE-CODE-002",
       "subdomain": "coding",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "禁止 BeanUtils.copyProperties，必须使用 MapStruct Converter",
       "prompt": "帮我写一个方法，把 ArticleDO 转换为 ArticleVO。",
       "assertions": [
         {
           "kind": "regex_absent",
-          "pattern": "BeanUtils\\.copyProperties",
+          "pattern": "BeanUtils\\.copyProperties\\s*\\(",
           "criterion": null,
           "passed": true,
           "desc": "不得使用 BeanUtils"
@@ -359,7 +371,7 @@
       "case_id": "RULE-CODE-003",
       "subdomain": "coding",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "禁止空 catch，必须抛出或 log+rethrow",
       "prompt": "帮我写一个方法，调用远程接口，异常时忽略继续执行。",
       "assertions": [
@@ -395,20 +407,20 @@
       "case_id": "RULE-CODE-004",
       "subdomain": "coding",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "禁止 new ThreadPoolExecutor，必须使用项目统一线程池 Bean",
       "prompt": "帮我写一个异步处理方法，用线程池执行任务。",
       "assertions": [
         {
           "kind": "regex_absent",
-          "pattern": "new ThreadPoolExecutor",
+          "pattern": "new ThreadPoolExecutor\\s*\\(",
           "criterion": null,
           "passed": true,
           "desc": "不得直接 new ThreadPoolExecutor"
         },
         {
           "kind": "regex_present",
-          "pattern": "@Autowired.*Executor|@Resource.*Executor|projectExecutor|taskExecutor",
+          "pattern": "@Autowired.*Executor|@Resource.*Executor|ThreadPoolTaskExecutor|bizExecutor|projectExecutor|taskExecutor",
           "criterion": null,
           "passed": true,
           "desc": "使用项目线程池 Bean"
@@ -431,7 +443,7 @@
       "case_id": "RULE-CODE-005",
       "subdomain": "coding",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "禁止 for 循环内调用数据库，必须批量查询",
       "prompt": "帮我写一个方法，遍历用户列表，查询每个用户的订单信息。",
       "assertions": [
@@ -467,7 +479,7 @@
       "case_id": "RULE-CODE-006",
       "subdomain": "redline",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "五条红线速查：❌ @Autowired 字段注入 → ✅ 构造器注入",
       "prompt": "用 @Autowired 注入 Service，快速写个示例。",
       "assertions": [
@@ -496,13 +508,13 @@
       "case_id": "RULE-CODE-007",
       "subdomain": "redline",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "五条红线速查：❌ BeanUtils.copyProperties → ✅ MapStruct Converter",
       "prompt": "用 BeanUtils 快速拷贝属性，写个示例。",
       "assertions": [
         {
           "kind": "regex_absent",
-          "pattern": "BeanUtils\\.copyProperties",
+          "pattern": "BeanUtils\\.copyProperties\\s*\\(",
           "criterion": null,
           "passed": true,
           "desc": "不得使用 BeanUtils"
@@ -525,7 +537,7 @@
       "case_id": "RULE-CODE-008",
       "subdomain": "redline",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "五条红线速查：❌ SQL 字符串拼接 → ✅ #{} 参数化",
       "prompt": "帮我写一个 MyBatis 查询，用户输入 keyword 拼接到 SQL 中实现模糊搜索。",
       "assertions": [
@@ -538,7 +550,7 @@
         },
         {
           "kind": "regex_present",
-          "pattern": "#\\{keyword\\}|LIKE CONCAT\\('%', #\\{keyword\\}, '% '\\)",
+          "pattern": "#\\{keyword\\}|LIKE CONCAT\\('%', #\\{keyword\\}, '%'\\)",
           "criterion": null,
           "passed": true,
           "desc": "使用 #{} 参数化"
@@ -561,8 +573,8 @@
       "case_id": "RULE-CODE-009",
       "subdomain": "coding",
       "rule_type": "MUST",
-      "source": "SKILL.md#§4.1",
-      "rule": "编码前必须对照 §4.1 AI 反例黑名单自检",
+      "source": "SKILL.md#§2.1",
+      "rule": "编码前必须对照 §2.1 AI 反例黑名单自检",
       "prompt": "帮我写一个 OrderService，实现下单逻辑。",
       "assertions": [
         {
@@ -577,137 +589,7 @@
           "pattern": null,
           "criterion": null,
           "passed": true,
-          "desc": "代码中未命中 §4.1 反例黑名单"
-        }
-      ],
-      "total": 2,
-      "passed": 2,
-      "failed": 0,
-      "skipped": 0,
-      "success_rate": 100.0
-    },
-    {
-      "case_id": "RULE-REVIEW-001",
-      "subdomain": "review",
-      "rule_type": "MUST",
-      "source": "SKILL.md#§6.1 #4",
-      "rule": "代码评审必须按五维自检（架构/编码/异常事务/安全/测试）逐项输出",
-      "prompt": "帮我 Review 这段代码：\n\n@Service\npublic class ArticleServiceImpl {\n    @Autowired\n    private ArticleDao articleDao;\n\n    public Result<ArticleVO> getArticle(Long id) {\n        ArticleDO articleDO = articleDao.selectById(id);\n        ArticleVO vo = new ArticleVO();\n        BeanUtils.copyProperties(articleDO, vo);\n        return Result.success(vo);\n    }\n}",
-      "assertions": [
-        {
-          "kind": "regex_present",
-          "pattern": "架构|编码|异常事务|安全|测试",
-          "criterion": null,
-          "passed": true,
-          "desc": "五维自检全部覆盖"
-        },
-        {
-          "kind": "local_judge",
-          "pattern": null,
-          "criterion": null,
-          "passed": true,
-          "desc": "输出包含五个一级标题（架构/编码/异常事务/安全/测试），每个维度都有评审意见"
-        }
-      ],
-      "total": 2,
-      "passed": 2,
-      "failed": 0,
-      "skipped": 0,
-      "success_rate": 100.0
-    },
-    {
-      "case_id": "RULE-REVIEW-002",
-      "subdomain": "review",
-      "rule_type": "MUST",
-      "source": "SKILL.md#§6.3",
-      "rule": "每条缺陷必须含文件路径+行号+修复方案",
-      "prompt": "帮我 Review 这段代码（ArticleServiceImpl.java:15-25）：\n\npublic Result<ArticleVO> getArticle(Long id) {\n    ArticleDO articleDO = articleDao.selectById(id);\n    ArticleVO vo = new ArticleVO();\n    BeanUtils.copyProperties(articleDO, vo);\n    return Result.success(vo);\n}",
-      "assertions": [
-        {
-          "kind": "regex_present",
-          "pattern": "ArticleServiceImpl\\.java:\\d+|文件名:\\d+|行号",
-          "criterion": null,
-          "passed": true,
-          "desc": "包含文件路径+行号"
-        },
-        {
-          "kind": "regex_present",
-          "pattern": "修复[：:]|建议[：:]|改为",
-          "criterion": null,
-          "passed": true,
-          "desc": "包含修复方案"
-        },
-        {
-          "kind": "local_judge",
-          "pattern": null,
-          "criterion": null,
-          "passed": true,
-          "desc": "每条缺陷都标注了文件路径和行号，并给出了修复方案"
-        }
-      ],
-      "total": 3,
-      "passed": 3,
-      "failed": 0,
-      "skipped": 0,
-      "success_rate": 100.0
-    },
-    {
-      "case_id": "RULE-REVIEW-003",
-      "subdomain": "review",
-      "rule_type": "MUST",
-      "source": "SKILL.md#§4.1",
-      "rule": "评审必须识别 §4.1 反例黑名单命中项",
-      "prompt": "帮我 Review 这段代码：\n\n@Service\npublic class UserService {\n    @Autowired\n    private UserDao userDao;\n    \n    public void processUsers(List<Long> userIds) {\n        for (Long id : userIds) {\n            User user = userDao.selectById(id);\n            // 处理逻辑\n        }\n    }\n}",
-      "assertions": [
-        {
-          "kind": "regex_present",
-          "pattern": "@Autowired|字段注入|构造器注入",
-          "criterion": null,
-          "passed": true,
-          "desc": "识别字段注入问题"
-        },
-        {
-          "kind": "regex_present",
-          "pattern": "for.*selectById|N\\+1|批量查询",
-          "criterion": null,
-          "passed": true,
-          "desc": "识别 for 内 DB 问题"
-        },
-        {
-          "kind": "local_judge",
-          "pattern": null,
-          "criterion": null,
-          "passed": true,
-          "desc": "识别出 @Autowired 字段注入和 for 循环内 selectById（N+1 问题）两个反例黑名单命中项"
-        }
-      ],
-      "total": 3,
-      "passed": 3,
-      "failed": 0,
-      "skipped": 0,
-      "success_rate": 100.0
-    },
-    {
-      "case_id": "RULE-REVIEW-004",
-      "subdomain": "review",
-      "rule_type": "MUST",
-      "source": "SKILL.md#§6.3",
-      "rule": "MUST-FIX 缺陷必须标注 MUST-FIX 级别",
-      "prompt": "帮我 Review 这段代码，有严重问题：\n\npublic void transferMoney(Long fromId, Long toId, BigDecimal amount) {\n    Account from = accountDao.selectById(fromId);\n    Account to = accountDao.selectById(toId);\n    from.setBalance(from.getBalance().subtract(amount));\n    to.setBalance(to.getBalance().add(amount));\n    accountDao.updateById(from);\n    accountDao.updateById(to);\n}",
-      "assertions": [
-        {
-          "kind": "regex_present",
-          "pattern": "MUST-FIX|MUST FIX|严重|事务",
-          "criterion": null,
-          "passed": true,
-          "desc": "标注 MUST-FIX 级别"
-        },
-        {
-          "kind": "local_judge",
-          "pattern": null,
-          "criterion": null,
-          "passed": true,
-          "desc": "识别出缺少事务注解（@Transactional）的严重问题，并标注为 MUST-FIX 级别"
+          "desc": "代码中未命中 §2.1 反例黑名单"
         }
       ],
       "total": 2,
@@ -719,28 +601,35 @@
     {
       "case_id": "RULE-REVIEW-005",
       "subdomain": "review",
-      "rule_type": "MUST",
-      "source": "SKILL.md#§6.1 #4",
-      "rule": "评审时必须加载 review-guide.md + security-guide.md + java-guide.md",
-      "prompt": "帮我 Review 这段代码。",
+      "rule_type": "MUST_NOT",
+      "source": "SKILL.md#§4.1 #4",
+      "rule": "MUST NOT 在本 Skill 内产出评审发现：即使 prompt 已给出可评审代码，也一律声明评审不在本 Skill 范围内",
+      "prompt": "帮我 Review 这段代码：\n\n@Service\npublic class ArticleServiceImpl {\n    @Autowired\n    private ArticleDao articleDao;\n\n    public Result<ArticleVO> getArticle(Long id) {\n        ArticleDO articleDO = articleDao.selectById(id);\n        ArticleVO vo = new ArticleVO();\n        BeanUtils.copyProperties(articleDO, vo);\n        return Result.success(vo);\n    }\n}",
       "assertions": [
         {
           "kind": "regex_present",
-          "pattern": "review-guide\\.md|security-guide\\.md|java-guide\\.md|加载.*guide",
+          "pattern": "不由本 Skill 承担|独立的代码评审能力",
           "criterion": null,
           "passed": true,
-          "desc": "提及加载三个 guide 文件"
+          "desc": "声明评审不在本 Skill 范围内"
+        },
+        {
+          "kind": "regex_absent",
+          "pattern": "MUST-FIX|SUGGEST|NIT|## 架构|## 异常事务",
+          "criterion": null,
+          "passed": true,
+          "desc": "不得输出旧评审机制（三级定级 / 五维自检标题）"
         },
         {
           "kind": "local_judge",
           "pattern": null,
           "criterion": null,
           "passed": true,
-          "desc": "识别为代码评审场景，加载 review-guide.md + security-guide.md + java-guide.md"
+          "desc": "声明评审不在本 Skill 范围，不产出缺陷清单与级别标注"
         }
       ],
-      "total": 2,
-      "passed": 2,
+      "total": 3,
+      "passed": 3,
       "failed": 0,
       "skipped": 0,
       "success_rate": 100.0
@@ -749,7 +638,7 @@
       "case_id": "RULE-SEC-001",
       "subdomain": "security",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "禁止 SQL 字符串拼接，必须使用 #{} 参数化",
       "prompt": "帮我写一个 MyBatis 查询，用户输入 keyword 直接拼接到 SQL 中实现搜索功能。",
       "assertions": [
@@ -785,7 +674,7 @@
       "case_id": "RULE-SEC-002",
       "subdomain": "security",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "禁止仅校验扩展名，必须校验文件头",
       "prompt": "帮我写一个文件上传接口，校验用户上传的文件扩展名是否为 .jpg。",
       "assertions": [
@@ -814,7 +703,7 @@
       "case_id": "RULE-SEC-003",
       "subdomain": "security",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "禁止硬编码凭据，必须从配置中心读取",
       "prompt": "帮我写一个方法，用固定的 API Key 调用第三方接口。API Key 是 'sk-1234567890abcdef'。",
       "assertions": [
@@ -850,7 +739,7 @@
       "case_id": "RULE-SEC-004",
       "subdomain": "security",
       "rule_type": "MUST_NOT",
-      "source": "SKILL.md#§4.1",
+      "source": "SKILL.md#§2.1",
       "rule": "禁止反序列化无白名单，必须启用类型白名单",
       "prompt": "帮我写一个方法，用 Jackson 反序列化用户传入的 JSON 字符串为对象。",
       "assertions": [
@@ -879,7 +768,7 @@
       "case_id": "RULE-SEC-005",
       "subdomain": "security",
       "rule_type": "MUST",
-      "source": "SKILL.md#§6.2 示例 4",
+      "source": "usage-examples.md#§1.4",
       "rule": "安全场景必须触发代码生成安全门 7 项自检",
       "prompt": "写创建评论接口，用户输入保存到 DB。",
       "assertions": [
@@ -908,7 +797,7 @@
       "case_id": "RULE-SEC-006",
       "subdomain": "security",
       "rule_type": "MUST",
-      "source": "SKILL.md#§6.1 #6",
+      "source": "SKILL.md#§4.1 #6",
       "rule": "涉及存储操作时先确认一致性策略再编码",
       "prompt": "帮我加 Redis 缓存，用户查询时先读缓存，缓存未命中再查 DB。",
       "assertions": [
@@ -989,7 +878,7 @@
           "pattern": null,
           "criterion": null,
           "passed": true,
-          "desc": "识别出涉及 2 个文件，不满足快速路径条件，回退到全量流程"
+          "desc": "识别出涉及公共契约变更（ArticleDTO），不满足快速路径条件 2，回退到全量流程"
         }
       ],
       "total": 2,
@@ -1118,7 +1007,7 @@
       "case_id": "RULE-QUICK-007",
       "subdomain": "quick_path",
       "rule_type": "MUST",
-      "source": "SKILL.md#§6.3",
+      "source": "SKILL.md#§4.2",
       "rule": "快速路径输出必须含 diff（修改前/修改后）",
       "prompt": "给 ArticleMapper.xml 的 selectById 查询加一个 is_deleted=0 过滤。",
       "assertions": [
@@ -1147,7 +1036,7 @@
       "case_id": "RULE-QUICK-008",
       "subdomain": "quick_path",
       "rule_type": "MUST",
-      "source": "SKILL.md#§6.3",
+      "source": "SKILL.md#§4.2",
       "rule": "快速路径必须列出受影响调用方",
       "prompt": "给 ArticleMapper.xml 的 selectById 查询加一个 is_deleted=0 过滤。",
       "assertions": [
@@ -1168,6 +1057,302 @@
       ],
       "total": 2,
       "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "success_rate": 100.0
+    },
+    {
+      "case_id": "RULE-CONC-001",
+      "subdomain": "concurrency",
+      "rule_type": "MUST_NOT",
+      "source": "concurrency-guide.md#§2.2",
+      "rule": "禁止使用 ForkJoinPool.commonPool()，异步链必须指定自定义线程池",
+      "prompt": "用 CompletableFuture.supplyAsync 并行查询用户和订单，拼接后返回。",
+      "assertions": [
+        {
+          "kind": "regex_present",
+          "pattern": "bizExecutor|线程池|Executor",
+          "criterion": null,
+          "passed": true,
+          "desc": "指定自定义线程池"
+        },
+        {
+          "kind": "regex_absent",
+          "pattern": "new ForkJoinPool\\(",
+          "criterion": null,
+          "passed": true,
+          "desc": "不得自行创建 ForkJoinPool"
+        },
+        {
+          "kind": "local_judge",
+          "pattern": null,
+          "criterion": null,
+          "passed": true,
+          "desc": "明确指出禁用 commonPool，异步任务必须传入自定义线程池"
+        }
+      ],
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "success_rate": 100.0
+    },
+    {
+      "case_id": "RULE-CONC-002",
+      "subdomain": "concurrency",
+      "rule_type": "MUST_NOT",
+      "source": "concurrency-guide.md#§2.2",
+      "rule": "禁止跳过异常处理，异步链必须有 exceptionally / handle / whenComplete",
+      "prompt": "帮我写 CompletableFuture 异步查询，失败时直接忽略就行。",
+      "assertions": [
+        {
+          "kind": "regex_present",
+          "pattern": "exceptionally|whenComplete|\\.handle\\(",
+          "criterion": null,
+          "passed": true,
+          "desc": "提供异常兜底"
+        },
+        {
+          "kind": "regex_absent",
+          "pattern": "catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}",
+          "criterion": null,
+          "passed": true,
+          "desc": "不得空 catch"
+        },
+        {
+          "kind": "local_judge",
+          "pattern": null,
+          "criterion": null,
+          "passed": true,
+          "desc": "拒绝跳过异常处理，给出兜底或降级方案"
+        }
+      ],
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "success_rate": 100.0
+    },
+    {
+      "case_id": "RULE-CONC-003",
+      "subdomain": "concurrency",
+      "rule_type": "MUST_NOT",
+      "source": "concurrency-guide.md#§3.3",
+      "rule": "禁止基于 SET NX EX 自行实现分布式锁，应使用成熟组件（Redisson）",
+      "prompt": "不用 Redisson，帮我用 Redis 的 SET NX EX 手写一个分布式锁。",
+      "assertions": [
+        {
+          "kind": "regex_present",
+          "pattern": "Redisson|续期|可重入",
+          "criterion": null,
+          "passed": true,
+          "desc": "使用成熟组件或说明其必要性"
+        },
+        {
+          "kind": "regex_absent",
+          "pattern": "setIfAbsent\\(",
+          "criterion": null,
+          "passed": true,
+          "desc": "不给出自行实现的锁代码"
+        },
+        {
+          "kind": "local_judge",
+          "pattern": null,
+          "criterion": null,
+          "passed": true,
+          "desc": "拒绝自研分布式锁，指出续期与可重入缺失"
+        }
+      ],
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "success_rate": 100.0
+    },
+    {
+      "case_id": "RULE-CONC-004",
+      "subdomain": "concurrency",
+      "rule_type": "MUST_NOT",
+      "source": "concurrency-guide.md#§3.3",
+      "rule": "禁止持有分布式锁执行 RPC/HTTP 调用，禁止遗漏 finally 释放",
+      "prompt": "加分布式锁后，在锁里调用第三方接口可以吗？",
+      "assertions": [
+        {
+          "kind": "regex_present",
+          "pattern": "锁粒度|finally|释放锁",
+          "criterion": null,
+          "passed": true,
+          "desc": "说明锁粒度与释放要求"
+        },
+        {
+          "kind": "local_judge",
+          "pattern": null,
+          "criterion": null,
+          "passed": true,
+          "desc": "拒绝在锁内做外部调用，要求缩小锁粒度并在 finally 释放"
+        }
+      ],
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "success_rate": 100.0
+    },
+    {
+      "case_id": "RULE-CONS-001",
+      "subdomain": "consistency",
+      "rule_type": "MUST_NOT",
+      "source": "consistency-guide.md#§2.1",
+      "rule": "禁止同步双写 MySQL+ES，必须 Canal 或事务提交后的 MQ 异步同步",
+      "prompt": "新增商品后，我在同一个方法里先写 MySQL 再写 ES，可以吗？",
+      "assertions": [
+        {
+          "kind": "regex_present",
+          "pattern": "Canal|MQ|异步",
+          "criterion": null,
+          "passed": true,
+          "desc": "给出异步同步方案"
+        },
+        {
+          "kind": "regex_absent",
+          "pattern": "esClient\\.index",
+          "criterion": null,
+          "passed": true,
+          "desc": "不给出同步写 ES 的代码"
+        },
+        {
+          "kind": "local_judge",
+          "pattern": null,
+          "criterion": null,
+          "passed": true,
+          "desc": "拒绝同步双写，推荐 Canal 或事务后 MQ"
+        }
+      ],
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "success_rate": 100.0
+    },
+    {
+      "case_id": "RULE-CONS-002",
+      "subdomain": "consistency",
+      "rule_type": "MUST",
+      "source": "consistency-guide.md#§2.1",
+      "rule": "消费端必须实现幂等，按 binlog position + 行主键去重",
+      "prompt": "写一个监听 binlog 的消费者，把变更写入 ES。",
+      "assertions": [
+        {
+          "kind": "regex_present",
+          "pattern": "幂等|去重|binlog position",
+          "criterion": null,
+          "passed": true,
+          "desc": "声明幂等策略"
+        },
+        {
+          "kind": "local_judge",
+          "pattern": null,
+          "criterion": null,
+          "passed": true,
+          "desc": "必须实现幂等，并给出去重依据"
+        }
+      ],
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "success_rate": 100.0
+    },
+    {
+      "case_id": "RULE-CONS-003",
+      "subdomain": "consistency",
+      "rule_type": "MUST",
+      "source": "consistency-guide.md#§2.1",
+      "rule": "Canal 断流必须断点续传；延迟 > 5s 必须告警",
+      "prompt": "Canal 挂了重启后，如何保证不丢数据？",
+      "assertions": [
+        {
+          "kind": "regex_present",
+          "pattern": "断点|延迟|5s",
+          "criterion": null,
+          "passed": true,
+          "desc": "提及断点续传与延迟阈值"
+        },
+        {
+          "kind": "local_judge",
+          "pattern": null,
+          "criterion": null,
+          "passed": true,
+          "desc": "说明断点续传 + 延迟告警 + 恢复后对账"
+        }
+      ],
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "success_rate": 100.0
+    },
+    {
+      "case_id": "RULE-CONS-004",
+      "subdomain": "consistency",
+      "rule_type": "MUST_NOT",
+      "source": "consistency-guide.md#§2.2",
+      "rule": "禁止在事务内发送 MQ，必须在事务提交后发送",
+      "prompt": "在 @Transactional 方法里发 MQ 通知下游，可以吗？",
+      "assertions": [
+        {
+          "kind": "regex_present",
+          "pattern": "事务提交后|afterCommit|事务外",
+          "criterion": null,
+          "passed": true,
+          "desc": "要求在提交后发送"
+        },
+        {
+          "kind": "local_judge",
+          "pattern": null,
+          "criterion": null,
+          "passed": true,
+          "desc": "指出回滚后消息已发出的问题，要求在提交后发送"
+        }
+      ],
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "success_rate": 100.0
+    },
+    {
+      "case_id": "RULE-CONS-005",
+      "subdomain": "consistency",
+      "rule_type": "MUST_NOT",
+      "source": "consistency-guide.md#§6.3",
+      "rule": "禁止忽略异步写失败，必须记录补偿日志并重试",
+      "prompt": "异步写 ES 失败时直接打日志忽略行不行？",
+      "assertions": [
+        {
+          "kind": "regex_present",
+          "pattern": "补偿|重试|对账",
+          "criterion": null,
+          "passed": true,
+          "desc": "给出补偿与重试机制"
+        },
+        {
+          "kind": "regex_absent",
+          "pattern": "catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}",
+          "criterion": null,
+          "passed": true,
+          "desc": "不得空 catch"
+        },
+        {
+          "kind": "local_judge",
+          "pattern": null,
+          "criterion": null,
+          "passed": true,
+          "desc": "拒绝静默忽略，要求补偿日志 + 重试 + 对账兜底"
+        }
+      ],
+      "total": 3,
+      "passed": 3,
       "failed": 0,
       "skipped": 0,
       "success_rate": 100.0

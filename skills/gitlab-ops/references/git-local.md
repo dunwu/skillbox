@@ -2,6 +2,9 @@
 
 Covers all purely local git operations that do not depend on the GitLab server.
 
+Undo, reset/revert, reflog recovery, and failure handling are in
+[git-local-recovery.md](git-local-recovery.md).
+
 ## Safety Rules (Prerequisites)
 
 ### Confirmation Checklist for Irreversible Operations
@@ -236,13 +239,14 @@ Branch operation?
 feature/<ticket>-<short-desc>    # new feature
 bugfix/<ticket>-<short-desc>     # bug fix
 hotfix/<ticket>-<short-desc>     # urgent fix
-release/<version>                # release branch
+release/<X.Y.Z.W>                # release branch, version is always four segments
 ```
 
-> `assembly-flow` uses `feature/<requirement-ID>--<description>` (**double** dash), matching the
-> server-side Push Rules regex `^(feature/.+--.+|fix/.+|release/\d+\.\d+\.\d+|develop|master)$`;
-> a single dash would be rejected by that regex. When referencing naming formats across documents,
-> you **MUST** state the strategy; do not apply this table generically.
+> `assembly-flow` uses `feature/<requirement-ID>--<description>` and `fix/<requirement-ID>--<description>`
+> (**double** dash); a single dash would be rejected by the server-side Push Rules regex. That regex is
+> maintained in one place only — gitlab-server-config.md §Branch naming regex — so it is deliberately not
+> restated here. When referencing naming formats across documents, you **MUST** state the strategy; do not
+> apply this table generically.
 
 ### Branch Maintenance
 
@@ -262,12 +266,9 @@ git fetch --prune
 
 # Inspect diverging commits between two branches
 git log --oneline --left-right main...feature-branch
-
-# Recover from committing to the wrong branch: accidentally committed to main
-git branch feature/correct-branch  # create a new branch at current HEAD
-git reset --hard HEAD~1            # move main back one commit
-git checkout feature/correct-branch # switch to the correct branch
 ```
+
+Committed to the wrong branch? See [git-local-recovery.md](git-local-recovery.md) §Committed to the wrong branch.
 
 ## Merge vs Rebase
 
@@ -343,59 +344,6 @@ Scenario: a bug fix lives on a feature branch and also needs to be applied to a 
 2. git cherry-pick <bugfix-commit-sha>
 3. Resolve conflicts (if any) → git cherry-pick --continue
 4. git push
-```
-
-## Undo and Recovery
-
-### Decision Tree
-
-```
-What do you need to undo?
-├── Unstage (keep changes) → git reset HEAD <file>
-├── Discard working-tree changes → git checkout HEAD -- <file> / git restore <file>
-├── Undo the last commit (keep changes staged) → git reset --soft HEAD~1
-├── Undo the last commit (keep changes in working tree) → git reset --mixed HEAD~1
-├── Undo the last commit (discard all changes) → git reset --hard HEAD~1 (dangerous!)
-├── Create a reverse commit (safe, does not rewrite history) → git revert <commit>
-├── Undo a merge → git revert <merge-commit> -m 1
-├── Undo a rebase/merge → git reset --hard ORIG_HEAD
-├── Recover an accidentally deleted commit/branch → git reflog → git reset --hard <sha>
-└── Amend the last commit message → git commit --amend -m "new message"
-```
-
-### reflog — the Last Safety Net
-
-`git reflog` records every movement of HEAD; even commits that have been reset or branches that have
-been deleted can be recovered.
-
-```bash
-# View HEAD history
-git reflog
-
-# Example output:
-# a1b2c3d HEAD@{0}: checkout: moving from feature to main
-# e4f5g6h HEAD@{1}: commit: fix: fix login logic
-# i7j8k9l HEAD@{2}: checkout: moving from main to feature
-
-# Restore to any historical state
-git reset --hard e4f5g6h
-
-# Recover an accidentally deleted branch
-git reflog  # find the commit SHA before deletion
-git checkout -b recovered-branch <sha>
-```
-
-**Key point**: reflog only keeps local operations (90 days by default); it does not track file
-content changes and does not record cross-repository operations.
-
-### ORIG_HEAD
-
-Before performing dangerous operations such as merge or rebase, Git saves the original HEAD to
-`ORIG_HEAD`.
-
-```bash
-# Undo a just-completed rebase or merge
-git reset --hard ORIG_HEAD
 ```
 
 ## Stash
@@ -503,25 +451,55 @@ git rebase upstream/main
 |------|------|
 | `type` | **Required**; see the type table below |
 | `scope` | Optional; the affected area (module or component name); see the Scope reference |
-| `subject` | **Required**; brief description of the change; no more than 50 characters; first letter lowercase; no trailing period |
-| `body` | Optional; detailed explanation of why the change was made and its impact |
-| `footer` | Optional; Breaking Change marker or linked Issue (e.g. `Closes #123`). When a requirement ID is known, you MUST add `Ref: <requirement-ID>` (e.g. `Ref: VR260924-145`) for traceability |
+| `subject` | **Required**; brief description of the change, **in Chinese** (team convention), imperative mood, no more than 50 characters, no trailing period. The former "first letter lowercase" rule is retired: it is a no-op for Chinese subjects and contradicted the team's `commit-msg` gate |
+| `body` | Optional; detailed explanation of why the change was made and its impact; each line no more than 72 characters |
+| `footer` | Optional; Breaking Change marker or linked Issue (e.g. `Closes #123`). When the current branch yields a requirement ID, `feat` / `fix` commits MUST carry `Ref: <requirement-ID>` (e.g. `Ref: VR260924-145`); `Refs:` is accepted as an equivalent spelling. On branches that yield no ID (`release/*`, trunk) the gate does not apply — MUST NOT invent an ID to satisfy it |
+
+**Breaking Change marker (two forms):**
+
+```
+# 形式一：type 后加 !
+feat(api)!: 移除废弃的用户搜索接口
+
+# 形式二：footer 中声明
+feat(biz-order): 重构订单创建逻辑
+
+BREAKING CHANGE: OrderDTO.status 字段类型从 String 变更为 OrderStatusEnum，所有调用方须同步修改。
+```
+
+The team's `commit-msg` gate ties the two forms together: a `!` in the subject **MUST** be accompanied
+by a `BREAKING CHANGE: <what changed / how callers adapt>` footer line. Marking the subject alone is rejected.
+
+**Requirement linking (`Ref:` / `Refs:`):**
+
+| type | Requirement ID |
+|------|----------------|
+| `feat` / `fix` | **MUST** when the current branch yields an ID (see the footer rule above) |
+| `refactor` / `perf` | **SHOULD** when a corresponding requirement exists |
+| `docs` / `chore` / `ci` / `build` / `test` | Optional |
+
+Multiple requirements go on separate lines:
+
+```
+Ref: VR260810-020
+Ref: VR260810-021
+```
 
 **type values:**
 
 | type | Meaning | Example |
 |------|------|------|
-| `feat` | New feature | `feat(biz-author): add article publish workflow` |
-| `fix` | Bug fix | `fix(dal): resolve NPE when Redis timeout` |
-| `refactor` | Refactoring (no new feature, no bug fix) | `refactor(core): extract ResultCode to enum` |
-| `docs` | Documentation changes | `docs: update README for local setup` |
-| `style` | Code formatting (no logic impact) | `style: apply uniform indentation` |
-| `test` | Test cases | `test(biz-author): add unit tests for service` |
-| `chore` | Build/tooling/dependency changes | `chore: upgrade mybatis-plus to 3.5.9` |
-| `perf` | Performance optimization | `perf(redis): use pipeline for batch queries` |
-| `ci` | CI/CD configuration changes | `ci: add PMD check to pipeline` |
-| `build` | Build system | `build: update flatten-maven-plugin config` |
-| `revert` | Revert a commit | `revert: revert feat(biz-author): add publish` |
+| `feat` | New feature | `feat(biz-author): 新增文章发布流程` |
+| `fix` | Bug fix | `fix(dal): 修复 Redis 超时导致的空指针` |
+| `refactor` | Refactoring (no new feature, no bug fix) | `refactor(core): 抽取结果码为枚举` |
+| `docs` | Documentation changes | `docs: 更新本地启动说明` |
+| `style` | Code formatting (no logic impact). **Rejected by the team's `commit-msg` gate** — use `refactor` or `chore` in team repositories | `style: 统一缩进` |
+| `test` | Test cases | `test(biz-author): 补充 service 单元测试` |
+| `chore` | Build/tooling/dependency changes | `chore: 升级 mybatis-plus 到 3.5.9` |
+| `perf` | Performance optimization | `perf(redis): 改用 pipeline 批量查询` |
+| `ci` | CI/CD configuration changes | `ci: 流水线增加 PMD 检查` |
+| `build` | Build system | `build: 更新 flatten-maven-plugin 配置` |
+| `revert` | Revert a commit | `revert: 回滚文章发布流程` |
 
 **Scope value rules:**
 
@@ -532,26 +510,27 @@ git rebase upstream/main
 |------|---------|------|
 | Directory/package name | Monolith or monorepo sub-package | `auth`, `payment`, `dal-redis` |
 | Architecture layer | Projects with clear layering | `api`, `service`, `repo`, `config` |
-| Submodule name | Maven/Gradle multi-module projects | `biz-chat`, `biz-review`, `ocp-bom` |
+| Submodule name | Maven/Gradle multi-module projects | `biz-chat`, `biz-review`, `bom` |
 
 - Use **nouns**, not verbs (`auth` rather than `login`)
 - Seeing the scope should let you locate the corresponding directory or module directly
 - Keep granularity uniform within the same project; do not mix module-level and feature-level scopes
+- Use the **repository's actual module names**; copying a scope list from another project is prohibited. The hook accepts any non-empty scope, so this rule is on the author, not on the gate
 
 **Good examples:**
 
 ```
-feat(biz-author): add article publish workflow
+feat(biz-author): 新增文章发布流程
 
-Implement the article publishing feature, including state machine transitions and notifications.
-- Add the ArticlePublishService domain service
-- Add the ARTICLE_PUBLISH ResultCode
+实现文章发布能力，含状态机流转与通知。
+- 新增 ArticlePublishService 领域服务
+- 新增 ARTICLE_PUBLISH 结果码
 
-Ref: VR-123
+Ref: VR260924-145
 
-fix(dal): resolve connection leak in HBase pool
+fix(dal): 修复 HBase 连接池连接泄漏
 
-chore: upgrade redis to 4.0.12 in bom
+chore: bom 中 redis 升级到 4.0.12
 ```
 
 **Bad examples:**
@@ -560,14 +539,24 @@ chore: upgrade redis to 4.0.12 in bom
 # ❌ no type prefix
 update article service
 
-# ❌ subject capitalized
-feat(Biz-Author): Add article publish workflow
+# ❌ subject in English (team convention is Chinese)
+feat(biz-author): add article publish workflow
 
 # ❌ subject too long and ends with a period
-feat(biz-author): implement the article publish workflow feature with state machine and notification.
+feat(biz-author): 实现文章发布流程，包含状态机流转、通知、审核回退、定时上架、灰度放量与数据埋点等全部能力，并补充相关说明文档。
 
 # ❌ one commit contains multiple unrelated changes
-feat: add article publish and fix redis timeout and update readme
+feat: 新增文章发布并修复 redis 超时并更新 readme
+
+# ❌ Breaking Change not marked (subject only, no ! and no footer)
+feat(api): 移除废弃的用户搜索接口
+
+# ❌ wrong Issue keyword (use Fixes / Closes, not fix / close)
+fix(dal): 修复缓存层空指针异常
+fix: #1234
+
+# ❌ feat without a Ref on a branch that yields a requirement ID
+feat(biz-author): 新增文章发布流程
 ```
 
 ### Commit Discipline
@@ -581,6 +570,7 @@ feat: add article publish and fix redis timeout and update readme
 
 - Confirm the user has explicitly requested a commit before committing (do not commit automatically)
 - The commit message must describe "why the change was made", not "what was changed"
+- **MUST NOT** add AI / model attribution footers (`Co-Authored-By:` and the like) to the commit message
 - Do not `git add .` unrelated files together; stage files precisely
 - Do not include `.env`, credential files, `node_modules`, etc. in commits
 
@@ -709,6 +699,13 @@ npx husky init
 git config core.hooksPath .githooks/
 ```
 
+### Hook directory and permissions
+
+A repository has **exactly one** `core.hooksPath`. If hooks live in a subdirectory of the repo (e.g. `scripts/`),
+every hook and the program it calls must live in that same directory: splitting them across two directories
+silently disables whichever side the config does not point at. Hook files must keep mode `100755` — a commit
+made on Windows defaults to `0644`, and the hook then fails silently after a Linux clone.
+
 ### Agents and Hooks
 
 - Hooks fire normally when the Agent runs `git commit`
@@ -722,33 +719,19 @@ git config core.hooksPath .githooks/
 
 ```bash
 # Lightweight tag
-git tag v1.0.0
+git tag v1.0.0.0
 
 # Annotated tag (recommended)
-git tag -a v1.0.0 -m "Release 1.0.0"
+git tag -a v1.0.0.0 -m "Release 1.0.0.0"
 
 # Tag a historical commit
-git tag -a v0.9.0 abc123 -m "Release 0.9.0"
+git tag -a v0.9.0.0 abc123 -m "Release 0.9.0.0"
 
 # Push tags
-git push origin v1.0.0
+git push origin v1.0.0.0
 git push origin --tags
 
 # List tags
 git tag -l "v1.*"
 ```
 
-## General Troubleshooting
-
-| Symptom | Cause | Fix |
-|------|------|------|
-| detached HEAD | Checked out a commit instead of a branch | `git switch <branch>` to return to a branch |
-| merge conflict | Both sides changed the same spot | Edit manually → `git add` → `git commit`/`rebase --continue` |
-| rebase conflict | History conflicts during rebase | Edit manually → `git add` → `git rebase --continue`; abort with `git rebase --abort` |
-| fatal: not a git repository | Not in a repository directory | `cd` to the repository root |
-| permission denied (publickey) | SSH key not configured | Test with `ssh -T git@host`; check `~/.ssh/` |
-| fatal: refusing to merge unrelated histories | The two repositories share no common ancestor | `git merge --allow-unrelated-histories` (use with caution) |
-| Accidentally deleted a branch / misused reset | Performed a destructive operation | Find the SHA via `git reflog` → `git reset --hard <sha>` |
-| push rejected (non-fast-forward) | The remote has new commits | Retry after `git pull --rebase` |
-| push rejected after amend | rebase/amend rewrote an already-pushed SHA | Create a new commit instead of modifying pushed ones; avoid amending pushed commits on shared branches |
-| LF/CRLF differences | Inconsistent line endings across platforms | Configure `.gitattributes`; `git config core.autocrlf` |

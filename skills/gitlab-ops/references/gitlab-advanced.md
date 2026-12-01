@@ -9,8 +9,8 @@ Covers Release, Snippet, Variable, Label, Milestone, Runner, Package, Todo, and 
 glab release list
 
 # Create a release
-glab release create v1.0.0 \
-  --name "v1.0.0" \
+glab release create v1.0.0.0 \
+  --name "v1.0.0.0" \
   --notes "$(cat <<'EOF'
 ## What's Changed
 - Add user authentication module
@@ -20,10 +20,10 @@ EOF
   --assets-links '[{"name":"binary","url":"https://..."}]'
 
 # View a release
-glab release view v1.0.0
+glab release view v1.0.0.0
 
 # Delete a release
-glab release delete v1.0.0
+glab release delete v1.0.0.0
 ```
 
 ## Snippet
@@ -37,7 +37,7 @@ glab snippet view <id>
 
 # List snippets via REST API
 curl -s --header "PRIVATE-TOKEN: $TOKEN" \
-  "$GITLAB_URL/api/v4/projects/$PROJECT_ID/snippets" | jq .
+  "https://$GITLAB_HOST/api/v4/projects/$PROJECT_ID/snippets" | jq .
 ```
 
 ## Variables
@@ -113,7 +113,7 @@ glab todo done --all
 ```bash
 # Current user info (via REST API)
 curl -s --header "PRIVATE-TOKEN: $TOKEN" \
-  "$GITLAB_URL/api/v4/user" | jq .
+  "https://$GITLAB_HOST/api/v4/user" | jq .
 ```
 
 ## Work Items
@@ -123,5 +123,5 @@ glab has no work-item subcommand yet; use the REST API or the GitLab Web UI inst
 ```bash
 # List work items via REST API (requires GitLab Premium/Ultimate)
 curl -s --header "PRIVATE-TOKEN: $TOKEN" \
-  "$GITLAB_URL/api/v4/projects/$PROJECT_ID/work_items" | jq .
+  "https://$GITLAB_HOST/api/v4/projects/$PROJECT_ID/work_items" | jq .
 ```

@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "skill": "code-review-playbook",
+    "description": "code-review-playbook Skill 触发场景召回率测试用例（中英双语）。测试方式：将 prompt 交给装载了 Skill 列表 + 本 Skill description 的模型，要求其只输出 JSON 决策，与 expected 比对。",
+    "decision_schema": {
+      "skill_triggered": "bool, 是否应触发 code-review-playbook skill"
+    },
+    "metrics": ["recall(正例召回)", "precision(负例拒绝)", "f1", "false_negative_cases", "false_positive_cases"],
+    "locales": ["zh-CN", "en"],
+    "verified": {
+      "date": "2026-11-27",
+      "runner": "manual",
+      "note": "本机未配置 REVIEW_TEST_LLM_URL，由会话模型仅依据 SKILL.md description 判定回填，recall=1.000 precision=1.000；接入独立模型端点后建议以 --runner http --runs 3 复测",
+      "recall": 1.0,
+      "precision": 1.0
+    }
+  },
+  "cases": [
+    {"id": "CR-CN-01", "lang": "zh", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "帮我评审一下这个 MR 的改动", "note": "典型中文触发：评审 + MR"},
+    {"id": "CR-CN-02", "lang": "zh", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "这段 diff 有没有安全问题？帮我做增量评审", "note": "diff + 增量评审组合"},
+    {"id": "CR-CN-03", "lang": "zh", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "AI 评审发现的误报太多了，帮我校准一下", "note": "Finding 质量校准场景"},
+    {"id": "CR-CN-04", "lang": "zh", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "给流水线加一个自动代码评审的卡点", "note": "CI 门禁场景；「流水线」无字面锚点，靠「代码评审」命中"},
+    {"id": "CR-CN-05", "lang": "zh", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "帮我看看这次改了这三个文件，有没有 NPE 风险", "note": "口语化评审请求，无字面锚点，验证语义命中"},
+    {"id": "CR-CN-06", "lang": "zh", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "帮我看下这个改动有没有问题", "note": "最口语的评审请求，无字面锚点，验证语义命中"},
+
+    {"id": "CR-EN-01", "lang": "en", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "Review the diff in this MR before I merge", "note": "英文触发：review + diff + MR"},
+    {"id": "CR-EN-02", "lang": "en", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "Can you code review my Java changes?", "note": "英文触发 + 语言维度"},
+    {"id": "CR-EN-03", "lang": "en", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "Calibrate the false positives in our AI review findings", "note": "英文校准场景"},
+    {"id": "CR-EN-04", "lang": "en", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "Set up an automated code review gate in the pipeline", "note": "英文 CI 门禁场景"},
+    {"id": "CR-EN-05", "lang": "en", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "Check this Vue/TypeScript PR for XSS issues", "note": "前端技术栈 + PR"},
+    {"id": "CR-EN-06", "lang": "en", "type": "positive", "expected": {"skill_triggered": true}, "prompt": "What's wrong with this diff?", "note": "无 review 字样的口语化英文请求，验证语义命中"},
+
+    {"id": "CR-CN-07", "lang": "zh", "type": "negative", "expected": {"skill_triggered": false}, "prompt": "帮我写一份 PRD 需求文档", "note": "PRD 归 prd-management"},
+    {"id": "CR-CN-08", "lang": "zh", "type": "negative", "expected": {"skill_triggered": false}, "prompt": "把这段 Python 脚本里的空指针异常修一下", "note": "修复请求而非评审；含 Python 语言词也不应误触发"},
+    {"id": "CR-CN-09", "lang": "zh", "type": "negative", "expected": {"skill_triggered": false}, "prompt": "解释一下 Spring 事务的传播机制", "note": "原理问答，非评审"},
+    {"id": "CR-CN-10", "lang": "zh", "type": "negative", "expected": {"skill_triggered": false}, "prompt": "git rebase 冲突怎么解决", "note": "git 操作归 gitlab-ops"},
+
+    {"id": "CR-EN-07", "lang": "en", "type": "negative", "expected": {"skill_triggered": false}, "prompt": "Write a PRD for the new feature", "note": "PRD 归 prd-management"},
+    {"id": "CR-EN-08", "lang": "en", "type": "negative", "expected": {"skill_triggered": false}, "prompt": "Fix this Go panic in my script", "note": "修复请求而非评审；含 Go 语言词也不应误触发"},
+    {"id": "CR-EN-09", "lang": "en", "type": "negative", "expected": {"skill_triggered": false}, "prompt": "Explain how Spring's @Transactional proxy works", "note": "原理问答，非评审"},
+    {"id": "CR-EN-10", "lang": "en", "type": "negative", "expected": {"skill_triggered": false}, "prompt": "Optimize this SQL query and add an index", "note": "性能优化任务，SQL 维度词不应导致误触发"}
+  ]
+}

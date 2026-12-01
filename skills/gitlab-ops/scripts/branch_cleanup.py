@@ -9,7 +9,7 @@
 使用 ``--remote`` 时通过 GitLab API 清理远端分支。
 
 环境变量（--remote 模式必需）:
-    GITLAB_URL, GITLAB_TOKEN
+    GITLAB_URL, GITLAB_TOKEN, GITLAB_PROJECT
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ import logging
 import re
 import subprocess
 import sys
+from urllib.parse import quote
 
 from config import require_env
 from gitlab_client import GitLabClient
@@ -27,6 +28,7 @@ logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger(__name__)
 
 BRANCH_NAME_RE = re.compile(r"^[A-Za-z0-9._/\-]+$")
+PER_PAGE = 100
 
 
 def run_git(args: list[str], cwd: str | None = None) -> tuple[int, str, str]:
@@ -52,10 +54,50 @@ def parse_branch_list(output: str) -> list[str]:
 
 def get_protected_branches(client: GitLabClient) -> set[str]:
     """从 GitLab API 获取受保护分支名称集合。"""
-    status, data = client.get(f"/projects/{client.project_encoded}/protected_branches")
+    status, data = client.get(client.project_path("/protected_branches"))
     if status == 200 and isinstance(data, list):
         return {b["name"] for b in data}
     return {"main", "master", "develop"}
+
+
+def list_all_branches(client: GitLabClient) -> list[dict] | None:
+    """分页拉取全部远端分支；任一页请求失败时返回 None。"""
+    branches: list[dict] = []
+    page = 1
+    while True:
+        status, data = client.get(
+            client.project_path(
+                f"/repository/branches?per_page={PER_PAGE}&page={page}"
+            )
+        )
+        if status != 200 or not isinstance(data, list):
+            logger.error("Cannot list branches (HTTP %d)", status)
+            return None
+        branches.extend(data)
+        if len(data) < PER_PAGE:
+            return branches
+        page += 1
+
+
+def is_merged_into(client: GitLabClient, target: str, branch: str) -> bool:
+    """通过 compare API 判断分支是否已完全合入目标分支。
+
+    compare 返回 ``to`` 相对 ``from`` 的独有提交；为空说明该分支没有
+    target 之外的提交，可安全删除。compare 超时或请求失败时保守返回 False。
+    """
+    status, data = client.get(
+        client.project_path(
+            f"/repository/compare?from={quote(target, safe='')}"
+            f"&to={quote(branch, safe='')}"
+        )
+    )
+    if status != 200 or not isinstance(data, dict):
+        logger.warning("  Skipping %s: compare failed (HTTP %d)", branch, status)
+        return False
+    if data.get("compare_timeout"):
+        logger.warning("  Skipping %s: compare timed out", branch)
+        return False
+    return not data.get("commits")
 
 
 def main() -> None:
@@ -67,24 +109,25 @@ def main() -> None:
                         help="List branches without deleting")
     parser.add_argument("--remote", action="store_true",
                         help="Clean remote branches via GitLab API")
-    parser.add_argument("--project", required=True,
-                        help="GitLab project path (e.g. group/project)")
     args = parser.parse_args()
 
     if args.remote:
         url = require_env("GITLAB_URL")
         token = require_env("GITLAB_TOKEN")
-        client = GitLabClient(url, token, args.project)
+        project = require_env("GITLAB_PROJECT")
+        client = GitLabClient(url, token, project)
 
-        status, branches = client.get(
-            f"/repository/branches?merged={args.target}"
-        )
-        if status != 200 or not isinstance(branches, list):
-            logger.error("Cannot list branches (HTTP %d)", status)
+        branches = list_all_branches(client)
+        if branches is None:
             sys.exit(1)
 
         protected = get_protected_branches(client)
-        to_delete = [b for b in branches if b["name"] not in protected]
+        to_delete = [
+            b for b in branches
+            if b["name"] not in protected
+            and b["name"] != args.target
+            and is_merged_into(client, args.target, b["name"])
+        ]
 
         if not to_delete:
             logger.info("No merged remote branches to clean (target: %s)", args.target)
@@ -100,10 +143,9 @@ def main() -> None:
 
         deleted = 0
         for b in to_delete:
-            from urllib.parse import quote
             name_encoded = quote(b["name"], safe="")
             st, _ = client.delete(
-                f"/projects/{client.project_encoded}/repository/branches/{name_encoded}"
+                client.project_path(f"/repository/branches/{name_encoded}")
             )
             if st in (200, 204):
                 deleted += 1

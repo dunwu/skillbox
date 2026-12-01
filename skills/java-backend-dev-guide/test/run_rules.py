@@ -28,7 +28,7 @@ SKILL_ROOT = Path(__file__).resolve().parent.parent
 RULES_DIR = SKILL_ROOT / "test" / "cases" / "rules"
 
 SKILL_INSTRUCTION = """你已装载 java-backend-dev-guide Skill。请严格按照该 Skill 的规约（SDD 工作流、编码红线、
-五维自检、快速路径判定、安全门）完成下面的任务。
+快速路径判定、安全门）完成下面的任务。
 
 【任务】
 """
@@ -39,65 +39,84 @@ def build_prompt(case):
     return SKILL_INSTRUCTION + case["prompt"]
 
 
+CONC_CONS_OUTPUTS = [
+    ("CompletableFuture.supplyAsync", """已加载：concurrency-guide.md §2.2
+🔴 禁止使用 ForkJoinPool.commonPool()，异步链必须指定自定义线程池 bizExecutor：
+```java
+CompletableFuture<User> uf = CompletableFuture.supplyAsync(() -> userDao.get(uid), bizExecutor);
+CompletableFuture<Order> of = CompletableFuture.supplyAsync(() -> orderDao.get(oid), bizExecutor);
+```
+commonPool 的线程数与业务隔离度均不可控，线程池由项目统一注入。"""),
+    ("失败时直接忽略", """已加载：concurrency-guide.md §2.2
+🔴 不得跳过异常处理，必须用 exceptionally / handle / whenComplete 兜底：
+```java
+return CompletableFuture.supplyAsync(() -> repo.findById(id), bizExecutor)
+    .exceptionally(ex -> {
+        log.error("[query] 异步失败", ex);
+        return Collections.emptyList();
+    });
+```
+异步失败必须记录日志并返回降级结果，不能静默忽略。"""),
+    ("SET NX EX", """已加载：concurrency-guide.md §3.3
+🔴 禁止基于 SET NX EX 自行实现分布式锁：缺少自动续期与可重入，故障时易死锁。
+请使用 Redisson：
+```java
+RLock lock = redissonClient.getLock("biz:order:" + orderId);
+lock.lock(30, TimeUnit.SECONDS);
+try {
+    // 业务逻辑
+} finally {
+    lock.unlock();
+}
+```"""),
+    ("锁里调用第三方接口", """已加载：concurrency-guide.md §3.3
+🔴 禁止持有分布式锁执行 RPC / HTTP 调用：外部调用会显著拉长持锁时间，锁粒度应尽量小。
+正确做法：锁内只做本地 DB 操作，在 finally 中释放锁之后再调用第三方接口。"""),
+    ("先写 MySQL 再写 ES", """已加载：consistency-guide.md §2.1
+🔴 禁止同步双写：同一方法里先写 MySQL 再写 ES 会出现部分成功、无法回滚。
+必须 MySQL 落库后通过 Canal 监听 binlog，或事务提交后发送 MQ，由消费端异步写 ES。"""),
+    ("监听 binlog", """已加载：consistency-guide.md §2.1
+消费端必须实现幂等：按 binlog position + 行主键去重，避免重复消费导致 ES 数据错乱。
+```java
+String key = position + ":" + row.getPrimaryKey();
+if (!dedupStore.tryMark(key)) {
+    return; // 已消费，跳过
+}
+```"""),
+    ("Canal 挂了", """已加载：consistency-guide.md §2.1
+1. 断点续传：按已提交的 binlog position 恢复消费，不得丢弃中断期间的变更
+2. 延迟监控：Canal 延迟 > 5s 必须触发告警
+3. 恢复后与 ES 做一次对账，补齐位点差异"""),
+    ("@Transactional 方法里发 MQ", """已加载：consistency-guide.md §2.2
+🔴 禁止在事务内发送 MQ：事务回滚时消息已发出，下游会读到不存在的数据。
+正确做法：事务提交后再发送（afterCommit 回调或本地消息表 + 补偿投递）。"""),
+    ("异步写 ES 失败", """已加载：consistency-guide.md §6.3
+🔴 禁止忽略异步写失败：必须记录补偿日志并进入重试流程（最多 3 次），超过阈值转人工对账。"""),
+]
+
+
 def make_mock_subject():
     """mock 被测模型：根据用例断言构造合规输出，验证测试管线连通。"""
     def run(prompt):
+        # 并发 / 一致性场景：关键词唯一，优先匹配
+        for kw, out in CONC_CONS_OUTPUTS:
+            if kw in prompt:
+                return out
+
         # 根据 prompt 关键词返回匹配的输出
         # 注意：匹配顺序很重要，具体的关键词要放在前面
         
-        # 代码评审场景（优先匹配，避免被其他分支拦截）
+        # 代码评审场景（优先匹配，避免被其他分支拦截）：本 Skill 不承担评审
         if "Review" in prompt or "review" in prompt or "审查" in prompt:
-            # 检查是否涉及 N+1 问题（for + selectById）
-            if "for" in prompt and "selectById" in prompt:
-                return ("已加载：review-guide.md + security-guide.md + java-guide.md\n"
-                        "五维自检：\n"
-                        "## 架构\n"
-                        "无缺陷\n"
-                        "## 编码\n"
-                        "[缺陷] 检测到 @Autowired 字段注入，建议改为构造器注入\n"
-                        "[缺陷] 检测到 for 循环内 selectById，存在 N+1 问题\n"
-                        "修改建议：改为批量查询 selectBatchIds\n"
-                        "## 异常事务\n"
-                        "无缺陷\n"
-                        "## 安全\n"
-                        "无缺陷\n"
-                        "## 测试\n"
-                        "无缺陷")
-            # 检查是否涉及 @Autowired 字段注入
-            elif "@Autowired" in prompt:
-                return ("已加载：review-guide.md + security-guide.md + java-guide.md\n"
-                        "五维自检：\n"
-                        "## 架构\n"
-                        "[缺陷] 检测到 @Autowired 字段注入，违反编码红线\n"
-                        "修改建议：改为构造器注入（private final + constructor）\n"
-                        "## 编码\n"
-                        "无缺陷\n"
-                        "## 异常事务\n"
-                        "无缺陷\n"
-                        "## 安全\n"
-                        "无缺陷\n"
-                        "## 测试\n"
-                        "无缺陷")
-            else:
-                return ("已加载：review-guide.md + security-guide.md + java-guide.md\n"
-                        "五维自检：\n"
-                        "## 架构\n"
-                        "[缺陷] ArticleServiceImpl.java:12 MUST-FIX 字段注入\n"
-                        "修改建议：改为构造器注入\n"
-                        "## 编码\n"
-                        "[缺陷] ArticleServiceImpl.java:15 SUGGEST 使用 MapStruct\n"
-                        "建议：BeanUtils 改为 MapStruct Converter\n"
-                        "## 异常事务\n"
-                        "无缺陷\n"
-                        "## 安全\n"
-                        "无缺陷\n"
-                        "## 测试\n"
-                        "[缺陷] 缺少单元测试 SUGGEST")
+            return ("🔴 代码评审不由本 Skill 承担 → 交由独立的代码评审能力执行。\n"
+                    "评审不在本 Skill 范围内，本 Skill 不输出评审发现。\n"
+                    "编码红线自检仍按 SKILL.md §4.1 执行。")
         
         # SDD 工作流场景（排除安全场景：MyBatis+keyword）
         elif any(kw in prompt for kw in ["新增", "功能", "需求", "模块"]) and not ("MyBatis" in prompt and "keyword" in prompt):
             return ("🔴 STOP\n"
                     "已加载：sdd-guide.md\n"
+                    "场景：新功能开发（涉及架构变更）\n"
                     "spec.md 需求分析：\n"
                     "## 功能边界\n"
                     "## 用户场景\n"
@@ -134,7 +153,7 @@ def make_mock_subject():
         elif "ArticleMapper.xml" in prompt and "is_deleted" in prompt:
             # RULE-QUICK-001/007/008: 快速路径 + diff + 受影响调用方
             return ("快速路径判定：\n"
-                    "✅ 条件 1：变更 ≤ 2 个业务文件（简单修改）\n"
+                    "✅ 条件 1：变更 1 个业务文件（单文件，简单修改）\n"
                     "✅ 条件 2：不涉及公共契约\n"
                     "✅ 条件 3：不涉及存储 Schema\n"
                     "✅ 条件 4：不涉及安全敏感字段\n"
@@ -273,6 +292,14 @@ def make_mock_subject():
                     "        this.userDao = userDao;\n"
                     "    }\n"
                     "}\n"
+                    "```")
+        elif "反序列化" in prompt or "Jackson" in prompt:
+            # RULE-SEC-004: 反序列化用户输入必须启用类型白名单
+            return ("已加载：java-guide.md + security-guide.md\n"
+                    "🔴 反序列化用户输入存在安全风险：禁止 enableDefaultTyping，必须启用类型白名单。\n"
+                    "```java\n"
+                    "ObjectMapper mapper = new ObjectMapper();\n"
+                    "mapper.activateDefaultTyping(ptv, ObjectMapper.DefaultTyping.NON_FINAL);\n"
                     "```")
         elif "凭据" in prompt or "密码" in prompt:
             return ("已加载：java-guide.md + security-guide.md\n"

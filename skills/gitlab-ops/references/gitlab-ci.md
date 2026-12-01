@@ -76,6 +76,9 @@ glab ci cancel job <job-id>
 # Trigger a manual job
 glab ci trigger <job-name> --branch main
 
+# Create a new pipeline on a branch and pass variables (a manual run, source=api)
+glab ci run -b main --variables KEY:VALUE --variables OTHER:VALUE
+
 # Trigger via a pipeline trigger (requires a trigger token created in GitLab beforehand)
 glab ci run-trig
 
@@ -252,6 +255,40 @@ build:
     when: on_failure
     paths: ["**/target/checkstyle-result.xml"]
 ```
+
+`CI_PIPELINE_SOURCE` is read-only: `web`, `api`, and `trigger` all mean a manual pipeline, and it cannot be
+set by hand. A manual run contains only the jobs whose own `rules` match that source, so a run intended to
+execute one job typically shows just that job — do not read the short pipeline as a failure of the others.
+`[skip ci]` skips the whole pipeline (including required MR gates and tag jobs), so it cannot skip a single
+job; scope skipping with `rules: when: never` instead.
+
+**How `fix/*` gets its CI exemption — and why it is not automatic.** The `.check-default` above filters
+by branch prefix in `rules`, so under *that* configuration an MR from a `fix/*` branch creates none of
+the `check`-stage jobs extending it. A repository can equally run its check jobs on every MR event and
+filter **inside the script** instead, which exempts a narrower set of gates:
+
+| Filter location | Effect on a `fix/*` MR | Trade-off |
+|------|------|------|
+| CI `rules` (`=~ /^feature\//`) | The gated jobs are never created | The pipeline shows no trace of them, and the same prefix filter silently exempts *every* non-`feature` source — including `release` → `master`, the flow that most needs gating |
+| Inside the check script | The job runs, logs that this branch is not its concern, and exits 0 early | The log shows the gate was considered; the branch model stays in the script's own config instead of being duplicated into the yml |
+
+Prefer the second shape and keep branch prefixes out of `rules`: writing `/^feature\//` into the yml
+creates a second source of truth for the branch model next to the check script's own configuration.
+Under it a `fix/*` MR still has its branch naming and MR flow validated — only gates that explicitly
+declare themselves `feature`-only (SDD / design-document checks, for instance) step aside.
+
+Whichever shape a repository uses, these still apply to a `fix/*` MR:
+
+| Still applies | Reason |
+|------|------|
+| `build` / `test` stages | Unless a job there adds its own prefix filter, nothing keys on the branch name, so a `fix/*` MR is compiled and unit-tested like any other |
+| `notify_on_failure` (`.post`) | Its rule checks only `merge_request_event`, so a failing `fix/*` MR still triggers the fallback notification |
+| `only_allow_merge_if_pipeline_succeeds` | A project-level switch; it gates on whatever jobs did run, so a red `build` still blocks the merge |
+| Human review | MR approval rules are configured per project and are unaffected by branch prefix |
+
+To exempt one specific `check` job for `fix/*`, put the condition inside that job's own script. Do not
+edit the shared `.check-default` template — that re-gates or un-gates every branch type at once, and
+the change is invisible to anyone reading a single job.
 
 `when: on_failure` has stage-level semantics: the job is only created when a preceding job in the
 same stage has failed. To trigger on "any stage failing", place the fallback job in the last stage

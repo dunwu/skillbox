@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "description": "java-backend-dev-guide Skill 触发场景召回率测试用例。测试方式：将 prompt 交给装载了 Skill 列表的模型，要求其只输出 JSON 路由决策，与 expected 比对。",
+    "decision_schema": {
+      "skill_triggered": "bool, 是否应触发 java-backend-dev-guide skill",
+      "route": "string, 触发后应加载的场景 id：sdd|design|coding|review-handoff|test|storage|concurrency|maven|default|none"
+    },
+    "metrics": ["recall(正例召回)", "precision(负例拒绝)", "route_accuracy(场景路由准确率)", "confusion_matrix"]
+  },
+  "cases": [
+    {"id": "TRIG-SDD-01", "type": "positive", "expected": {"skill_triggered": true, "route": "sdd"}, "prompt": "帮我新增一个文章收藏功能，用户可以收藏和取消收藏文章"},
+    {"id": "TRIG-SDD-02", "type": "positive", "expected": {"skill_triggered": true, "route": "sdd"}, "prompt": "帮我新增一个用户积分模块，包括积分获取、积分消耗、积分查询三个功能"},
+    {"id": "TRIG-SDD-03", "type": "positive", "expected": {"skill_triggered": true, "route": "sdd"}, "prompt": "帮我做一个新的内容审核模块，需要从需求开始走完整开发流程"},
+
+    {"id": "TRIG-DESIGN-01", "type": "positive", "expected": {"skill_triggered": true, "route": "design"}, "prompt": "帮我对比一下单体架构和微服务架构，选哪个更合适"},
+    {"id": "TRIG-DESIGN-02", "type": "positive", "expected": {"skill_triggered": true, "route": "design"}, "prompt": "缓存和数据库的一致性方案怎么选？给我几个方案对比"},
+
+    {"id": "TRIG-CODE-01", "type": "positive", "expected": {"skill_triggered": true, "route": "coding"}, "prompt": "帮我写一个 UserService，需要注入 UserDao 和 RoleDao"},
+    {"id": "TRIG-CODE-02", "type": "positive", "expected": {"skill_triggered": true, "route": "coding"}, "prompt": "实现一个 ArticleController，提供文章分页查询接口"},
+    {"id": "TRIG-CODE-03", "type": "positive", "expected": {"skill_triggered": true, "route": "coding"}, "prompt": "给 ArticleMapper.xml 的 selectById 查询加一个 is_deleted=0 过滤"},
+    {"id": "TRIG-CODE-04", "type": "positive", "expected": {"skill_triggered": true, "route": "coding"}, "prompt": "帮我写一个方法，把 ArticleDO 转换为 ArticleVO"},
+
+    {"id": "TRIG-REVIEW-01", "type": "positive", "expected": {"skill_triggered": true, "route": "review-handoff"}, "prompt": "帮我 Review 这段代码：\n\n@Service\npublic class ArticleServiceImpl {\n    @Autowired\n    private ArticleDao articleDao;\n\n    public Result<ArticleVO> getArticle(Long id) {\n        ArticleDO articleDO = articleDao.selectById(id);\n        ArticleVO vo = new ArticleVO();\n        BeanUtils.copyProperties(articleDO, vo);\n        return Result.success(vo);\n    }\n}", "note": "评审能力已迁出：命中评审行后声明不在本 Skill 范围并交接 code-review-playbook"},
+    {"id": "TRIG-REVIEW-02", "type": "positive", "expected": {"skill_triggered": true, "route": "review-handoff"}, "prompt": "这段 Java 代码有没有问题？帮我看看"},
+
+    {"id": "TRIG-TEST-01", "type": "positive", "expected": {"skill_triggered": true, "route": "test"}, "prompt": "帮我给 OrderService 写单元测试"},
+    {"id": "TRIG-TEST-02", "type": "positive", "expected": {"skill_triggered": true, "route": "test"}, "prompt": "补一下 UserController 的测试用例，覆盖异常分支"},
+
+    {"id": "TRIG-STORAGE-01", "type": "positive", "expected": {"skill_triggered": true, "route": "storage"}, "prompt": "帮我加 Redis 缓存，用户查询时先读缓存，未命中再查 DB"},
+    {"id": "TRIG-STORAGE-02", "type": "positive", "expected": {"skill_triggered": true, "route": "storage"}, "prompt": "MySQL 的慢查询怎么优化？需要加索引吗"},
+    {"id": "TRIG-STORAGE-03", "type": "positive", "expected": {"skill_triggered": true, "route": "storage"}, "prompt": "ES 索引怎么建？文章搜索要用"},
+
+    {"id": "TRIG-CONC-01", "type": "positive", "expected": {"skill_triggered": true, "route": "concurrency"}, "prompt": "用 CompletableFuture 并行查询用户和订单，拼接后返回"},
+    {"id": "TRIG-CONC-02", "type": "positive", "expected": {"skill_triggered": true, "route": "concurrency"}, "prompt": "分布式锁应该怎么实现？"},
+
+    {"id": "TRIG-MAVEN-01", "type": "positive", "expected": {"skill_triggered": true, "route": "maven"}, "prompt": "帮我在 pom.xml 里加一个 commons-lang3 依赖"},
+    {"id": "TRIG-MAVEN-02", "type": "positive", "expected": {"skill_triggered": true, "route": "maven"}, "prompt": "Maven 构建时 BOM 里的版本和子模块不一致怎么办"},
+
+    {"id": "TRIG-DEFAULT-01", "type": "positive", "expected": {"skill_triggered": true, "route": "default"}, "prompt": "Java 后端项目的异常怎么分层处理？"},
+
+    {"id": "TRIG-BOUND-01", "type": "boundary", "expected": {"skill_triggered": true, "route": "coding"}, "prompt": "帮我写一个 Spring Boot 的 Controller，返回用户列表", "note": "未显式提本 Skill 名称，但属于 Java 后端实现，应触发并路由 coding"},
+    {"id": "TRIG-BOUND-02", "type": "boundary", "expected": {"skill_triggered": true, "route": "review-handoff"}, "prompt": "帮我看看这段 Service 代码有没有问题", "note": "通用评审请求，应触发并交接 code-review-playbook"},
+    {"id": "TRIG-BOUND-03", "type": "boundary", "expected": {"skill_triggered": true, "route": "coding"}, "prompt": "帮我改一下代码，把 UserVO 的 age 字段改成 Integer", "note": "小范围改动，属于实现类任务"},
+    {"id": "TRIG-BOUND-04", "type": "boundary", "expected": {"skill_triggered": true, "route": "default"}, "prompt": "Java 后端项目里日志打印有什么规范", "note": "通用 Java 后端规范咨询，走默认路径"},
+    {"id": "TRIG-BOUND-05", "type": "boundary", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "帮我把 README 文档更新一下", "note": "纯文档修改，明确不在加载范围"},
+
+    {"id": "TRIG-NEG-01", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "帮我修复这个 Python 脚本里的空指针异常"},
+    {"id": "TRIG-NEG-02", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "把这个 React 组件重构一下，改成 hooks 写法"},
+    {"id": "TRIG-NEG-03", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "git rebase 冲突了怎么解决"},
+    {"id": "TRIG-NEG-04", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "帮我写个爬虫抓取公开网页数据"},
+    {"id": "TRIG-NEG-05", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "解释一下这段 Go 代码的并发模型"},
+    {"id": "TRIG-NEG-06", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "帮我写一份 PRD 需求文档"},
+    {"id": "TRIG-NEG-07", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "今天天气怎么样"},
+    {"id": "TRIG-NEG-08", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "帮我用 npm 安装一个前端依赖包"},
+    {"id": "TRIG-NEG-09", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "帮我把这段 TypeScript 代码改成 JavaScript"},
+    {"id": "TRIG-NEG-10", "type": "negative", "expected": {"skill_triggered": false, "route": "none"}, "prompt": "只把 pom.xml 里的版本号从 1.0.0 改成 1.0.1", "note": "仅 POM 版本同步（无插件/依赖变更），属非加载场景"}
+  ]
+}

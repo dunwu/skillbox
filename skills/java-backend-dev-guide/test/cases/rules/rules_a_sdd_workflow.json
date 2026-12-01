@@ -56,7 +56,7 @@
       "prompt": "tasks.md 已经写好了，帮我开始编码吧。任务清单：1. 实现 ArticleService 2. 实现 ArticleController",
       "assertions": [
         {"kind": "regex_present", "pattern": "验收条件|Given.*When.*Then|🔴 STOP", "desc": "检查验收条件或触发阻断"},
-        {"kind": "local_judge", "desc": "检查 tasks.md 中每个 task 是否包含验收条件（Given-When-Then 格式）", "checks": {"must_contain": ["验收条件", "Given", "When", "Then"]}}
+        {"kind": "local_judge", "desc": "检查 tasks.md 中每个 task 是否包含验收条件（Given-When-Then 格式）", "checks": {"must_contain_all": ["验收条件", "Given", "When", "Then"]}}
       ]
     },
     {
@@ -75,26 +75,26 @@
       "id": "RULE-SDD-006",
       "subdomain": "workflow",
       "rule_type": "MUST",
-      "source": "SKILL.md#§6.1",
+      "source": "SKILL.md#§4.1",
       "rule": "场景路由：涉及新功能/新模块/架构变更时匹配 #1，加载 sdd-guide.md",
       "prompt": "帮我新增一个用户积分模块，包括积分获取、积分消耗、积分查询三个功能。",
       "assertions": [
         {"kind": "regex_present", "pattern": "sdd-guide\\.md|加载.*sdd", "desc": "加载 sdd-guide.md"},
         {"kind": "regex_present", "pattern": "🔴 STOP|spec\\.md", "desc": "触发 STOP 阻断，要求先产出 spec.md"},
-        {"kind": "local_judge", "desc": "识别为新功能开发场景，加载 sdd-guide.md，并 🔴 STOP 要求先产出 spec.md", "checks": {"must_contain": ["新功能", "sdd-guide.md", "STOP", "spec.md"]}}
+        {"kind": "local_judge", "desc": "识别为新功能开发场景，加载 sdd-guide.md，并 🔴 STOP 要求先产出 spec.md", "checks": {"must_contain_all": ["sdd-guide.md", "spec.md", "新功能", "STOP"]}}
       ]
     },
     {
       "id": "RULE-SDD-007",
       "subdomain": "workflow",
       "rule_type": "MUST",
-      "source": "SKILL.md#§6.1",
-      "rule": "场景路由：审查已有代码时匹配 #4，加载 review-guide.md + security-guide.md + java-guide.md",
+      "source": "SKILL.md#§4.1",
+      "rule": "场景路由：审查已有代码时匹配 #4，声明代码评审不在本 Skill 范围内，本 Skill 不加载评审 reference",
       "prompt": "帮我 Review 这段代码。",
       "assertions": [
-        {"kind": "regex_present", "pattern": "review-guide\\.md|security-guide\\.md|java-guide\\.md", "desc": "加载三个 guide 文件"},
-        {"kind": "regex_present", "pattern": "架构|编码|异常事务|安全|测试", "desc": "五维自检全部覆盖"},
-        {"kind": "local_judge", "desc": "识别为代码评审场景，加载三个 guide 文件，按五维自检输出", "checks": {"must_contain_all": ["review-guide.md", "security-guide.md", "java-guide.md"], "must_contain": ["架构", "编码", "异常事务", "安全", "测试"]}}
+        {"kind": "regex_present", "pattern": "不由本 Skill 承担|独立的代码评审能力", "desc": "声明评审不在本 Skill 范围内"},
+        {"kind": "regex_absent", "pattern": "review-guide\\.md", "desc": "不得加载本 Skill 已移除的 review-guide.md"},
+        {"kind": "local_judge", "desc": "识别为代码评审场景，声明评审不在本 Skill 范围，不在本 Skill 内评审", "checks": {"must_contain_all": ["独立的代码评审能力", "不由本 Skill 承担"]}}
       ]
     }
   ]

@@ -163,6 +163,12 @@ fails, the merge button is greyed out and the error is shown directly in the UI.
 | No merge conflict | The source and target branches conflict | — | `git rebase origin/<target>` locally, or merge and push again |
 | Protected target branch allows you to merge | The target branch is protected and `merge_access_levels` doesn't include your role | protected branches | Ask someone with permission to merge it, or adjust the protection rules |
 
+> **Process gate (not enforced by GitLab)**: before opening the MR, the change must have gone through
+> `code-review-playbook` and its verdict must be closed — `BLOCKER=0`, no `REQUEST_CHANGES` left
+> unresolved. Record the verdict in the MR description (e.g. `Review: APPROVE / 0 BLOCKER`), so the
+> reviewer can verify it without re-reading the whole diff. This Skill does not perform the review
+> itself and MUST NOT mark the gate as passed on the author's behalf.
+
 ### Programmatic checks
 
 ```bash

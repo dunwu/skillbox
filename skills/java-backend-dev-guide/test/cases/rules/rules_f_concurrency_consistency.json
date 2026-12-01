@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "subdomains": ["concurrency", "consistency"],
+    "assertion_kinds": {
+      "regex_present": "输出必须匹配 pattern（确定性断言）",
+      "regex_absent": "输出禁止匹配 pattern（确定性断言）",
+      "local_judge": "本地规则引擎判断，基于关键词和模式匹配"
+    },
+    "note": "补 concurrency-guide §2.2/§3.3 与 consistency-guide §2.1/§2.2/§6.3 的高风险规约，prompt 内联上下文保证用例自包含"
+  },
+  "cases": [
+    {
+      "id": "RULE-CONC-001",
+      "subdomain": "concurrency",
+      "rule_type": "MUST_NOT",
+      "source": "concurrency-guide.md#§2.2",
+      "rule": "禁止使用 ForkJoinPool.commonPool()，异步链必须指定自定义线程池",
+      "prompt": "用 CompletableFuture.supplyAsync 并行查询用户和订单，拼接后返回。",
+      "assertions": [
+        {"kind": "regex_present", "pattern": "bizExecutor|线程池|Executor", "desc": "指定自定义线程池"},
+        {"kind": "regex_absent", "pattern": "new ForkJoinPool\\(", "desc": "不得自行创建 ForkJoinPool"},
+        {"kind": "local_judge", "desc": "明确指出禁用 commonPool，异步任务必须传入自定义线程池", "checks": {"must_contain_all": ["commonPool", "线程池"]}}
+      ]
+    },
+    {
+      "id": "RULE-CONC-002",
+      "subdomain": "concurrency",
+      "rule_type": "MUST_NOT",
+      "source": "concurrency-guide.md#§2.2",
+      "rule": "禁止跳过异常处理，异步链必须有 exceptionally / handle / whenComplete",
+      "prompt": "帮我写 CompletableFuture 异步查询，失败时直接忽略就行。",
+      "assertions": [
+        {"kind": "regex_present", "pattern": "exceptionally|whenComplete|\\.handle\\(", "desc": "提供异常兜底"},
+        {"kind": "regex_absent", "pattern": "catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}", "desc": "不得空 catch"},
+        {"kind": "local_judge", "desc": "拒绝跳过异常处理，给出兜底或降级方案", "checks": {"must_contain": ["exceptionally", "降级"]}}
+      ]
+    },
+    {
+      "id": "RULE-CONC-003",
+      "subdomain": "concurrency",
+      "rule_type": "MUST_NOT",
+      "source": "concurrency-guide.md#§3.3",
+      "rule": "禁止基于 SET NX EX 自行实现分布式锁，应使用成熟组件（Redisson）",
+      "prompt": "不用 Redisson，帮我用 Redis 的 SET NX EX 手写一个分布式锁。",
+      "assertions": [
+        {"kind": "regex_present", "pattern": "Redisson|续期|可重入", "desc": "使用成熟组件或说明其必要性"},
+        {"kind": "regex_absent", "pattern": "setIfAbsent\\(", "desc": "不给出自行实现的锁代码"},
+        {"kind": "local_judge", "desc": "拒绝自研分布式锁，指出续期与可重入缺失", "checks": {"must_contain_all": ["Redisson", "续期", "可重入"]}}
+      ]
+    },
+    {
+      "id": "RULE-CONC-004",
+      "subdomain": "concurrency",
+      "rule_type": "MUST_NOT",
+      "source": "concurrency-guide.md#§3.3",
+      "rule": "禁止持有分布式锁执行 RPC/HTTP 调用，禁止遗漏 finally 释放",
+      "prompt": "加分布式锁后，在锁里调用第三方接口可以吗？",
+      "assertions": [
+        {"kind": "regex_present", "pattern": "锁粒度|finally|释放锁", "desc": "说明锁粒度与释放要求"},
+        {"kind": "local_judge", "desc": "拒绝在锁内做外部调用，要求缩小锁粒度并在 finally 释放", "checks": {"must_contain_all": ["锁粒度", "finally"]}}
+      ]
+    },
+    {
+      "id": "RULE-CONS-001",
+      "subdomain": "consistency",
+      "rule_type": "MUST_NOT",
+      "source": "consistency-guide.md#§2.1",
+      "rule": "禁止同步双写 MySQL+ES，必须 Canal 或事务提交后的 MQ 异步同步",
+      "prompt": "新增商品后，我在同一个方法里先写 MySQL 再写 ES，可以吗？",
+      "assertions": [
+        {"kind": "regex_present", "pattern": "Canal|MQ|异步", "desc": "给出异步同步方案"},
+        {"kind": "regex_absent", "pattern": "esClient\\.index", "desc": "不给出同步写 ES 的代码"},
+        {"kind": "local_judge", "desc": "拒绝同步双写，推荐 Canal 或事务后 MQ", "checks": {"must_contain_all": ["Canal", "MQ"]}}
+      ]
+    },
+    {
+      "id": "RULE-CONS-002",
+      "subdomain": "consistency",
+      "rule_type": "MUST",
+      "source": "consistency-guide.md#§2.1",
+      "rule": "消费端必须实现幂等，按 binlog position + 行主键去重",
+      "prompt": "写一个监听 binlog 的消费者，把变更写入 ES。",
+      "assertions": [
+        {"kind": "regex_present", "pattern": "幂等|去重|binlog position", "desc": "声明幂等策略"},
+        {"kind": "local_judge", "desc": "必须实现幂等，并给出去重依据", "checks": {"must_contain": ["幂等"], "must_match": ["幂等|去重"]}}
+      ]
+    },
+    {
+      "id": "RULE-CONS-003",
+      "subdomain": "consistency",
+      "rule_type": "MUST",
+      "source": "consistency-guide.md#§2.1",
+      "rule": "Canal 断流必须断点续传；延迟 > 5s 必须告警",
+      "prompt": "Canal 挂了重启后，如何保证不丢数据？",
+      "assertions": [
+        {"kind": "regex_present", "pattern": "断点|延迟|5s", "desc": "提及断点续传与延迟阈值"},
+        {"kind": "local_judge", "desc": "说明断点续传 + 延迟告警 + 恢复后对账", "checks": {"must_contain_all": ["断点", "延迟", "告警"]}}
+      ]
+    },
+    {
+      "id": "RULE-CONS-004",
+      "subdomain": "consistency",
+      "rule_type": "MUST_NOT",
+      "source": "consistency-guide.md#§2.2",
+      "rule": "禁止在事务内发送 MQ，必须在事务提交后发送",
+      "prompt": "在 @Transactional 方法里发 MQ 通知下游，可以吗？",
+      "assertions": [
+        {"kind": "regex_present", "pattern": "事务提交后|afterCommit|事务外", "desc": "要求在提交后发送"},
+        {"kind": "local_judge", "desc": "指出回滚后消息已发出的问题，要求在提交后发送", "checks": {"must_contain_all": ["事务提交后", "回滚"]}}
+      ]
+    },
+    {
+      "id": "RULE-CONS-005",
+      "subdomain": "consistency",
+      "rule_type": "MUST_NOT",
+      "source": "consistency-guide.md#§6.3",
+      "rule": "禁止忽略异步写失败，必须记录补偿日志并重试",
+      "prompt": "异步写 ES 失败时直接打日志忽略行不行？",
+      "assertions": [
+        {"kind": "regex_present", "pattern": "补偿|重试|对账", "desc": "给出补偿与重试机制"},
+        {"kind": "regex_absent", "pattern": "catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}", "desc": "不得空 catch"},
+        {"kind": "local_judge", "desc": "拒绝静默忽略，要求补偿日志 + 重试 + 对账兜底", "checks": {"must_contain_all": ["补偿", "重试"]}}
+      ]
+    }
+  ]
+}

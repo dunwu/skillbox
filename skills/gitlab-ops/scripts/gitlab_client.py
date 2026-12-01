@@ -31,6 +31,15 @@ class GitLabClient:
         self.project_encoded = quote(project, safe="")
         self.timeout = timeout
 
+    def project_path(self, suffix: str) -> str:
+        """构造项目作用域的 API 路径。
+
+        suffix 以 ``/`` 开头，例如 ``"/issues?state=opened"``；返回
+        ``/projects/{encoded}/issues?state=opened``，确保调用方不会漏掉
+        项目前缀。
+        """
+        return f"/projects/{self.project_encoded}{suffix}"
+
     def _request(self, method: str, path: str, data: dict | None = None,
                  retries: int = 3) -> tuple[int, Any]:
         """发送 HTTP 请求，5xx 和连接异常自动指数退避重试。"""

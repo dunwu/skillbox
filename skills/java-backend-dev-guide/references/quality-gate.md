@@ -53,7 +53,7 @@ Each development stage has clear exit criteria. When **blocking items** are not 
 | Type | Standard |
 |------|----------|
 | 🔴 Blocking | Compilation passes: when IDE available `lsp_diagnostics` has no Error-level diagnostics; when IDE unavailable `mvn compile -q` passes |
-| 🔴 Blocking | `→ review-guide.md §2` AI auto-check items all pass |
+| 🔴 Blocking | Project coding-standard self-check items all pass (self-check list defined by the project-level extension Skill); self-check does not replace MR review |
 | 🟡 Recommendation | `lsp_diagnostics` has no Warning-level diagnostics |
 
 ---
@@ -76,7 +76,7 @@ Each development stage has clear exit criteria. When **blocking items** are not 
 |------|----------|
 | 🔴 Blocking | `spec.md` acceptance criteria checked item by item, all pass |
 | 🔴 Blocking | No P0 / P1 defects unresolved |
-| 🔴 Blocking | Code Review all `MUST-FIX` items fixed |
+| 🔴 Blocking | Independent code review passed (verdict is not `REQUEST_CHANGES`), and all blocking findings are fixed and re-reviewed |
 | 🔴 Blocking | Public contract changes notified to downstream teams |
 | 🟡 Recommendation | Performance benchmark test results meet non-functional requirements |
 | 🔴 Blocking | Launch Checklist completed (gray-release strategy, rollback plan, monitoring alerts) |

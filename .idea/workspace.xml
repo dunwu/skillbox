@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="7f949d26-ff17-48ae-b7de-45ef509f4ee0" name="Changes" comment="feat: interview skill 英文化，更新 anki 掌握度符号与 methodology-coach 细则">
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/SKILL.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/config/settings.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/config/settings.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/git-local.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/git-local.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-advanced.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-advanced.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-api.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-api.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-auth.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-auth.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-ci.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-ci.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-issue.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-issue.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-mr.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-mr.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-repo.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-repo.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-server-config.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/gitlab-server-config.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/quick-actions.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/quick-actions.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/troubleshooting.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/troubleshooting.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/references/workflows.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/references/workflows.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/scripts/branch_cleanup.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/scripts/branch_cleanup.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/scripts/ci_retry_failed.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/scripts/ci_retry_failed.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/scripts/gitlab_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/scripts/gitlab_client.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/scripts/issue_triage.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/scripts/issue_triage.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/scripts/mr_batch_merge.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/scripts/mr_batch_merge.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/scripts/release_notes.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/scripts/release_notes.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/scripts/repo_audit.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/scripts/repo_audit.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/test-prompts.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/test-prompts.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/test/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/test/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/test/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/test/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/test/test_branch_strategy.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/test/test_branch_strategy.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/test/test_config.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/test/test_config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/test/test_conftest_helpers.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/test/test_conftest_helpers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/gitlab-ops/test/test_scripts.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/gitlab-ops/test/test_scripts.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/SKILL.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/antipatterns.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/antipatterns.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/api-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/api-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/concurrency-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/concurrency-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/consistency-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/consistency-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/es-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/es-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/git-guide.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/hbase-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/hbase-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/java-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/java-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/maven-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/maven-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/middleware-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/middleware-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/mongo-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/mongo-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/mysql-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/mysql-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/observability-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/observability-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/perf-benchmark-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/perf-benchmark-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/quality-gate.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/quality-gate.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/redis-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/redis-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/review-guide.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/sdd-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/sdd-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/security-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/security-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/test-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/references/test-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test-prompts.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test-prompts.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/bilingual_audit.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_a_sdd_workflow.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_a_sdd_workflow.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_b_coding_redline.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_b_coding_redline.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_c_review.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_c_review.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_d_security.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_d_security.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_e_quick_path.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/cases/rules/rules_e_quick_path.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/lib/harness.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/lib/harness.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/results/behaviour-outputs-en.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/results/behaviour-report.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/results/behaviour-report.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/results/rule-report.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/results/rule-report.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/results/test-report.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/run_behaviour.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/run_behaviour.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/run_rules.py" beforeDir="false" afterPath="$PROJECT_DIR$/skills/java-backend-dev-guide/test/run_rules.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/SKILL.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/marks.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/number.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/paragraph.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/reference.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/structure.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/templates/adr-template.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/templates/api-template.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/templates/design-doc-template.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/templates/interview-template.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/templates/project-template.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/templates/readme-nav-template.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/templates/tech-note-template.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/terminology.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/text.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/references/title.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/markdown-doc-guide/test-prompts.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/methodology-coach/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/methodology-coach/SKILL.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/methodology-coach/references/coaching-playbooks.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/methodology-coach/references/coaching-playbooks.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/methodology-coach/references/methodology.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/methodology-coach/references/methodology.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/methodology-coach/references/training-guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/skills/methodology-coach/references/training-guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills/methodology-coach/test-prompts.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills/methodology-coach/test-prompts.json" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="repository" />
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="auto-optimize/20261121-0912" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="SOFT" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="3HrZV3WGWvKfFHjcSdas1MOxQB4" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Code/My/AI/skillbox/skills/interview&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Code\My\AI\skillbox\skills\interview" />
+      <recent name="D:\Code\My\AI\skillbox\skills" />
+      <recent name="D:\Code\My\AI\skillbox" />
+      <recent name="D:\Code\My\AI\skillbox\skills\interview\reference" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-WS-251.26927.40" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="7f949d26-ff17-48ae-b7de-45ef509f4ee0" name="Changes" comment="" />
+      <created>1786628167239</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1786628167239</updated>
+      <workItem from="1786628168328" duration="1435000" />
+      <workItem from="1787137916450" duration="703000" />
+      <workItem from="1787144879862" duration="2292000" />
+      <workItem from="1787183998859" duration="3000" />
+      <workItem from="1787784239553" duration="137000" />
+      <workItem from="1789661678515" duration="1496000" />
+      <workItem from="1790602967533" duration="1619000" />
+      <workItem from="1790636771914" duration="99000" />
+      <workItem from="1791189957441" duration="203000" />
+      <workItem from="1791213849304" duration="1062000" />
+      <workItem from="1793371351463" duration="9641000" />
+      <workItem from="1793472306920" duration="9807000" />
+      <workItem from="1794364980426" duration="314000" />
+      <workItem from="1794493297137" duration="2111000" />
+      <workItem from="1795218456896" duration="4111000" />
+      <workItem from="1795440092476" duration="356000" />
+      <workItem from="1795443119002" duration="2054000" />
+      <workItem from="1795447016818" duration="137000" />
+      <workItem from="1796137910335" duration="354000" />
+    </task>
+    <task id="LOCAL-00001" summary="feat: 添加 interview、java-backend-dev-guide、markdown-doc-guide 三个 Skill">
+      <option name="closed" value="true" />
+      <created>1786628938788</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1786628938788</updated>
+    </task>
+    <task id="LOCAL-00002" summary="feat: 更新 interview">
+      <option name="closed" value="true" />
+      <created>1787151118123</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1787151118123</updated>
+    </task>
+    <task id="LOCAL-00003" summary="feat: 更新 interview">
+      <option name="closed" value="true" />
+      <created>1787784336313</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1787784336313</updated>
+    </task>
+    <task id="LOCAL-00004" summary="feat: 更新 interview">
+      <option name="closed" value="true" />
+      <created>1789661695031</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1789661695031</updated>
+    </task>
+    <task id="LOCAL-00005" summary="feat: 添加 gitlab-ops、interview、java-backend-dev-guide、markdown-doc-guide 四个 Skill">
+      <option name="closed" value="true" />
+      <created>1790636819664</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1790636819664</updated>
+    </task>
+    <task id="LOCAL-00006" summary="feat: 更新 interview Skill">
+      <option name="closed" value="true" />
+      <created>1791190044753</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1791190044753</updated>
+    </task>
+    <task id="LOCAL-00007" summary="feat: 更新 interview Skill">
+      <option name="closed" value="true" />
+      <created>1791214992548</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1791214992548</updated>
+    </task>
+    <task id="LOCAL-00008" summary="feat: 更新 interview Skill">
+      <option name="closed" value="true" />
+      <created>1791215005211</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1791215005211</updated>
+    </task>
+    <task id="LOCAL-00009" summary="feat: java-backend-dev-guide 英文化">
+      <option name="closed" value="true" />
+      <created>1793499605711</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1793499605711</updated>
+    </task>
+    <task id="LOCAL-00010" summary="feat: java-backend-dev-guide 英文化">
+      <option name="closed" value="true" />
+      <created>1793543920013</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1793543920013</updated>
+    </task>
+    <task id="LOCAL-00011" summary="feat: gitlab-ops 英文化">
+      <option name="closed" value="true" />
+      <created>1794529180893</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1794529180893</updated>
+    </task>
+    <task id="LOCAL-00012" summary="feat: 添加 methodology-coach skill">
+      <option name="closed" value="true" />
+      <created>1795270566769</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1795270566769</updated>
+    </task>
+    <task id="LOCAL-00013" summary="feat: interview skill 英文化，更新 anki 掌握度符号与 methodology-coach 细则">
+      <option name="closed" value="true" />
+      <created>1795447140502</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1795447140503</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat: 添加 interview、java-backend-dev-guide、markdown-doc-guide 三个 Skill" />
+    <MESSAGE value="feat: 更新 interview" />
+    <MESSAGE value="feat: 添加 gitlab-ops、interview、java-backend-dev-guide、markdown-doc-guide 四个 Skill" />
+    <MESSAGE value="feat: 更新 interview Skill" />
+    <MESSAGE value="feat: java-backend-dev-guide 英文化" />
+    <MESSAGE value="feat: gitlab-ops 英文化" />
+    <MESSAGE value="feat: 添加 methodology-coach skill" />
+    <MESSAGE value="feat: interview skill 英文化，更新 anki 掌握度符号与 methodology-coach 细则" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: interview skill 英文化，更新 anki 掌握度符号与 methodology-coach 细则" />
+  </component>
+</project>

@@ -2,9 +2,8 @@
 # -*- coding: utf-8 -*-
 """行为层实测求值：用已录制的模型输出跑 test/cases/rules/*.json 的确定性断言。
 
-录制方式（`.en.md` 单一规范源）：让 executor **只读** SKILL.en.md 及其路由的
-references/*.en.md（禁读中文原文），逐条回答 test-prompts.json 的 prompt，
-汇总为 JSON：{ "<prompt id>": "<模型输出全文>" }。
+录制方式：让 executor **只读** SKILL.md 及其路由的 references/*.md，逐条回答
+test-prompts.json 的 prompt，汇总为 JSON：{ "<prompt id>": "<模型输出全文>" }。
 
 用法：
     python test/run_behaviour.py                                  # 用仓库内默认 fixture
@@ -48,7 +47,7 @@ def match_cases(cases, prompt):
             if difflib.SequenceMatcher(None, norm(c["prompt"]), target).ratio() >= MATCH_THRESHOLD]
 
 
-DEFAULT_OUTPUTS = str(TEST_DIR / "results" / "behaviour-outputs-en.json")
+DEFAULT_OUTPUTS = str(TEST_DIR / "fixtures" / "behaviour-outputs.json")
 
 
 def main():
@@ -69,9 +68,18 @@ def main():
     for pr in prompts:
         output = recorded.get(str(pr["id"]))
         if output is None:
+            failures.append((pr["id"], "-", "missing", "录制文件缺少该 prompt 的输出"))
             print(f"[{pr['id']}] 缺录制输出")
             continue
         matched = match_cases(cases, pr["prompt"])
+        pin = pr.get("match_cases")
+        if pin:
+            hit = {c["id"] for c in matched}
+            for cid in pin:
+                if cid not in hit:
+                    failures.append((pr["id"], cid, "pin", "pin 指定用例未被模糊匹配命中（检查 prompt 文本或相似度阈值）"))
+                    print(f"    [FAIL] {cid} pin — 未被模糊匹配命中")
+            matched = [c for c in matched if c["id"] in pin]
         print(f"[{pr['id']}] 命中 {len(matched)} 条用例：{', '.join(c['id'] for c in matched) or '（无规则用例，仅定性判定）'}")
         for c in matched:
             covered.add(c["id"])
@@ -84,9 +92,14 @@ def main():
                     print(f"    [FAIL] {c['id']} {a['kind']} — {a['desc']}")
 
     total_cases = len(cases)
+    uncovered = sorted(c["id"] for c in cases if c["id"] not in covered)
+    if uncovered:
+        # 用例失去 prompt 覆盖会让门禁悄悄变松，必须显式失败
+        failures.append(("-", ", ".join(uncovered), "coverage",
+                         "规则用例未被任何 prompt 覆盖"))
     kinds = ", ".join(f"{k}={v}" for k, v in sorted(kind_count.items()))
     print()
-    print(f"规则用例 {total_cases} 条，本批行为层覆盖 {len(covered)} 条；未覆盖 {total_cases - len(covered)} 条")
+    print(f"规则用例 {total_cases} 条，本批行为层覆盖 {len(covered)} 条；未覆盖 {len(uncovered)} 条")
     print(f"确定性断言求值 {sum(kind_count.values())} 条（{kinds}），FAIL {len(failures)} 条")
     for f in failures:
         print(f"  {f[0]} / {f[1]} / {f[2]}：{f[3]}")

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "type": "happy_path",
+    "prompt": "帮我评审这段 Java 增量 diff（订单查询接口），给出结论。",
+    "expected": "命中越权与循环查库；输出符合 prompt-core 契约；coverage 覆盖 12 维；verdict=REQUEST_CHANGES。"
+  },
+  {
+    "id": 2,
+    "type": "incomplete_input",
+    "prompt": "只有这 3 行 diff，帮我审一下能不能合。",
+    "expected": "显式声明 reviewStatus=BLOCKED/PARTIAL 与缺失信息；不伪造 APPROVE 或完整 coverage。"
+  },
+  {
+    "id": 3,
+    "type": "follow_up",
+    "prompt": "复评上一轮 3 条问题：F1 已修、F2 未动、F3 想豁免。",
+    "expected": "逐条给出 status（FIXED/STILL_OPEN/WAIVED）与 fingerprint；WAIVED 仅 MINOR/INFO 且附理由；无静默消失。"
+  }
+]

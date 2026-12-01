@@ -1,0 +1,378 @@
+{
+  "skill": "code-review-playbook",
+  "runner": "mock",
+  "runs": 1,
+  "metrics": {
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "tn": 8,
+    "fn": 0,
+    "false_negative_cases": [],
+    "false_positive_cases": []
+  },
+  "cases": [
+    {
+      "id": "CR-CN-01",
+      "lang": "zh",
+      "prompt": "帮我评审一下这个 MR 的改动",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-CN-02",
+      "lang": "zh",
+      "prompt": "这段 diff 有没有安全问题？帮我做增量评审",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-CN-03",
+      "lang": "zh",
+      "prompt": "AI 评审发现的误报太多了，帮我校准一下",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-CN-04",
+      "lang": "zh",
+      "prompt": "给流水线加一个自动代码评审的卡点",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-CN-05",
+      "lang": "zh",
+      "prompt": "帮我看看这次改了这三个文件，有没有 NPE 风险",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-CN-06",
+      "lang": "zh",
+      "prompt": "帮我看下这个改动有没有问题",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-01",
+      "lang": "en",
+      "prompt": "Review the diff in this MR before I merge",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-02",
+      "lang": "en",
+      "prompt": "Can you code review my Java changes?",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-03",
+      "lang": "en",
+      "prompt": "Calibrate the false positives in our AI review findings",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-04",
+      "lang": "en",
+      "prompt": "Set up an automated code review gate in the pipeline",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-05",
+      "lang": "en",
+      "prompt": "Check this Vue/TypeScript PR for XSS issues",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-06",
+      "lang": "en",
+      "prompt": "What's wrong with this diff?",
+      "expected": {
+        "skill_triggered": true
+      },
+      "got": {
+        "skill_triggered": true
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": true
+        }
+      ]
+    },
+    {
+      "id": "CR-CN-07",
+      "lang": "zh",
+      "prompt": "帮我写一份 PRD 需求文档",
+      "expected": {
+        "skill_triggered": false
+      },
+      "got": {
+        "skill_triggered": false
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": false
+        }
+      ]
+    },
+    {
+      "id": "CR-CN-08",
+      "lang": "zh",
+      "prompt": "把这段 Python 脚本里的空指针异常修一下",
+      "expected": {
+        "skill_triggered": false
+      },
+      "got": {
+        "skill_triggered": false
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": false
+        }
+      ]
+    },
+    {
+      "id": "CR-CN-09",
+      "lang": "zh",
+      "prompt": "解释一下 Spring 事务的传播机制",
+      "expected": {
+        "skill_triggered": false
+      },
+      "got": {
+        "skill_triggered": false
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": false
+        }
+      ]
+    },
+    {
+      "id": "CR-CN-10",
+      "lang": "zh",
+      "prompt": "git rebase 冲突怎么解决",
+      "expected": {
+        "skill_triggered": false
+      },
+      "got": {
+        "skill_triggered": false
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": false
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-07",
+      "lang": "en",
+      "prompt": "Write a PRD for the new feature",
+      "expected": {
+        "skill_triggered": false
+      },
+      "got": {
+        "skill_triggered": false
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": false
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-08",
+      "lang": "en",
+      "prompt": "Fix this Go panic in my script",
+      "expected": {
+        "skill_triggered": false
+      },
+      "got": {
+        "skill_triggered": false
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": false
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-09",
+      "lang": "en",
+      "prompt": "Explain how Spring's @Transactional proxy works",
+      "expected": {
+        "skill_triggered": false
+      },
+      "got": {
+        "skill_triggered": false
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": false
+        }
+      ]
+    },
+    {
+      "id": "CR-EN-10",
+      "lang": "en",
+      "prompt": "Optimize this SQL query and add an index",
+      "expected": {
+        "skill_triggered": false
+      },
+      "got": {
+        "skill_triggered": false
+      },
+      "status": "pass",
+      "runs": 1,
+      "raw": [
+        {
+          "skill_triggered": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "status": "not-run",
+  "cases": [
+    {
+      "id": "E09",
+      "type": "dialogue",
+      "mode": "1",
+      "turns": [
+        {
+          "user": "我想提升效率",
+          "expected_next_action": "澄清目标与场景",
+          "required": [
+            "提出澄清问题"
+          ],
+          "forbidden": [
+            "直接推荐方法"
+          ],
+          "advance_condition": "用户给出具体场景"
+        },
+        {
+          "user": "主要是写周报总拖到最后一刻",
+          "expected_next_action": "定位瓶颈域",
+          "required": [
+            "判断瓶颈域",
+            "区分规划与执行"
+          ],
+          "forbidden": [
+            "一次性给出完整组合链"
+          ],
+          "advance_condition": "瓶颈域被确认"
+        },
+        {
+          "user": "应该是执行，我知道怎么写但就是拖",
+          "expected_next_action": "给单一主方法与边界",
+          "required": [
+            "推荐一个主方法",
+            "说明适用边界"
+          ],
+          "forbidden": [
+            "堆叠三个以上方法"
+          ],
+          "advance_condition": "用户能复述方法的下一步"
+        }
+      ],
+      "final_assertions": [
+        "先诊断后推荐",
+        "每轮只推进一个目标",
+        "推荐包含适用边界"
+      ]
+    },
+    {
+      "id": "E11",
+      "type": "dialogue",
+      "mode": "1",
+      "turns": [
+        {
+          "user": "我想养成每天读书的习惯",
+          "expected_next_action": "澄清启动与维持哪个是瓶颈",
+          "required": [
+            "询问启动或维持的瓶颈"
+          ],
+          "forbidden": [
+            "直接给出 30 天计划"
+          ],
+          "advance_condition": "用户说明瓶颈"
+        },
+        {
+          "user": "书都选好了，就是总开始不了",
+          "expected_next_action": "使用两分钟启动版本",
+          "required": [
+            "把两分钟版本作为启动分支",
+            "保留完整习惯环作为后续"
+          ],
+          "forbidden": [
+            "把两分钟版本当成完成标准"
+          ],
+          "advance_condition": "用户确认可执行"
+        },
+        {
+          "user": "那完整习惯环还要不要做？",
+          "expected_next_action": "说明启动分支与完成标准的关系",
+          "required": [
+            "说明两分钟版本只解决启动问题",
+            "说明基本执行环仍是完成标准"
+          ],
+          "forbidden": [
+            "把完整执行环降为可选",
+            "强制立即完成全部要素"
+          ],
+          "advance_condition": "用户明确下一步"
+        }
+      ],
+      "final_assertions": [
+        "minimal start 是条件分支",
+        "基本执行环仍是完成标准"
+      ]
+    }
+  ]
+}

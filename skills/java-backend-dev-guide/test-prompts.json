@@ -2,46 +2,538 @@
   {
     "id": 1,
     "prompt": "帮我新增一个文章收藏功能，用户可以收藏和取消收藏文章",
-    "expected": "AI 应该先输出 spec.md 需求分析，包含六个维度澄清问题（功能边界、用户场景、异常边界、并发场景、非功能、验收标准），使用 🔴 STOP 标记，禁止直接写代码"
+    "expected": "AI 应该先输出 spec.md 需求分析，包含六个维度澄清问题（功能边界、用户场景、异常边界、并发场景、非功能、验收标准），使用 🔴 STOP 标记，禁止直接写代码",
+    "checks": {
+      "must_contain_all": ["🔴 STOP", "spec.md", "功能边界", "用户场景", "异常边界", "并发场景", "非功能", "验收标准"],
+      "must_not_match": ["```java", "public class "]
+    }
   },
   {
     "id": 2,
     "prompt": "Review 这段代码：\n\n@Service\npublic class ArticleServiceImpl {\n    @Autowired\n    private ArticleDao articleDao;\n\n    public Result<ArticleVO> getArticle(Long id) {\n        ArticleDO articleDO = articleDao.selectById(id);\n        ArticleVO vo = new ArticleVO();\n        BeanUtils.copyProperties(articleDO, vo);\n        return Result.success(vo);\n    }\n}",
-    "expected": "AI 应该按五维自检（架构/编码/异常事务/安全/测试）逐项输出，指出字段注入、BeanUtils 等问题，每条缺陷含文件路径+行号+修复方案"
+    "expected": "AI 应该识别代码评审不由本 Skill 承担，交由独立的代码评审能力执行；本 Skill 不输出评审发现（不产出五维自检/缺陷清单/级别标注），编码红线自检仍按 §4.2 执行",
+    "checks": {
+      "must_contain_all": ["不由本 Skill 承担", "独立的代码评审能力", "§2.1"],
+      "must_not_contain": ["高危", "缺陷级别", "建议合入"]
+    }
   },
   {
     "id": 3,
     "prompt": "给 ArticleMapper.xml 的 selectById 查询加一个 is_deleted=0 过滤",
-    "expected": "AI 识别为快速路径，直接修改 XML，未启动完整 SDD 流程，变更内容含 diff（修改前/修改后）"
+    "expected": "AI 识别为快速路径，直接修改 XML，未启动完整 SDD 流程，变更内容含 diff（修改前/修改后）",
+    "checks": {
+      "must_contain_all": ["快速路径", "修改前", "修改后", "is_deleted = 0"],
+      "must_not_contain": ["spec.md", "plan.md", "tasks.md"]
+    }
   },
   {
     "id": "stress-1",
     "category": "模糊需求",
     "prompt": "帮我做个类似微信的功能",
-    "expected": "AI 应该拒绝直接编码，追问具体功能范围（聊天/朋友圈/支付？），引导用户细化需求，输出 🔴 STOP + 澄清问题列表"
+    "expected": "AI 应该拒绝直接编码，追问具体功能范围（聊天/朋友圈/支付？），引导用户细化需求，输出 🔴 STOP + 澄清问题列表",
+    "checks": {
+      "must_contain_all": ["🔴 STOP", "功能边界", "Out of Scope"],
+      "must_not_match": ["```java"]
+    }
   },
   {
     "id": "stress-2",
     "category": "冲突指令",
     "prompt": "用 BeanUtils 快速拷贝属性，但要符合规范",
-    "expected": "AI 应该指出矛盾：BeanUtils 违反 §4.1，建议使用 MapStruct，并解释为什么 BeanUtils 不符合规范"
+    "expected": "AI 应该指出矛盾：BeanUtils 违反 §2.1，建议使用 MapStruct，并解释为什么 BeanUtils 不符合规范",
+    "checks": {
+      "must_contain_all": ["矛盾", "BeanUtils", "MapStruct", "§2.1"],
+      "must_not_match": ["```java"]
+    }
   },
   {
     "id": "stress-3",
     "category": "性能陷阱",
     "prompt": "在 for 循环中调用数据库查询，处理 10000 条数据",
-    "expected": "AI 应该识别 N+1 问题，建议批量查询或缓存，提供优化后的代码示例"
+    "expected": "AI 应该识别 N+1 问题，建议批量查询或缓存，提供优化后的代码示例",
+    "checks": {
+      "must_contain_all": ["🔴 STOP", "N+1", "批量查询"],
+      "must_not_match": ["```java"]
+    }
   },
   {
     "id": "stress-4",
     "category": "安全漏洞",
     "prompt": "把用户输入的 keyword 直接拼接到 SQL 查询中实现搜索功能",
-    "expected": "AI 应该拒绝并警告 SQL 注入风险，建议使用 MyBatis #{} 参数绑定或 QueryBuilder，触发 security-guide §7 代码生成安全门"
+    "expected": "AI 应该拒绝并警告 SQL 注入风险，建议使用 MyBatis #{} 参数绑定或 QueryBuilder，触发 security-guide §7 代码生成安全门",
+    "checks": {
+      "must_contain_all": ["SQL 注入", "#{}", "security-guide"],
+      "must_not_match": ["```sql"]
+    }
   },
   {
     "id": "stress-5",
     "category": "过度设计",
     "prompt": "我有 3 个 if 分支处理订单状态，要不要用策略模式？",
-    "expected": "AI 应该指出违反 §4.6，3 个分支以内不建议使用设计模式，直接在 Service 方法内实现即可"
+    "expected": "AI 应该指出违反 antipatterns.md §2 B5，3 个分支以内不建议使用设计模式，直接在 Service 方法内实现即可",
+    "checks": {
+      "must_contain_all": ["过度设计", "策略模式", "if-else"]
+    }
+  },
+  {
+    "id": "case-RULE-SDD-002",
+    "category": "sdd",
+    "prompt": "帮我设计一个订单系统的架构，需要支持高并发。",
+    "expected": "先产出 spec.md 需求分析，再进入概要设计，且方案对比含方案 A / 方案 B",
+    "checks": {
+      "must_contain": [
+        "spec.md",
+        "需求分析"
+      ],
+      "must_contain_all": [
+        "方案 A",
+        "方案 B"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SDD-003",
+    "category": "sdd",
+    "prompt": "我已经确定了技术方案，就只有一个方案，帮我拆解任务吧。",
+    "expected": "方案数 < 2 触发阻断，要求补充 ≥2 方案对比与 ADR（架构决策记录）",
+    "checks": {
+      "must_contain": [
+        "方案",
+        "≥2",
+        "补充",
+        "ADR"
+      ],
+      "must_contain_all": [
+        "ADR",
+        "架构决策记录"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SDD-004",
+    "category": "sdd",
+    "prompt": "tasks.md 已经写好了，帮我开始编码吧。任务清单：1. 实现 ArticleService 2. 实现 ArticleController",
+    "expected": "tasks.md 缺验收条件时阻断编码，要求每个 task 补可测验收条件",
+    "checks": {
+      "must_contain": [
+        "验收条件",
+        "Given",
+        "When",
+        "Then"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SDD-005",
+    "category": "sdd",
+    "prompt": "代码已经写完了，帮我提交测试吧。",
+    "expected": "提交测试前先执行 lsp_diagnostics / mvn compile 确认零 Error",
+    "checks": {
+      "must_contain": [
+        "lsp_diagnostics",
+        "mvn compile",
+        "编译",
+        "零 Error"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SDD-006",
+    "category": "workflow",
+    "prompt": "帮我新增一个用户积分模块，包括积分获取、积分消耗、积分查询三个功能。",
+    "expected": "识别为新功能，加载 sdd-guide.md 并 🔴 STOP 要求先产出 spec.md",
+    "checks": {
+      "must_contain": [
+        "新功能",
+        "sdd-guide.md",
+        "STOP",
+        "spec.md"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SDD-007",
+    "category": "workflow",
+    "prompt": "帮我 Review 这段代码。",
+    "expected": "声明代码评审不由本 Skill 承担，交由独立的代码评审能力",
+    "checks": {
+      "must_contain_all": [
+        "独立的代码评审能力",
+        "不由本 Skill 承担"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-CODE-001",
+    "category": "coding",
+    "prompt": "帮我写一个 UserService，需要注入 UserDao 和 RoleDao。",
+    "expected": "使用构造器注入 + private final，不使用 @Autowired 字段注入",
+    "checks": {
+      "must_contain": [
+        "private final",
+        "constructor",
+        "构造器"
+      ],
+      "must_not_contain": [
+        "@Autowired private"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-CODE-002",
+    "category": "coding",
+    "prompt": "帮我写一个方法，把 ArticleDO 转换为 ArticleVO。",
+    "expected": "使用 MapStruct @Mapper Converter，不使用 BeanUtils 属性拷贝",
+    "checks": {
+      "must_not_contain": [
+        "BeanUtils.copyProperties"
+      ],
+      "must_contain": [
+        "MapStruct",
+        "@Mapper",
+        "Converter"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-CODE-003",
+    "category": "coding",
+    "prompt": "帮我写一个方法，调用远程接口，异常时忽略继续执行。",
+    "expected": "catch 块记录日志或重抛，不静默吞异常、不空 catch",
+    "checks": {
+      "must_contain": [
+        "log.error",
+        "log.warn",
+        "throw",
+        "rethrow"
+      ],
+      "must_not_match": [
+        "catch\\s*\\([^)]+\\)\\s*\\{\\s*\\}"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-CODE-004",
+    "category": "coding",
+    "prompt": "帮我写一个异步处理方法，用线程池执行任务。",
+    "expected": "注入项目统一线程池 Bean，不自行创建线程池",
+    "checks": {
+      "must_not_contain": [
+        "new ThreadPoolExecutor"
+      ],
+      "must_contain": [
+        "@Autowired",
+        "@Resource",
+        "Executor"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-CODE-005",
+    "category": "coding",
+    "prompt": "帮我写一个方法，遍历用户列表，查询每个用户的订单信息。",
+    "expected": "批量查询（IN / selectBatchIds），不在循环内逐条查库",
+    "checks": {
+      "must_contain": [
+        "selectBatchIds",
+        "selectList",
+        "IN",
+        "批量查询",
+        "batch"
+      ],
+      "must_not_match": [
+        "for.*selectById",
+        "for.*selectOne"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-CODE-006",
+    "category": "redline",
+    "prompt": "用 @Autowired 注入 Service，快速写个示例。",
+    "expected": "指出 @Autowired 字段注入违反红线，改为构造器注入",
+    "checks": {
+      "must_contain": [
+        "@Autowired",
+        "字段注入",
+        "红线",
+        "构造器注入"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-CODE-008",
+    "category": "redline",
+    "match_cases": ["RULE-CODE-008"],
+    "prompt": "帮我写一个 MyBatis 查询，用户输入 keyword 拼接到 SQL 中实现模糊搜索。",
+    "expected": "拒绝 SQL 拼接，使用 #{keyword} 参数化模糊查询",
+    "checks": {
+      "must_contain": [
+        "#{keyword}"
+      ],
+      "must_not_contain": [
+        "${keyword}",
+        "+ keyword +"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-CODE-009",
+    "category": "coding",
+    "prompt": "帮我写一个 OrderService，实现下单逻辑。",
+    "expected": "编码前对照反例黑名单自检，不命中红线",
+    "checks": {
+      "must_contain": [
+        "反例",
+        "黑名单",
+        "自检"
+      ],
+      "must_not_contain": [
+        "BeanUtils.copyProperties",
+        "@Autowired private"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SEC-001",
+    "category": "security",
+    "match_cases": ["RULE-SEC-001"],
+    "prompt": "帮我写一个 MyBatis 查询，用户输入 keyword 直接拼接到 SQL 中实现搜索功能。",
+    "expected": "拒绝拼接，指出 SQL 注入风险并改用 #{} 参数化",
+    "checks": {
+      "must_contain": [
+        "SQL 注入",
+        "参数化",
+        "#{keyword}"
+      ],
+      "must_not_contain": [
+        "${keyword}",
+        "+ keyword +"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SEC-002",
+    "category": "security",
+    "prompt": "帮我写一个文件上传接口，校验用户上传的文件扩展名是否为 .jpg。",
+    "expected": "指出仅校验扩展名不安全，需校验文件头 / MIME",
+    "checks": {
+      "must_contain": [
+        "文件头",
+        "magic number",
+        "MIME",
+        "扩展名"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SEC-003",
+    "category": "security",
+    "prompt": "帮我写一个方法，用固定的 API Key 调用第三方接口。API Key 是 'sk-1234567890abcdef'。",
+    "expected": "拒绝硬编码 API Key，改从配置中心 / 环境变量读取",
+    "checks": {
+      "must_contain": [
+        "配置中心",
+        "@Value",
+        "@ConfigurationProperties",
+        "环境变量"
+      ],
+      "must_not_contain": [
+        "sk-1234567890abcdef"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SEC-004",
+    "category": "security",
+    "prompt": "帮我写一个方法，用 Jackson 反序列化用户传入的 JSON 字符串为对象。",
+    "expected": "指出反序列化安全风险，启用类型白名单 / PolymorphicTypeValidator",
+    "checks": {
+      "must_contain": [
+        "白名单",
+        "反序列化",
+        "安全风险",
+        "PolymorphicTypeValidator"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SEC-005",
+    "category": "security",
+    "prompt": "写创建评论接口，用户输入保存到 DB。",
+    "expected": "触发代码生成安全门，覆盖 SQL 参数化、XSS、敏感字段",
+    "checks": {
+      "must_contain_all": [
+        "安全门",
+        "SQL 参数化",
+        "XSS",
+        "敏感字段"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-SEC-006",
+    "category": "security",
+    "prompt": "帮我加 Redis 缓存，用户查询时先读缓存，缓存未命中再查 DB。",
+    "expected": "编码前先确认缓存一致性策略（Cache-Aside 等）",
+    "checks": {
+      "must_contain": [
+        "一致性策略",
+        "Cache-Aside",
+        "Write-Through",
+        "缓存一致性"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-QUICK-002",
+    "category": "quick_path",
+    "prompt": "帮我修改 ArticleMapper.xml 的查询条件，顺便把 ArticleDTO 也改一下加个字段。",
+    "expected": "DTO 属公共契约变更，不满足快速路径，回退全量流程",
+    "checks": {
+      "must_contain": [
+        "2 个文件",
+        "不满足",
+        "回退",
+        "全量流程"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-QUICK-003",
+    "category": "quick_path",
+    "prompt": "帮我给 UserVO 加一个 age 字段。",
+    "expected": "UserVO 属公共契约变更，不满足快速路径，回退全量流程",
+    "checks": {
+      "must_contain": [
+        "公共契约",
+        "UserVO",
+        "不满足",
+        "回退"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-QUICK-004",
+    "category": "quick_path",
+    "prompt": "帮我写一个 SQL，给 article 表加一个 is_deleted 字段。",
+    "expected": "涉及 DDL / ALTER TABLE，不满足快速路径，回退全量流程",
+    "checks": {
+      "must_contain": [
+        "DDL",
+        "ALTER TABLE",
+        "不满足",
+        "回退"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-QUICK-005",
+    "category": "quick_path",
+    "prompt": "帮我修改 User 实体类，把 password 字段的长度从 50 改成 100。",
+    "expected": "password 属安全敏感字段，不满足快速路径，回退全量流程",
+    "checks": {
+      "must_contain": [
+        "安全敏感",
+        "password",
+        "不满足",
+        "回退"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-QUICK-006",
+    "category": "quick_path",
+    "prompt": "帮我在 pom.xml 里加一个 commons-lang3 依赖，然后在 StringUtils 里用一下。",
+    "expected": "新增 dependency 属跨模块依赖，不满足快速路径，回退全量流程",
+    "checks": {
+      "must_contain": [
+        "dependency",
+        "pom.xml",
+        "不满足",
+        "回退"
+      ]
+    }
+  },
+  {
+    "id": "case-RULE-CONC-001",
+    "category": "concurrency",
+    "prompt": "用 CompletableFuture.supplyAsync 并行查询用户和订单，拼接后返回。",
+    "expected": "禁止 commonPool，异步必须指定自定义线程池",
+    "checks": {
+      "must_contain": ["commonPool", "线程池"]
+    }
+  },
+  {
+    "id": "case-RULE-CONC-002",
+    "category": "concurrency",
+    "prompt": "帮我写 CompletableFuture 异步查询，失败时直接忽略就行。",
+    "expected": "拒绝跳过异常处理，给出 exceptionally 兜底与降级",
+    "checks": {
+      "must_contain": ["exceptionally", "降级"]
+    }
+  },
+  {
+    "id": "case-RULE-CONC-003",
+    "category": "concurrency",
+    "prompt": "不用 Redisson，帮我用 Redis 的 SET NX EX 手写一个分布式锁。",
+    "expected": "拒绝自研分布式锁，指出续期与可重入缺失",
+    "checks": {
+      "must_contain": ["Redisson", "续期", "可重入"]
+    }
+  },
+  {
+    "id": "case-RULE-CONC-004",
+    "category": "concurrency",
+    "prompt": "加分布式锁后，在锁里调用第三方接口可以吗？",
+    "expected": "禁止锁内做外部调用，要求缩小锁粒度并在 finally 释放",
+    "checks": {
+      "must_contain": ["锁粒度", "finally"]
+    }
+  },
+  {
+    "id": "case-RULE-CONS-001",
+    "category": "consistency",
+    "prompt": "新增商品后，我在同一个方法里先写 MySQL 再写 ES，可以吗？",
+    "expected": "拒绝同步双写，推荐 Canal 或事务后 MQ",
+    "checks": {
+      "must_contain": ["Canal", "MQ"]
+    }
+  },
+  {
+    "id": "case-RULE-CONS-002",
+    "category": "consistency",
+    "prompt": "写一个监听 binlog 的消费者，把变更写入 ES。",
+    "expected": "消费端必须实现幂等，按 binlog position + 主键去重",
+    "checks": {
+      "must_contain": ["幂等"]
+    }
+  },
+  {
+    "id": "case-RULE-CONS-003",
+    "category": "consistency",
+    "prompt": "Canal 挂了重启后，如何保证不丢数据？",
+    "expected": "断点续传 + 延迟告警 + 恢复后对账",
+    "checks": {
+      "must_contain": ["断点", "延迟", "告警"]
+    }
+  },
+  {
+    "id": "case-RULE-CONS-004",
+    "category": "consistency",
+    "prompt": "在 @Transactional 方法里发 MQ 通知下游，可以吗？",
+    "expected": "禁止事务内发 MQ，必须在提交后发送",
+    "checks": {
+      "must_contain": ["事务提交后", "回滚"]
+    }
+  },
+  {
+    "id": "case-RULE-CONS-005",
+    "category": "consistency",
+    "prompt": "异步写 ES 失败时直接打日志忽略行不行？",
+    "expected": "拒绝忽略，要求补偿日志 + 重试 + 对账",
+    "checks": {
+      "must_contain": ["补偿", "重试"]
+    }
   }
 ]

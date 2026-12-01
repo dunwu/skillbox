@@ -91,3 +91,17 @@
 [ ] 测试无硬编码环境信息（→ D3）
 [ ] 新需求未直接写代码（→ E1）
 ```
+
+---
+
+## 7. Category Quick Reference 🔴
+
+> Self-check against the following 5 categories before coding. Hitting any one → stop immediately and correct. Detailed items → §1-§5.
+
+| Category | 🔴 Absolutely prohibited | Correct approach | ⚠️ Gray area (requires judgment) |
+|----------|------------------------|-----------------|-------------------------------|
+| Coding | `BeanUtils` / field injection / empty catch / `new ThreadPoolExecutor` / DB in for loop | MapStruct / constructor injection / throw or log+rethrow / project thread pool / batch query | Prototype validation scripts may use BeanUtils (must not enter production code); utility class static methods exempt from constructor injection |
+| Architecture | Package by technical responsibility / Controller directly calls DAO / DO exposed in API / sub-module hardcoded versions | DDD domain splitting / strict layering / DO→DTO→VO / BOM manages versions | Pure CRUD queries can skip VO layer and return DTO directly; internal scheduled task modules can simplify layering |
+| Security | SQL concatenation / extension-only validation / hardcoded credentials / deserialization without whitelist / Prompt injection | Parameterization / file header validation / config center / type whitelist / input isolation | Test code may use `@Value` injection for test values (MUST read from environment variables, prohibit hardcoding) |
+| Testing | Implement first then add tests / Mock internal logic / hardcoded credentials / `@Ignore` to skip failures | TDD / only Mock external boundaries / environment variable injection / fix root cause | Legacy code refactoring can add integration tests first then split into unit tests (must annotate migration plan) |
+| Workflow | Code directly upon receiving requirements / single solution / task > 4h / no acceptance criteria / starting work on a vague requirement | 🔴 STOP spec first / ≥ 2 solutions / split to ≤ half day / Given-When-Then / follow up for clarification | Hotfix (P0/P1) can skip spec but MUST supplement change description; 1-line config changes can skip solution comparison |

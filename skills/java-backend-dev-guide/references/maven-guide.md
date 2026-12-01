@@ -191,3 +191,4 @@ mvn clean install -DskipTests -Dcheckstyle.validate.disabled=true
 # 单独跳过 PMD（仅调试期临时使用）
 mvn clean install -DskipTests -Dpmd.enforce.validate=false
 ```
+

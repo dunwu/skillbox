@@ -160,7 +160,7 @@ When doing technology selection, AI must analyze from the following dimensions, 
 - **MUST** wait for architecture review to pass before entering next stage
 - **MUST** read `ARCHITECTURE.md` and `API-CONTRACTS.md` before outputting `plan.md`
 - **SHOULD** read `CONFIGURATION.md` when configurable logic is involved
-- **MUST** load corresponding Skill refs as needed during detailed design (such as `java-guide.md`, `api-guide.md` etc.)
+- **MUST** load corresponding Skill refs as needed during detailed design (such as `references/java-guide.md`, `references/api-guide.md` etc.)
 
 ---
 
@@ -323,9 +323,9 @@ As a 内容作者，I want 发布文章后文章立即对外可见，So that 读
 | Requirements analysis | `GLOSSARY.md` + `ARCHITECTURE.md` | `brainstorming` | Writing `spec.md` without reading documents |
 | HLD | `ARCHITECTURE.md` + `API-CONTRACTS.md` | Design pattern related refs | Listing only one solution |
 | LLD | `docs/{module}.md` + `API-CONTRACTS.md` | Tech stack related refs | Tasks without acceptance criteria |
-| Knowledge generation | `plan.md` + `tasks.md` (this requirement's output) | Project-level extension Skill | Silently skipping this stage without recording reason |
 | Coding | `docs/{module}.md` + `API-CONTRACTS.md` | `java-guide` / `middleware-guide` etc. | Referencing unverified symbols |
-| Testing | `spec.md` + `API-CONTRACTS.md` | `test-guide.md` | Tests not covering acceptance criteria |
+| Testing | `spec.md` + `API-CONTRACTS.md` | `references/test-guide.md` | Tests not covering acceptance criteria |
+| Knowledge generation | This round's diff + `plan.md` / `tasks.md` | Project-level extension Skill | Silently skipping this stage without recording reason |
 
 > "Must-read documents" in the table refers to **in-repository documents**. Team knowledge base (independent document repository) retrieval and referencing has deterministic entry points provided by the project-level extension Skill; the base does not mandate its retrieval method — knowledge base location, Schema, and timeliness criteria are all the project's own business.
 
@@ -337,7 +337,7 @@ As a 内容作者，I want 发布文章后文章立即对外可见，So that 读
 
 **What the base specifies**:
 
-- SDD workflow has a "knowledge generation" stage after `plan.md` confirmation, **MUST** explicitly handle: when scenarios hit, invoke project-level extension Skill's output command; when not hit, record "no knowledge output this time + reason" in `tasks.md`. **MUST NOT** silently skip.
+- SDD workflow has a "knowledge generation" stage after unit testing passes and before acceptance, **MUST** explicitly handle: when scenarios hit, invoke project-level extension Skill's output command; when not hit, record "no knowledge output this time + reason" in `tasks.md`. **MUST NOT** silently skip.
 - The artifact gate for this stage belongs to "testing → acceptance" blocking conditions (SKILL.md §1.3 "Stage Blocking Rules"), validation conclusions only recognize script exit codes, not executor self-reports.
 
 **What is defined by project-level extension Skill**: Identification rules, entry Schema and templates, authoritative-source resolution, directory and numbering rules, validation commands, MR format. See the corresponding project-level extension Skill for its concrete knowledge-generation contract.
