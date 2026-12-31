@@ -33,4 +33,10 @@
 schema_version: 1
 branch_strategy:
   default: null
-  projects: []
+  projects:
+  - project: turnon/zero
+    strategy: none
+    reason: 用户确认直接提交到 master，迁移仓库不使用分支模型
+  - project: turnon/zero-ui-admin-vue3
+    strategy: none
+    reason: 用户确认直接提交到 master，前端仓库不使用分支模型

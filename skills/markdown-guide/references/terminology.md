@@ -1,5 +1,8 @@
 # 术语表
 
+> 确定性校验：`python scripts/md_lint.py terms <路径>`；确认后加 `--fix` 输出改写全文，`--write` 原地写回。
+> 确定性格式化：`python scripts/md_format.py format --rules terms <路径>`（与 `md_lint` 同一术语表，保留路径、文件名与 MIME 中的小写形式）。
+
 > 以下术语在普通文本中应统一为右侧规范形式。代码块、命令参数、链接路径、行内代码中的术语保持原样。
 
 ## Java 生态

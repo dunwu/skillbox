@@ -2,6 +2,8 @@
 
 ## 结构
 
+> 确定性校验：`python scripts/md_lint.py structure <路径>`。
+
 软件手册是一部完整的书，建议采用下面的结构。
 
 - **简介**（Introduction）：[必备] [文件] 提供对产品和文档本身的总体的、扼要的说明
@@ -26,6 +28,8 @@
 - [Atom 手册](http://flight-manual.atom.io/)
 
 ## 文件名
+
+> 确定性校验：`python scripts/md_lint.py filename <路径>`。
 
 文档的文件名不得含有空格。
 

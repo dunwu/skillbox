@@ -2,7 +2,7 @@
 name: markdown-guide
 description: "Markdown 格式化指南 Skill。触发词：格式化 markdown、美化文档、按规范整理、编辑 .md、写 README、生成技术文档、format markdown、beautify doc、polish doc。核心能力：中英文空格、全角标点、段落边界保护、代码块语言标注、术语统一；支持按模板从零创建 README、API 文档、设计文档、ADR。不适用：纯英文文档、非 Markdown 格式。严禁：修改链接路径、合并段落、改动代码块内容（语言标注与 Mermaid/PlantUML 节点标签除外）、增删章节标题、改注释、改列表结构、改 HTML 属性。"
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
   tags: "md, markdown, format, doc"
 ---
 
@@ -47,6 +47,40 @@ metadata:
 | **仅作参考（不执行）** | 长句拆分、被动改主动、否定改肯定、标题层级重构、文件名重命名、数值千分号 / 货币写法 | 不改动原文，仅在用户明确要求时提出 |
 
 > 规则细节与查阅时机见文末「详细规约参考」表；标注「仅参考」的章节、以及任何章节里的「建议」「尽量」表述，都不进入执行范围。
+
+## 确定性脚本
+
+脚本只固化可机械判定的规则，规则正文仍以对应 `references` 为准；Python 3.9+ 标准库、零依赖。
+
+- `scripts/md_lint.py`：确定性检查（`spacing` / `punctuation` / `sentence` / `structure` / `filename` / `links` / `terms` / `all`），默认只报告。
+- `scripts/md_format.py`：确定性格式化与保护项校验，支持 `check`（只检查，有待变更项退出码 1）、`format`（默认预览，`--write` 写回）与 `verify`（校验改写前后保护项）。
+
+```powershell
+# 检查
+python scripts/md_lint.py all docs/
+
+# 预览格式化变更与逐行 diff
+python scripts/md_format.py check --diff README.md
+
+# 原地写回，并保留 .bak 备份
+python scripts/md_format.py format --write --backup README.md
+
+# 只应用部分规则
+python scripts/md_format.py format --rules quotes,terms,lists README.md
+
+# 校验改写前后保护项不变量
+python scripts/md_format.py verify before.md after.md
+```
+
+| 规则 | 说明 |
+| --- | --- |
+| `quotes` | 中文语境中的直双引号 `"..."` 改为 `“...”`；代码、行内代码、链接路径、HTML 标签/注释与 `:::` 指令行保持原样 |
+| `terms` | 按 `md_lint` 同一术语表统一普通文本术语；跳过代码块、行内代码、路径、链接路径、HTML 属性及文件名/MIME 字面量 |
+| `fences` | 为缺少语言标注的代码块推断并补语言（`shell` / `java` / `json` / `yaml` / `sql` / `xml` / `html` / `text`） |
+| `lists` | 去掉无序列表内部空行，并把普通缩进续行合并为嵌套无序子项（中文直接衔接，中英/代码交界补空格；保留 `→` 续行、已有嵌套列表与代码围栏，不改有序列表）；把过长且带序号（`①`、`1.` 等）的无序列表项拆分为多个子项并去掉序号 |
+| `eol` | 始终应用（不在 `--rules` 选项中）：保留原 BOM 与 CRLF/LF 风格，仅在缺失时补末尾换行 |
+
+`md_format.py` 写回前执行保护项不变量校验（Frontmatter、代码块内容、链接路径、行内代码、注释、HTML 标签、标题数量层级、列表结构、表格结构、段落边界）；校验失败时不写盘并返回非零退出码。完整参数、JSON 结构与退出码见 [docs/skill-scripts-usage.md](../../docs/skill-scripts-usage.md)。
 
 ## 执行工作流
 

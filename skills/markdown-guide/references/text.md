@@ -2,6 +2,8 @@
 
 ## 字间距
 
+> 确定性校验：`python scripts/md_lint.py spacing <路径>`。
+
 （1）全角中文字符与半角英文字符之间，应有一个半角空格。
 
 ```
@@ -49,6 +51,8 @@
 ```
 
 ## 句子
+
+> 确定性校验：句长用 `python scripts/md_lint.py sentence <路径>`，标点用 `punctuation`。
 
 （1）避免使用长句。
 
